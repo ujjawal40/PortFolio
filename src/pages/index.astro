@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
+import { experience } from '../data/experience';
+import { education } from '../data/education';
+import { interests } from '../data/interests';
 ---
 
 <Base>
@@ -15,14 +18,14 @@ import { projects } from '../data/projects';
     </p>
   </section>
 
-  {profile.experience.length > 0 && (
+  {experience.length > 0 && (
     <section id="experience">
       <h2>Experience</h2>
-      {profile.experience.map((r) => (
+      {experience.map((r) => (
         <div class="entry">
           <h3>{r.title} · {r.org}</h3>
-          <p class="muted">{r.start} – {r.end ?? 'Present'}{r.location && ` · ${r.location}`}</p>
-          <ul>{r.points.map((pt) => <li>{pt}</li>)}</ul>
+          <p class="muted">{r.start ? `${r.start} – ` : ''}{r.end ?? 'Present'}{r.location && ` · ${r.location}`}</p>
+          {r.points.length > 0 && <ul>{r.points.map((pt) => <li>{pt}</li>)}</ul>}
         </div>
       ))}
     </section>
@@ -35,27 +38,27 @@ import { projects } from '../data/projects';
     </section>
   )}
 
-  {profile.education.length > 0 && (
+  {education.length > 0 && (
     <section id="education">
       <h2>Education</h2>
-      {profile.education.map((d) => (
+      {education.map((d) => (
         <div class="entry">
           <h3>{d.degree} · {d.school}</h3>
-          <p class="muted">{d.start} – {d.end}{d.location && ` · ${d.location}`}</p>
+          <p class="muted">{d.dates}{d.location && ` · ${d.location}`}</p>
           {d.details.length > 0 && <ul>{d.details.map((x) => <li>{x}</li>)}</ul>}
         </div>
       ))}
     </section>
   )}
 
-  {profile.interests.length > 0 && (
+  {interests.length > 0 && (
     <section id="interests">
       <h2>Beyond work</h2>
       <dl>
-        {profile.interests.map((i) => (
+        {interests.map((i) => (
           <>
             <dt>{i.name}</dt>
-            <dd>{i.note}</dd>
+            {i.note && <dd>{i.note}</dd>}
           </>
         ))}
       </dl>
