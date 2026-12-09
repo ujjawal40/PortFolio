@@ -8,4 +8,48 @@ export interface Project {
 }
 
 // Curated list. Summaries are written and approved in review before merge.
-export const projects: Project[] = [];
+export const projects: Project[] = [
+  {
+    name: 'Bid Recommendation System',
+    repo: 'ujjawal40/BidRecommendationSystem',
+    summary:
+      'Recommends a bid fee for commercial real-estate appraisal engagements by maximizing expected value, P(win) × fee, using two LightGBM models: one predicts the fee, the other the chance of winning. Built for Global Stat Solutions.',
+    tags: ['LightGBM', 'Python', 'Real estate'],
+  },
+  {
+    name: 'Residential Property Valuation',
+    repo: 'ujjawal40/Residential-Property-Valuation-via-Latent-Manifolds-and-Multi-Task-Quantile-Regression',
+    summary:
+      'House-price forecasting at ZIP × month level with a multi-task, multi-quantile neural net checked by rolling backtests, plus an experimental model that splits price into intrinsic value and a learned spatial-desirability surface.',
+    tags: ['PyTorch', 'Quantile regression', 'Real estate'],
+  },
+  {
+    name: 'Brain Tumor Segmentation (BraTS 2024)',
+    repo: 'ujjawal40/DL_Group5',
+    summary:
+      'Team project: 3D U-Net and Residual 3D U-Net models that segment brain tumor sub-regions in MRI scans from the BraTS 2024 dataset.',
+    tags: ['Deep learning', '3D U-Net', 'Medical imaging'],
+  },
+  {
+    name: 'Quantum Visual',
+    repo: 'ujjawal40/quantum-visual',
+    demo: 'https://ujjawal40.github.io/quantum-visual/',
+    summary:
+      'A free, interactive quantum physics course for grades 11–12, from the atom to electron spin and the qubit. Every lesson has a live simulation and a Python notebook lab.',
+    tags: ['JavaScript', 'Physics', 'Education'],
+  },
+  {
+    name: 'Gnosis',
+    repo: 'ujjawal40/Gnosis',
+    summary:
+      'A first-principles path through the mathematics of intelligence, from linear algebra to research frontiers, implementing every concept from scratch before using a library.',
+    tags: ['Math', 'Python', 'From scratch'],
+  },
+  {
+    name: 'Desmos Music',
+    repo: 'ujjawal40/desmos-music',
+    summary:
+      'Composes music as math functions in the Desmos graphing calculator: each voice is a curve you can see and hear through Desmos\'s tone() function.',
+    tags: ['Math', 'Music', 'Python'],
+  },
+];
