@@ -1,0 +1,49 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const repoUrl = `https://github.com/${project.repo}`;
+---
+
+<article class="project">
+  <h3><a href={repoUrl}>{project.name}</a></h3>
+  <p>{project.summary}</p>
+  <p class="links">
+    <a href={repoUrl}>Code</a>
+    {project.demo && <a href={project.demo}>Live demo</a>}
+  </p>
+  {project.tags.length > 0 && (
+    <ul class="chips">
+      {project.tags.map((t) => <li>{t}</li>)}
+    </ul>
+  )}
+</article>
+
+<style>
+  .project {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .project:last-child {
+    border-bottom: none;
+  }
+  .project h3 a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .project h3 a:hover {
+    text-decoration: underline;
+  }
+  .project p {
+    margin: 0.4rem 0;
+  }
+  .links {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.9rem;
+  }
+</style>
