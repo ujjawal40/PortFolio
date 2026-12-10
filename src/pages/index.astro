@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { profile } from '../data/profile';
+import { projects } from '../data/projects';
+import { experience } from '../data/experience';
+import { education } from '../data/education';
+import { interests } from '../data/interests';
+---
+
+<Base>
+  <section id="about" class="intro">
+    <h1>{profile.name}</h1>
+    <p class="muted">{profile.headline} · {profile.location}</p>
+    {profile.about.map((p) => <p>{p}</p>)}
+    <p class="links">
+      {profile.links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </p>
+  </section>
+
+  {experience.length > 0 && (
+    <section id="experience">
+      <h2>Experience</h2>
+      {experience.map((r) => (
+        <div class="entry">
+          <h3>{r.title} · {r.org}</h3>
+          <p class="muted">{r.start ? `${r.start} – ` : ''}{r.end ?? 'Present'}{r.location && ` · ${r.location}`}</p>
+          {r.points.length > 0 && <ul>{r.points.map((pt) => <li>{pt}</li>)}</ul>}
+        </div>
+      ))}
+    </section>
+  )}
+
+  {projects.length > 0 && (
+    <section id="projects">
+      <h2>Projects</h2>
+      {projects.map((p) => <ProjectCard project={p} />)}
+    </section>
+  )}
+
+  {education.length > 0 && (
+    <section id="education">
+      <h2>Education</h2>
+      {education.map((d) => (
+        <div class="entry">
+          <h3>{d.degree} · {d.school}</h3>
+          <p class="muted">{d.dates}{d.location && ` · ${d.location}`}</p>
+          {d.details.length > 0 && <ul>{d.details.map((x) => <li>{x}</li>)}</ul>}
+        </div>
+      ))}
+    </section>
+  )}
+
+  {interests.length > 0 && (
+    <section id="interests">
+      <h2>Beyond work</h2>
+      <dl>
+        {interests.map((i) => (
+          <>
+            <dt>{i.name}</dt>
+            {i.note && <dd>{i.note}</dd>}
+          </>
+        ))}
+      </dl>
+    </section>
+  )}
+</Base>
+
+<style>
+  .intro {
+    margin-top: 2rem;
+  }
+  .intro h1 {
+    font-size: 2rem;
+  }
+  .intro .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .entry + .entry {
+    margin-top: 1.75rem;
+  }
+  .entry p {
+    margin: 0.2rem 0;
+  }
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    margin: 0.15rem 0 1rem;
+  }
+</style>
