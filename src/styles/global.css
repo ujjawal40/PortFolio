@@ -173,3 +173,8 @@ ul {
   padding-bottom: 3rem;
   font-size: 0.85rem;
 }
+
+.site-nav .home {
+  font-weight: 700;
+  margin-right: auto;
+}
