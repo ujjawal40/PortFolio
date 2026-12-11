@@ -128,6 +128,11 @@ ul {
   color: var(--sea);
 }
 
+.tag-sand {
+  background: var(--sand);
+  color: var(--sand-ink);
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
