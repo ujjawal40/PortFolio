@@ -6,9 +6,17 @@ import { projects } from '../data/projects';
 import { experience } from '../data/experience';
 import { education } from '../data/education';
 import { interests } from '../data/interests';
+
+// Only link sections that have content.
+const sections = [
+  { id: 'experience', label: 'Experience', show: experience.length > 0 },
+  { id: 'projects', label: 'Projects', show: projects.length > 0 },
+  { id: 'education', label: 'Education', show: education.length > 0 },
+  { id: 'interests', label: 'Interests', show: interests.length > 0 },
+].filter((s) => s.show);
 ---
 
-<Base>
+<Base sections={sections}>
   <section id="about" class="intro">
     <h1>{profile.name}</h1>
     <p class="muted">{profile.headline} · {profile.location}</p>
