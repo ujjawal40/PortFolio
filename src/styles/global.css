@@ -83,6 +83,25 @@ ul {
   color: var(--muted);
 }
 
+/* Pill buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--sea);
+  color: var(--sea);
+  background: var(--surface);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--sky-soft);
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
