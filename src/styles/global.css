@@ -111,6 +111,12 @@ ul {
   background: #173d5f;
 }
 
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
