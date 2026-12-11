@@ -1,23 +1,14 @@
+/* "Coastal vanilla": vanilla cream, deep sea-blue, sky-blue, sand. */
 :root {
-  --bg: #fbfbf9;
-  --fg: #1d1d1b;
-  --muted: #5f5f5a;
-  --rule: #e4e3de;
+  --bg: #fff7ea; /* vanilla cream */
+  --surface: #ffffff;
+  --fg: #14202e; /* near-black navy for body text */
+  --muted: #5b6470;
+  --rule: #e8dcc4;
   --accent: #1f5fa8;
   --chip: #efeee9;
   --maxw: 46rem;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #151514;
-    --fg: #e8e7e2;
-    --muted: #a3a29c;
-    --rule: #2c2c2a;
-    --accent: #7fb0e8;
-    --chip: #232321;
-  }
+  color-scheme: light;
 }
 
 *,
