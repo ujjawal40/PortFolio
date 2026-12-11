@@ -102,6 +102,15 @@ ul {
   background: var(--sky-soft);
 }
 
+.btn-solid {
+  background: var(--sea);
+  color: var(--bg);
+}
+
+.btn-solid:hover {
+  background: #173d5f;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
