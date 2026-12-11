@@ -59,12 +59,10 @@ h1 {
 }
 
 h2 {
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 600;
-  padding-bottom: 0.5rem;
+  color: var(--sky);
+  font-size: 1.3rem;
+  font-weight: 700;
+  padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--rule);
   margin-bottom: 1.25rem;
 }
