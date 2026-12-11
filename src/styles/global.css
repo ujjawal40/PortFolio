@@ -161,12 +161,12 @@ ul {
 }
 
 .site-nav a {
-  color: var(--muted);
+  color: var(--fg);
   text-decoration: none;
 }
 
 .site-nav a:hover {
-  color: var(--fg);
+  color: var(--sky);
 }
 
 .site-footer {
@@ -177,6 +177,7 @@ ul {
 }
 
 .site-nav .home {
+  color: var(--sea);
   font-weight: 700;
   margin-right: auto;
 }
