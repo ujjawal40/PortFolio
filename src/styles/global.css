@@ -54,6 +54,10 @@ h3 {
   margin: 0;
 }
 
+h1 {
+  color: var(--sea);
+}
+
 h2 {
   font-size: 0.85rem;
   letter-spacing: 0.08em;
