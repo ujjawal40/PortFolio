@@ -29,13 +29,18 @@ const sections = [
   {experience.length > 0 && (
     <section id="experience">
       <h2>Experience</h2>
-      {experience.map((r) => (
-        <div class="entry">
-          <h3>{r.title} · {r.org}</h3>
-          <p class="muted">{r.start ? `${r.start} – ` : ''}{r.end ?? 'Present'}{r.location && ` · ${r.location}`}</p>
-          {r.points.length > 0 && <ul>{r.points.map((pt) => <li>{pt}</li>)}</ul>}
-        </div>
-      ))}
+      <ol class="entries">
+        {experience.map((r) => (
+          <li>
+            <h3>{r.title}</h3>
+            <div class="org">{r.org}</div>
+            <div class="when">
+              {r.start ? `${r.start} – ` : ''}{r.end ?? 'Present'}{r.location && ` · ${r.location}`}
+            </div>
+            {r.points.length > 0 && <ul>{r.points.map((pt) => <li>{pt}</li>)}</ul>}
+          </li>
+        ))}
+      </ol>
     </section>
   )}
 
