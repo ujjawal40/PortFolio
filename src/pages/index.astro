@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import GithubIcon from '../components/GithubIcon.astro';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 import { experience } from '../data/experience';
@@ -33,6 +34,7 @@ const sections = [
       <p class="links">
         {profile.links.map((l) => (
           <a class={l.label === 'GitHub' ? 'btn btn-solid' : 'btn'} href={l.href}>
+            {l.label === 'GitHub' && <GithubIcon />}
             {l.label}
           </a>
         ))}
