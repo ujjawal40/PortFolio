@@ -48,7 +48,9 @@ const sections = [
   {projects.length > 0 && (
     <section id="projects">
       <h2>Projects</h2>
-      {projects.map((p) => <ProjectCard project={p} />)}
+      <div class="project-grid">
+        {projects.map((p) => <ProjectCard project={p} />)}
+      </div>
     </section>
   )}
 
@@ -96,6 +98,11 @@ const sections = [
   .intro .links {
     display: flex;
     flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
     gap: 1rem;
   }
   dt {
