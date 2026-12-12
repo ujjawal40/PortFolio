@@ -186,15 +186,15 @@ ul {
   color: var(--sky);
 }
 
+.site-nav .home {
+  color: var(--sea);
+  font-weight: 700;
+  margin-right: auto;
+}
+
 .site-footer {
   border-top: 1px solid var(--rule);
   padding-top: 1.5rem;
   padding-bottom: 3rem;
   font-size: 0.85rem;
-}
-
-.site-nav .home {
-  color: var(--sea);
-  font-weight: 700;
-  margin-right: auto;
 }
