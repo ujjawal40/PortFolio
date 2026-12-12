@@ -28,7 +28,7 @@ const sections = [
     <div class="avatar" aria-hidden="true">{initials}</div>
     <div>
       <h1>{profile.name}</h1>
-      <p class="muted">{profile.headline} · {profile.location}</p>
+      <p class="muted role">{profile.headline} · {profile.location}</p>
       {profile.about.map((p) => <p>{p}</p>)}
       <p class="links">
         {profile.links.map((l) => <a href={l.href}>{l.label}</a>)}
@@ -120,6 +120,12 @@ const sections = [
   }
   .intro h1 {
     font-size: 2.2rem;
+  }
+  .intro p {
+    margin: 0.5rem 0;
+  }
+  .intro .role {
+    margin-top: 0.25rem;
   }
   .intro .links {
     display: flex;
