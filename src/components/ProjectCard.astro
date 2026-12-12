@@ -26,11 +26,12 @@ const repoUrl = `https://github.com/${project.repo}`;
 
 <style>
   .project {
-    padding: 1.25rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .project:last-child {
-    border-bottom: none;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
   }
   .project h3 a {
     color: var(--fg);
