@@ -36,6 +36,7 @@ const year = new Date().getFullYear();
         <a href={`${base}/#interests`}>Interests</a>
       </nav>
     </header>
+    <slot name="hero" />
     <main>
       <slot />
     </main>
