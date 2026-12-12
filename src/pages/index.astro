@@ -79,6 +79,7 @@ const sections = [
       <ul class="interests">
         {interests.map((it) => (
           <li>
+            {it.icon && <span class="icon" aria-hidden="true">{it.icon}</span>}
             <span class="name">{it.name}</span>
             {it.note && <span class="note muted">{it.note}</span>}
           </li>
@@ -121,6 +122,15 @@ const sections = [
     background: var(--surface);
     border: 1px solid var(--rule);
     border-radius: var(--radius);
+  }
+  .interests .icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--sky-soft);
+    font-size: 1.15rem;
   }
   .interests .name {
     font-weight: 600;
