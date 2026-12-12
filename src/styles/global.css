@@ -35,7 +35,6 @@ body {
 }
 
 main,
-.site-header,
 .site-footer {
   max-width: var(--maxw);
   margin: 0 auto;
@@ -148,6 +147,15 @@ ul {
   padding: 0.1rem 0.6rem;
   font-size: 0.8rem;
   color: var(--sea);
+}
+
+/* Header / nav */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
 }
 
 .site-nav {
