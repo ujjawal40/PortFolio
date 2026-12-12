@@ -17,9 +17,9 @@ const repoUrl = `https://github.com/${project.repo}`;
     {project.demo && <a href={project.demo}>Live demo</a>}
   </p>
   {project.tags.length > 0 && (
-    <ul class="chips">
-      {project.tags.map((t) => <li>{t}</li>)}
-    </ul>
+    <p class="tags">
+      {project.tags.map((t, i) => <span class={i % 2 ? 'tag tag-sand' : 'tag'}>{t}</span>)}
+    </p>
   )}
 </article>
 
@@ -40,6 +40,11 @@ const repoUrl = `https://github.com/${project.repo}`;
   }
   .project p {
     margin: 0.4rem 0;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
   }
   .links {
     display: flex;
