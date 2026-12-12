@@ -18,8 +18,8 @@ const repoUrl = `https://github.com/${project.repo}`;
     </p>
   )}
   <p class="links">
-    <a href={repoUrl}>Code</a>
-    {project.demo && <a href={project.demo}>Live demo</a>}
+    <a class="btn" href={repoUrl}>Code</a>
+    {project.demo && <a class="btn btn-solid" href={project.demo}>Live demo ↗</a>}
   </p>
 </article>
 
@@ -48,7 +48,7 @@ const repoUrl = `https://github.com/${project.repo}`;
   }
   .links {
     display: flex;
-    gap: 1rem;
-    font-size: 0.9rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 </style>
