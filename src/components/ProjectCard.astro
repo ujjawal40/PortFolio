@@ -1,5 +1,6 @@
 ---
 import type { Project } from '../data/projects';
+import GithubIcon from './GithubIcon.astro';
 
 interface Props {
   project: Project;
@@ -18,7 +19,7 @@ const repoUrl = `https://github.com/${project.repo}`;
     </p>
   )}
   <p class="links">
-    <a class="btn" href={repoUrl}>Code</a>
+    <a class="btn" href={repoUrl}><GithubIcon /> Code</a>
     {project.demo && <a class="btn btn-solid" href={project.demo}>Live demo ↗</a>}
   </p>
 </article>
