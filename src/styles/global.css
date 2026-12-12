@@ -154,6 +154,10 @@ ul {
   color: var(--muted);
 }
 
+.entries .when .tag {
+  margin-right: 0.35rem;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;

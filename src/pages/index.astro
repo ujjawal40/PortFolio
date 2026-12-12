@@ -35,7 +35,8 @@ const sections = [
             <h3>{r.title}</h3>
             <div class="org">{r.org}</div>
             <div class="when">
-              {r.start ? `${r.start} – ` : ''}{r.end ?? 'Present'}{r.location && ` · ${r.location}`}
+              <span class="tag tag-sand">{r.start ? `${r.start} – ` : ''}{r.end ?? 'Present'}</span>
+              {r.location}
             </div>
             {r.points.length > 0 && <ul>{r.points.map((pt) => <li>{pt}</li>)}</ul>}
           </li>
@@ -59,7 +60,10 @@ const sections = [
           <li>
             <h3>{d.degree}</h3>
             <div class="org">{d.school}</div>
-            <div class="when">{d.dates}{d.location && ` · ${d.location}`}</div>
+            <div class="when">
+              <span class="tag tag-sand">{d.dates}</span>
+              {d.location}
+            </div>
             {d.details.length > 0 && <ul>{d.details.map((x) => <li>{x}</li>)}</ul>}
           </li>
         ))}
