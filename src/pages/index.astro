@@ -31,7 +31,11 @@ const sections = [
       <p class="muted role">{profile.headline} · {profile.location}</p>
       {profile.about.map((p) => <p>{p}</p>)}
       <p class="links">
-        {profile.links.map((l) => <a href={l.href}>{l.label}</a>)}
+        {profile.links.map((l) => (
+          <a class={l.label === 'GitHub' ? 'btn btn-solid' : 'btn'} href={l.href}>
+            {l.label}
+          </a>
+        ))}
       </p>
     </div>
   </section>
@@ -127,10 +131,11 @@ const sections = [
   .intro .role {
     margin-top: 0.25rem;
   }
-  .intro .links {
+  .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.6rem;
+    margin-top: 1rem !important;
   }
   .project-grid {
     display: grid;
