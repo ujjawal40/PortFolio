@@ -54,13 +54,16 @@ const sections = [
   {education.length > 0 && (
     <section id="education">
       <h2>Education</h2>
-      {education.map((d) => (
-        <div class="entry">
-          <h3>{d.degree} · {d.school}</h3>
-          <p class="muted">{d.dates}{d.location && ` · ${d.location}`}</p>
-          {d.details.length > 0 && <ul>{d.details.map((x) => <li>{x}</li>)}</ul>}
-        </div>
-      ))}
+      <ol class="entries">
+        {education.map((d) => (
+          <li>
+            <h3>{d.degree}</h3>
+            <div class="org">{d.school}</div>
+            <div class="when">{d.dates}{d.location && ` · ${d.location}`}</div>
+            {d.details.length > 0 && <ul>{d.details.map((x) => <li>{x}</li>)}</ul>}
+          </li>
+        ))}
+      </ol>
     </section>
   )}
 
@@ -90,12 +93,6 @@ const sections = [
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
-  }
-  .entry + .entry {
-    margin-top: 1.75rem;
-  }
-  .entry p {
-    margin: 0.2rem 0;
   }
   dt {
     font-weight: 600;
