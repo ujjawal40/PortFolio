@@ -76,14 +76,14 @@ const sections = [
   {interests.length > 0 && (
     <section id="interests">
       <h2>Beyond work</h2>
-      <dl>
-        {interests.map((i) => (
-          <>
-            <dt>{i.name}</dt>
-            {i.note && <dd>{i.note}</dd>}
-          </>
+      <ul class="interests">
+        {interests.map((it) => (
+          <li>
+            <span class="name">{it.name}</span>
+            {it.note && <span class="note muted">{it.note}</span>}
+          </li>
         ))}
-      </dl>
+      </ul>
     </section>
   )}
 </Base>
@@ -105,10 +105,27 @@ const sections = [
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
     gap: 1rem;
   }
-  dt {
+  .interests {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+    gap: 0.75rem;
+  }
+  .interests li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+  .interests .name {
     font-weight: 600;
   }
-  dd {
-    margin: 0.15rem 0 1rem;
+  .interests .note {
+    font-size: 0.9rem;
   }
 </style>
