@@ -60,13 +60,14 @@ const person = {
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <nav class="site-nav" aria-label="Sections">
         <a class="home" href={`${base}/#about`}>{profile.name}</a>
         {sections.map((s) => <a href={`${base}/#${s.id}`}>{s.label}</a>)}
       </nav>
     </header>
-    <main>
+    <main id="main">
       <slot />
     </main>
     <footer class="site-footer muted">
