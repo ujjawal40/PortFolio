@@ -10,7 +10,7 @@ interface Props {
 
 const {
   title = `${profile.name} — ${profile.headline}`,
-  description = `${profile.name}, ${profile.headline} based in ${profile.location}.`,
+  description = profile.about[0] ?? `${profile.name}, ${profile.headline} based in ${profile.location}.`,
   sections = [],
 } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
