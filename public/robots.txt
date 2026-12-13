@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ujjawal40.github.io/PortFolio/sitemap-index.xml
