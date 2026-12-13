@@ -247,4 +247,10 @@ ul {
     background: #fff;
     font-size: 11pt;
   }
+
+  main a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    color: var(--muted);
+  }
 }
