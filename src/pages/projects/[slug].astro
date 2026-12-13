@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects, type Project } from '../../data/projects';
+import { slugify } from '../../lib/slug';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: slugify(project.name) },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props as { project: Project };
+---
+
+<Base>
+  <article class="project-page">
+    <h1>{project.name}</h1>
+    <p class="summary">{project.summary}</p>
+  </article>
+</Base>
