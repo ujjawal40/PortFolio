@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import GithubIcon from '../../components/GithubIcon.astro';
 import { projects, type Project } from '../../data/projects';
 import { slugify } from '../../lib/slug';
 
@@ -12,6 +13,7 @@ export function getStaticPaths() {
 
 const { project } = Astro.props as { project: Project };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const repoUrl = `https://github.com/${project.repo}`;
 ---
 
 <Base title={`${project.name} · Ujjawal Dwivedi`} description={project.summary}>
@@ -19,6 +21,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <p class="back"><a href={`${base}/#projects`}>← All projects</a></p>
     <h1>{project.name}</h1>
     <p class="summary">{project.summary}</p>
+    {project.tags.length > 0 && (
+      <p class="tags">
+        {project.tags.map((t, i) => <span class={i % 2 ? 'tag tag-sand' : 'tag'}>{t}</span>)}
+      </p>
+    )}
+    <p class="links">
+      <a class="btn btn-solid" href={repoUrl}><GithubIcon /> View code</a>
+      {project.demo && <a class="btn" href={project.demo}>Live demo ↗</a>}
+    </p>
   </article>
 </Base>
 
@@ -35,5 +46,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   }
   .summary {
     font-size: 1.08rem;
+  }
+  .tags,
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .links {
+    margin-top: 1.25rem;
   }
 </style>
