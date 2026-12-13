@@ -38,13 +38,17 @@ const initials = profile.name
   {experience.length > 0 && (
     <section id="experience">
       <h2>Experience</h2>
-      {experience.map((r) => (
-        <div class="entry">
-          <h3>{r.title} · {r.org}</h3>
-          <p class="muted">{r.start ? `${r.start} – ` : ''}{r.end ?? 'Present'}{r.location && ` · ${r.location}`}</p>
-          {r.points.length > 0 && <ul>{r.points.map((pt) => <li>{pt}</li>)}</ul>}
-        </div>
-      ))}
+      <ol class="timeline">
+        {experience.map((r) => (
+          <li>
+            <h3>{r.title}</h3>
+            <div class="org">{r.org}</div>
+            <span class="when">{r.start ? `${r.start} – ` : ''}{r.end ?? 'Present'}</span>
+            {r.location && <span class="muted"> · {r.location}</span>}
+            {r.points.length > 0 && <ul>{r.points.map((pt) => <li>{pt}</li>)}</ul>}
+          </li>
+        ))}
+      </ol>
     </section>
   )}
 
@@ -58,13 +62,17 @@ const initials = profile.name
   {education.length > 0 && (
     <section id="education">
       <h2>Education</h2>
-      {education.map((d) => (
-        <div class="entry">
-          <h3>{d.degree} · {d.school}</h3>
-          <p class="muted">{d.dates}{d.location && ` · ${d.location}`}</p>
-          {d.details.length > 0 && <ul>{d.details.map((x) => <li>{x}</li>)}</ul>}
-        </div>
-      ))}
+      <ol class="timeline">
+        {education.map((d) => (
+          <li>
+            <h3>{d.degree}</h3>
+            <div class="org">{d.school}</div>
+            <span class="when">{d.dates}</span>
+            {d.location && <span class="muted"> · {d.location}</span>}
+            {d.details.length > 0 && <ul>{d.details.map((x) => <li>{x}</li>)}</ul>}
+          </li>
+        ))}
+      </ol>
     </section>
   )}
 
@@ -167,12 +175,6 @@ const initials = profile.name
       gap: 1rem;
       padding-top: 2rem;
     }
-  }
-  .entry + .entry {
-    margin-top: 1.75rem;
-  }
-  .entry p {
-    margin: 0.2rem 0;
   }
   dt {
     font-weight: 600;
