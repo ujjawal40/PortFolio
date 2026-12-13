@@ -234,3 +234,17 @@ ul {
   padding-bottom: 3rem;
   font-size: 0.85rem;
 }
+
+/* Print */
+@media print {
+  .site-header,
+  .skip-link,
+  .btn {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+}
