@@ -158,6 +158,24 @@ ul {
   margin-right: 0.35rem;
 }
 
+/* Accessibility */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 20;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: var(--sea);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.6rem;
+}
+
 /* Header / nav */
 .site-header {
   position: sticky;
