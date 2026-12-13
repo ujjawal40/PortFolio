@@ -176,6 +176,12 @@ ul {
   top: 0.6rem;
 }
 
+:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 /* Header / nav */
 .site-header {
   position: sticky;
