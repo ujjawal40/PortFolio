@@ -45,7 +45,7 @@ const sections = [
   {experience.length > 0 && (
     <section id="experience">
       <h2>Experience</h2>
-      <ol class="entries">
+      <ol class="entries" role="list">
         {experience.map((r) => (
           <li>
             <h3>{r.title}</h3>
@@ -73,7 +73,7 @@ const sections = [
   {education.length > 0 && (
     <section id="education">
       <h2>Education</h2>
-      <ol class="entries">
+      <ol class="entries" role="list">
         {education.map((d) => (
           <li>
             <h3>{d.degree}</h3>
@@ -92,7 +92,7 @@ const sections = [
   {interests.length > 0 && (
     <section id="interests">
       <h2>Beyond work</h2>
-      <ul class="interests">
+      <ul class="interests" role="list">
         {interests.map((it) => (
           <li>
             {it.icon && <span class="icon" aria-hidden="true">{it.icon}</span>}
