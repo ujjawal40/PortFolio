@@ -6,13 +6,17 @@ import { slugify } from '../../lib/slug';
 import { getRepoInfo } from '../../lib/github';
 
 export function getStaticPaths() {
-  return projects.map((project) => ({
+  return projects.map((project, i) => ({
     params: { slug: slugify(project.name) },
-    props: { project },
+    props: { project, prev: projects[i - 1], next: projects[i + 1] },
   }));
 }
 
-const { project } = Astro.props as { project: Project };
+const { project, prev, next } = Astro.props as {
+  project: Project;
+  prev?: Project;
+  next?: Project;
+};
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const repoUrl = `https://github.com/${project.repo}`;
 const info = await getRepoInfo(project.repo);
@@ -56,6 +60,10 @@ const updated = info
       <a class="btn btn-solid" href={repoUrl}><GithubIcon /> View code</a>
       {project.demo && <a class="btn" href={project.demo}>Live demo ↗</a>}
     </p>
+    <nav class="pager" aria-label="More projects">
+      {prev ? <a href={`${base}/projects/${slugify(prev.name)}/`}>← {prev.name}</a> : <span />}
+      {next && <a href={`${base}/projects/${slugify(next.name)}/`}>{next.name} →</a>}
+    </nav>
   </article>
 </Base>
 
@@ -81,6 +89,15 @@ const updated = info
   }
   .links {
     margin-top: 1.25rem;
+  }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.95rem;
   }
   .facts {
     display: flex;
