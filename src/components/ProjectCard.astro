@@ -1,6 +1,7 @@
 ---
 import type { Project } from '../data/projects';
 import GithubIcon from './GithubIcon.astro';
+import { slugify } from '../lib/slug';
 
 interface Props {
   project: Project;
@@ -8,11 +9,12 @@ interface Props {
 
 const { project } = Astro.props;
 const repoUrl = `https://github.com/${project.repo}`;
+const pageUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/projects/${slugify(project.name)}/`;
 const headingId = `project-${project.repo.split('/')[1].toLowerCase()}`;
 ---
 
 <article class="project" aria-labelledby={headingId}>
-  <h3 id={headingId}>{project.name}</h3>
+  <h3 id={headingId}><a href={pageUrl}>{project.name}</a></h3>
   <p>{project.summary}</p>
   {project.tags.length > 0 && (
     <p class="tags">
@@ -34,8 +36,13 @@ const headingId = `project-${project.repo.split('/')[1].toLowerCase()}`;
     border-radius: var(--radius);
     padding: 1.1rem 1.25rem;
   }
-  .project h3 {
+  .project h3 a {
     color: var(--fg);
+    text-decoration: none;
+  }
+  .project h3 a:hover {
+    color: var(--sea);
+    text-decoration: underline;
   }
   .project p {
     margin: 0.45rem 0;
