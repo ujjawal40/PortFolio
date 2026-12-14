@@ -19,3 +19,5 @@ jobs:
         run: npm run check
       - name: Build
         run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
