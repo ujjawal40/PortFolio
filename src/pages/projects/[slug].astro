@@ -31,6 +31,9 @@ const updated = info
         {project.tags.map((t, i) => <span class={i % 2 ? 'tag tag-sand' : 'tag'}>{t}</span>)}
       </p>
     )}
+    {info?.description && info.description !== project.summary && (
+      <p class="repo-desc muted">From the README header on GitHub: “{info.description}”</p>
+    )}
     {info && (
       <dl class="facts">
         {info.language && (
