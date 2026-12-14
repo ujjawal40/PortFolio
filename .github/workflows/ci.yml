@@ -23,3 +23,5 @@ jobs:
         run: npm run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Internal links
+        run: npm run check:links
