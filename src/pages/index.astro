@@ -8,16 +8,17 @@ import { experience } from '../data/experience';
 import { education } from '../data/education';
 import { interests } from '../data/interests';
 import { initials } from '../lib/initials';
+import { visibleSections } from '../lib/sections';
 
 const avatarText = initials(profile.name);
 
 // Only link sections that have content.
-const sections = [
-  { id: 'experience', label: 'Experience', show: experience.length > 0 },
-  { id: 'projects', label: 'Projects', show: projects.length > 0 },
-  { id: 'education', label: 'Education', show: education.length > 0 },
-  { id: 'interests', label: 'Interests', show: interests.length > 0 },
-].filter((s) => s.show);
+const sections = visibleSections([
+  { id: 'experience', label: 'Experience', count: experience.length },
+  { id: 'projects', label: 'Projects', count: projects.length },
+  { id: 'education', label: 'Education', count: education.length },
+  { id: 'interests', label: 'Interests', count: interests.length },
+]);
 ---
 
 <Base sections={sections}>
