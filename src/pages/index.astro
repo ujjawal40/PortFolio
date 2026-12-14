@@ -7,13 +7,9 @@ import { projects } from '../data/projects';
 import { experience } from '../data/experience';
 import { education } from '../data/education';
 import { interests } from '../data/interests';
+import { initials } from '../lib/initials';
 
-const initials = profile.name
-  .split(/\s+/)
-  .map((w) => w[0])
-  .join('')
-  .slice(0, 2)
-  .toUpperCase();
+const avatarText = initials(profile.name);
 
 // Only link sections that have content.
 const sections = [
@@ -26,7 +22,7 @@ const sections = [
 
 <Base sections={sections}>
   <section id="about" class="intro">
-    <div class="avatar" aria-hidden="true">{initials}</div>
+    <div class="avatar" aria-hidden="true">{avatarText}</div>
     <div>
       <h1>{profile.name}</h1>
       <p class="muted role">{profile.headline} · {profile.location}</p>
