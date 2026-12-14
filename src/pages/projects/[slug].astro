@@ -46,10 +46,12 @@ const updated = info
             <dd>{info.language}</dd>
           </div>
         )}
-        <div>
-          <dt>Stars</dt>
-          <dd>{info.stars}</dd>
-        </div>
+        {info.stars > 0 && (
+          <div>
+            <dt>Stars</dt>
+            <dd>{info.stars}</dd>
+          </div>
+        )}
         <div>
           <dt>Last updated</dt>
           <dd>{updated}</dd>
