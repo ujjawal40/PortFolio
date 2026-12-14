@@ -27,12 +27,16 @@ const updated = info
 
 <Base title={`${project.name} · Ujjawal Dwivedi`} description={project.summary}>
   <article class="project-page">
-    <p class="back"><a href={`${base}/#projects`}>← All projects</a></p>
+    <p class="back">
+      <a href={`${base}/#projects`}>← All projects</a>
+    </p>
     <h1>{project.name}</h1>
     <p class="summary">{project.summary}</p>
     {project.tags.length > 0 && (
       <p class="tags">
-        {project.tags.map((t, i) => <span class={i % 2 ? 'tag tag-sand' : 'tag'}>{t}</span>)}
+        {project.tags.map((t, i) => (
+          <span class={i % 2 ? 'tag tag-sand' : 'tag'}>{t}</span>
+        ))}
       </p>
     )}
     {info?.description && info.description !== project.summary && (
@@ -59,8 +63,14 @@ const updated = info
       </dl>
     )}
     <p class="links">
-      <a class="btn btn-solid" href={repoUrl}><GithubIcon /> View code</a>
-      {project.demo && <a class="btn" href={project.demo}>Live demo ↗</a>}
+      <a class="btn btn-solid" href={repoUrl}>
+        <GithubIcon /> View code
+      </a>
+      {project.demo && (
+        <a class="btn" href={project.demo}>
+          Live demo ↗
+        </a>
+      )}
     </p>
     <nav class="pager" aria-label="More projects">
       {prev ? <a href={`${base}/projects/${slugify(prev.name)}/`}>← {prev.name}</a> : <span />}

@@ -7,7 +7,9 @@ describe('slugify', () => {
   });
 
   it('drops punctuation and trims hyphens', () => {
-    expect(slugify('Brain Tumor Segmentation (BraTS 2024)')).toBe('brain-tumor-segmentation-brats-2024');
+    expect(slugify('Brain Tumor Segmentation (BraTS 2024)')).toBe(
+      'brain-tumor-segmentation-brats-2024',
+    );
   });
 
   it('strips accents', () => {
