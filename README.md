@@ -57,3 +57,8 @@ Add an entry to `src/data/projects.ts`:
 
 The card on the home page and the page at `/projects/<slug>/` are both generated from it.
 `npm test` checks the repo path, duplicates and slug clashes.
+
+## Adding a role, degree or interest
+
+Each lives in its own file under `src/data/` and follows the types in `src/data/types.ts`.
+Sections with no entries are hidden, and the nav only links the ones that are shown.
