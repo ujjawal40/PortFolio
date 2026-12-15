@@ -9,6 +9,10 @@ Personal site of Ujjawal Dwivedi — ML engineer. Built with [Astro](https://ast
 npm install
 npm run dev      # http://localhost:4321/PortFolio/
 npm run build    # static output in dist/
+npm test         # unit and data tests (Vitest)
+npm run check    # Astro type check
+npm run format   # Prettier
+npm run check:links   # internal links in dist/ (run after build)
 ```
 
 ## Where things live
