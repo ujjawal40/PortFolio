@@ -7,13 +7,6 @@ import { experience } from '../data/experience';
 import { education } from '../data/education';
 import { interests } from '../data/interests';
 
-const initials = profile.name
-  .split(/\s+/)
-  .map((w) => w[0])
-  .join('')
-  .slice(0, 2)
-  .toUpperCase();
-
 // Only link sections that have content.
 const sections = [
   { id: 'experience', label: 'Experience', show: experience.length > 0 },
@@ -24,35 +17,26 @@ const sections = [
 ---
 
 <Base sections={sections}>
-  <div class="hero" slot="hero">
-    <section id="about" class="intro">
-      <div class="avatar" aria-hidden="true">{initials}</div>
-      <div>
-        <h1>{profile.name}</h1>
-        <p class="role">
-          <span class="badge">{profile.headline}</span>
-          <span class="muted">{profile.location}</span>
-        </p>
-        {profile.about.map((p) => <p class="lede">{p}</p>)}
-        <p class="links">
-          {profile.links.map((l, i) => (
-            <a class={i === 0 ? 'btn btn-primary' : 'btn'} href={l.href}>{l.label}</a>
-          ))}
-        </p>
-      </div>
-    </section>
-  </div>
+  <section id="about" class="intro">
+    <h1>{profile.name}</h1>
+    <p class="muted">{profile.headline} · {profile.location}</p>
+    {profile.about.map((p) => <p>{p}</p>)}
+    <p class="links">
+      {profile.links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </p>
+  </section>
 
   {experience.length > 0 && (
     <section id="experience">
       <h2>Experience</h2>
-      <ol class="timeline">
+      <ol class="entries">
         {experience.map((r) => (
           <li>
             <h3>{r.title}</h3>
             <div class="org">{r.org}</div>
-            <span class="when">{r.start ? `${r.start} – ` : ''}{r.end ?? 'Present'}</span>
-            {r.location && <span class="muted"> · {r.location}</span>}
+            <div class="when">
+              {r.start ? `${r.start} – ` : ''}{r.end ?? 'Present'}{r.location && ` · ${r.location}`}
+            </div>
             {r.points.length > 0 && <ul>{r.points.map((pt) => <li>{pt}</li>)}</ul>}
           </li>
         ))}
@@ -63,22 +47,19 @@ const sections = [
   {projects.length > 0 && (
     <section id="projects">
       <h2>Projects</h2>
-      <div class="project-grid">
-        {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
-      </div>
+      {projects.map((p) => <ProjectCard project={p} />)}
     </section>
   )}
 
   {education.length > 0 && (
     <section id="education">
       <h2>Education</h2>
-      <ol class="timeline">
+      <ol class="entries">
         {education.map((d) => (
           <li>
             <h3>{d.degree}</h3>
             <div class="org">{d.school}</div>
-            <span class="when">{d.dates}</span>
-            {d.location && <span class="muted"> · {d.location}</span>}
+            <div class="when">{d.dates}{d.location && ` · ${d.location}`}</div>
             {d.details.length > 0 && <ul>{d.details.map((x) => <li>{x}</li>)}</ul>}
           </li>
         ))}
@@ -90,11 +71,10 @@ const sections = [
     <section id="interests">
       <h2>Beyond work</h2>
       <ul class="interests">
-        {interests.map((it, i) => (
-          <li class={`interest tone-${['teal', 'warm', 'violet'][i % 3]}`}>
-            {it.icon && <span class="icon" aria-hidden="true">{it.icon}</span>}
-            <span class="name">{it.name}</span>
-            {it.note && <span class="note muted">{it.note}</span>}
+        {interests.map((it) => (
+          <li>
+            <strong>{it.name}</strong>
+            {it.note && <span class="muted"> — {it.note}</span>}
           </li>
         ))}
       </ul>
@@ -103,136 +83,21 @@ const sections = [
 </Base>
 
 <style>
-  .hero {
-    background:
-      radial-gradient(ellipse at top left, var(--accent-soft), transparent 60%),
-      radial-gradient(ellipse at bottom right, var(--warm-soft), transparent 55%);
-    border-bottom: 1px solid var(--rule);
-  }
   .intro {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 3rem 1rem 2.5rem;
-    display: flex;
-    gap: 1.5rem;
-    align-items: flex-start;
-  }
-  .avatar {
-    flex: none;
-    width: 4.5rem;
-    height: 4.5rem;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-weight: 700;
-    font-size: 1.4rem;
-    letter-spacing: 0.02em;
-    color: #fff;
-    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--warm)));
-    box-shadow: var(--shadow);
+    margin-top: 3rem;
   }
   .intro h1 {
-    font-size: 2.1rem;
+    font-size: 2.2rem;
   }
-  .role {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem 0.75rem;
-    margin: 0.5rem 0 1rem;
-  }
-  .badge {
-    background: var(--accent);
-    color: var(--bg);
-    font-size: 0.8rem;
-    font-weight: 600;
-    padding: 0.15rem 0.65rem;
-    border-radius: 999px;
-  }
-  .lede {
-    font-size: 1.08rem;
-    margin: 0 0 1rem;
+  .intro p {
+    margin: 0.5rem 0;
   }
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
-    margin: 0;
+    gap: 1.25rem;
   }
-  .btn {
-    display: inline-block;
-    padding: 0.35rem 0.95rem;
-    border-radius: 999px;
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    background: var(--surface);
-    font-size: 0.9rem;
-    font-weight: 500;
-    text-decoration: none;
-  }
-  .btn:hover {
-    background: var(--accent-soft);
-  }
-  .btn-primary {
-    background: var(--accent);
-    color: var(--bg);
-  }
-  .btn-primary:hover {
-    background: color-mix(in srgb, var(--accent) 85%, var(--fg));
-  }
-  @media (max-width: 560px) {
-    .intro {
-      flex-direction: column;
-      gap: 1rem;
-      padding-top: 2rem;
-    }
-  }
-  .project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    gap: 1rem;
-  }
-  .interests {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
-    gap: 0.75rem;
-  }
-  .interest {
-    --tone: var(--accent);
-    --tone-soft: var(--accent-soft);
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    padding: 1rem;
-    border-radius: var(--radius);
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-left: 3px solid var(--tone);
-  }
-  .interest.tone-warm {
-    --tone: var(--warm);
-    --tone-soft: var(--warm-soft);
-  }
-  .interest.tone-violet {
-    --tone: var(--violet);
-    --tone-soft: var(--violet-soft);
-  }
-  .interest .icon {
-    width: 2.2rem;
-    height: 2.2rem;
-    display: grid;
-    place-items: center;
-    border-radius: 10px;
-    background: var(--tone-soft);
-    font-size: 1.2rem;
-  }
-  .interest .name {
-    font-weight: 600;
-  }
-  .interest .note {
-    font-size: 0.9rem;
+  .interests li + li {
+    margin-top: 0.35rem;
   }
 </style>

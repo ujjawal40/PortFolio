@@ -35,7 +35,6 @@ const year = new Date().getFullYear();
         {sections.map((s) => <a href={`${base}/#${s.id}`}>{s.label}</a>)}
       </nav>
     </header>
-    <slot name="hero" />
     <main>
       <slot />
     </main>
