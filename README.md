@@ -77,3 +77,9 @@ Sections with no entries are hidden, and the nav only links the ones that are sh
 | `--sand`     | `#f5e6cc` | Date pills, alternate tags  |
 
 More detail in [docs/design.md](docs/design.md).
+
+## Project pages
+
+Each project page shows the repository's language, star count and last push, fetched from the
+GitHub API at build time (`src/lib/github.ts`). Builds pass `GITHUB_TOKEN` to raise the rate
+limit. If the API can't be reached, the facts are left out and the build still succeeds.
