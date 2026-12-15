@@ -7,30 +7,33 @@ import { projects } from '../data/projects';
 import { experience } from '../data/experience';
 import { education } from '../data/education';
 import { interests } from '../data/interests';
+import { initials } from '../lib/initials';
+import { visibleSections } from '../lib/sections';
 
-const initials = profile.name
-  .split(/\s+/)
-  .map((w) => w[0])
-  .join('')
-  .slice(0, 2)
-  .toUpperCase();
+const avatarText = initials(profile.name);
 
 // Only link sections that have content.
-const sections = [
-  { id: 'experience', label: 'Experience', show: experience.length > 0 },
-  { id: 'projects', label: 'Projects', show: projects.length > 0 },
-  { id: 'education', label: 'Education', show: education.length > 0 },
-  { id: 'interests', label: 'Interests', show: interests.length > 0 },
-].filter((s) => s.show);
+const sections = visibleSections([
+  { id: 'experience', label: 'Experience', count: experience.length },
+  { id: 'projects', label: 'Projects', count: projects.length },
+  { id: 'education', label: 'Education', count: education.length },
+  { id: 'interests', label: 'Interests', count: interests.length },
+]);
 ---
 
 <Base sections={sections}>
   <section id="about" class="intro">
-    <div class="avatar" aria-hidden="true">{initials}</div>
+    <div class="avatar" aria-hidden="true">
+      {avatarText}
+    </div>
     <div>
       <h1>{profile.name}</h1>
-      <p class="muted role">{profile.headline} · {profile.location}</p>
-      {profile.about.map((p) => <p>{p}</p>)}
+      <p class="muted role">
+        {profile.headline} · {profile.location}
+      </p>
+      {profile.about.map((p) => (
+        <p>{p}</p>
+      ))}
       <p class="links">
         {profile.links.map((l) => (
           <a class={l.label === 'GitHub' ? 'btn btn-solid' : 'btn'} href={l.href}>
@@ -51,10 +54,19 @@ const sections = [
             <h3>{r.title}</h3>
             <div class="org">{r.org}</div>
             <div class="when">
-              <span class="tag tag-sand">{r.start ? `${r.start} – ` : ''}{r.end ?? 'Present'}</span>
+              <span class="tag tag-sand">
+                {r.start ? `${r.start} – ` : ''}
+                {r.end ?? 'Present'}
+              </span>
               {r.location}
             </div>
-            {r.points.length > 0 && <ul>{r.points.map((pt) => <li>{pt}</li>)}</ul>}
+            {r.points.length > 0 && (
+              <ul>
+                {r.points.map((pt) => (
+                  <li>{pt}</li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ol>
@@ -65,7 +77,9 @@ const sections = [
     <section id="projects">
       <h2>Projects</h2>
       <div class="project-grid">
-        {projects.map((p) => <ProjectCard project={p} />)}
+        {projects.map((p) => (
+          <ProjectCard project={p} />
+        ))}
       </div>
     </section>
   )}
@@ -82,7 +96,13 @@ const sections = [
               <span class="tag tag-sand">{d.dates}</span>
               {d.location}
             </div>
-            {d.details.length > 0 && <ul>{d.details.map((x) => <li>{x}</li>)}</ul>}
+            {d.details.length > 0 && (
+              <ul>
+                {d.details.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ol>
@@ -95,7 +115,11 @@ const sections = [
       <ul class="interests" role="list">
         {interests.map((it) => (
           <li>
-            {it.icon && <span class="icon" aria-hidden="true">{it.icon}</span>}
+            {it.icon && (
+              <span class="icon" aria-hidden="true">
+                {it.icon}
+              </span>
+            )}
             <span class="name">{it.name}</span>
             {it.note && <span class="note muted">{it.note}</span>}
           </li>

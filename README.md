@@ -13,12 +13,12 @@ npm run build    # static output in dist/
 
 ## Where things live
 
-| What | File |
-| --- | --- |
-| Name, intro, links, experience, education, interests | `src/data/profile.ts` |
-| Featured projects | `src/data/projects.ts` |
-| Page layout | `src/pages/index.astro`, `src/layouts/Base.astro` |
-| Styles | `src/styles/global.css` |
+| What                                                 | File                                              |
+| ---------------------------------------------------- | ------------------------------------------------- |
+| Name, intro, links, experience, education, interests | `src/data/profile.ts`                             |
+| Featured projects                                    | `src/data/projects.ts`                            |
+| Page layout                                          | `src/pages/index.astro`, `src/layouts/Base.astro` |
+| Styles                                               | `src/styles/global.css`                           |
 
 Empty sections are not rendered, so content can land one reviewed PR at a time.
 
