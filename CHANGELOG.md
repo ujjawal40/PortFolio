@@ -1,0 +1,20 @@
+# Changelog
+
+## Unreleased
+
+### Design
+- Coastal vanilla palette: cream background, sea-blue and sky-blue accents.
+- Initials avatar, pill buttons with the GitHub mark, project card grid, interest tiles.
+- Sticky header; nav only links sections with content.
+
+### Pages
+- Page per project with GitHub language, stars and last update.
+- 404 page.
+
+### Quality
+- Skip link, focus ring, reduced-motion support, print styles.
+- Canonical URL, Open Graph and summary card tags, sitemap, robots.txt, schema.org Person data.
+- Vitest unit and data tests, internal link checker, Prettier, Dependabot.
+
+## 2026-12-10
+- First deploy to GitHub Pages with intro, current role, education and interests.
