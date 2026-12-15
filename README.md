@@ -13,12 +13,21 @@ npm run build    # static output in dist/
 
 ## Where things live
 
-| What                                                 | File                                              |
-| ---------------------------------------------------- | ------------------------------------------------- |
-| Name, intro, links, experience, education, interests | `src/data/profile.ts`                             |
-| Featured projects                                    | `src/data/projects.ts`                            |
-| Page layout                                          | `src/pages/index.astro`, `src/layouts/Base.astro` |
-| Styles                                               | `src/styles/global.css`                           |
+| What                      | File                                              |
+| ------------------------- | ------------------------------------------------- |
+| Name, headline, intro     | `src/data/profile.ts`                             |
+| Roles                     | `src/data/experience.ts`                          |
+| Degrees                   | `src/data/education.ts`                           |
+| Interests                 | `src/data/interests.ts`                           |
+| Featured projects         | `src/data/projects.ts`                            |
+| Shared types              | `src/data/types.ts`                               |
+| Home page                 | `src/pages/index.astro`                           |
+| Project pages             | `src/pages/projects/[slug].astro`                 |
+| 404 page                  | `src/pages/404.astro`                             |
+| Layout, head and nav      | `src/layouts/Base.astro`                          |
+| Components                | `src/components/`                                 |
+| Helpers (slug, GitHub, …) | `src/lib/`                                        |
+| Styles                    | `src/styles/global.css`                           |
 
 Empty sections are not rendered, so content can land one reviewed PR at a time.
 
