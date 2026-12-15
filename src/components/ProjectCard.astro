@@ -8,10 +8,11 @@ interface Props {
 
 const { project } = Astro.props;
 const repoUrl = `https://github.com/${project.repo}`;
+const headingId = `project-${project.repo.split('/')[1].toLowerCase()}`;
 ---
 
-<article class="project">
-  <h3>{project.name}</h3>
+<article class="project" aria-labelledby={headingId}>
+  <h3 id={headingId}>{project.name}</h3>
   <p>{project.summary}</p>
   {project.tags.length > 0 && (
     <p class="tags">
@@ -19,8 +20,8 @@ const repoUrl = `https://github.com/${project.repo}`;
     </p>
   )}
   <p class="links">
-    <a class="btn" href={repoUrl}><GithubIcon /> Code</a>
-    {project.demo && <a class="btn btn-solid" href={project.demo}>Live demo ↗</a>}
+    <a class="btn" href={repoUrl} aria-label={`Code for ${project.name} on GitHub`}><GithubIcon /> Code</a>
+    {project.demo && <a class="btn btn-solid" href={project.demo} aria-label={`Live demo of ${project.name}`}>Live demo ↗</a>}
   </p>
 </article>
 

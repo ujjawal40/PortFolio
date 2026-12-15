@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import { profile } from '../data/profile';
+import { experience } from '../data/experience';
+import { education } from '../data/education';
 
 interface Props {
   title?: string;
@@ -10,11 +12,27 @@ interface Props {
 
 const {
   title = `${profile.name} — ${profile.headline}`,
-  description = `${profile.name}, ${profile.headline} based in ${profile.location}.`,
+  description = profile.about[0] ?? `${profile.name}, ${profile.headline} based in ${profile.location}.`,
   sections = [],
 } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const year = new Date().getFullYear();
+
+// schema.org Person data, built only from the site's own data files.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.headline,
+  url: new URL(import.meta.env.BASE_URL, Astro.site).href,
+  address: { '@type': 'PostalAddress', addressLocality: profile.location },
+  sameAs: profile.links.map((l) => l.href),
+  ...(experience[0] && !experience[0].end
+    ? { worksFor: { '@type': 'Organization', name: experience[0].org } }
+    : {}),
+  alumniOf: education.map((d) => ({ '@type': 'CollegeOrUniversity', name: d.school })),
+};
 ---
 
 <!doctype html>
@@ -22,20 +40,34 @@ const year = new Date().getFullYear();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff7ea" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+    <link rel="manifest" href={`${base}/site.webmanifest`} />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <nav class="site-nav" aria-label="Sections">
         <a class="home" href={`${base}/#about`}>{profile.name}</a>
         {sections.map((s) => <a href={`${base}/#${s.id}`}>{s.label}</a>)}
       </nav>
     </header>
-    <main>
+    <main id="main">
       <slot />
     </main>
     <footer class="site-footer muted">

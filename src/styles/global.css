@@ -70,6 +70,12 @@ h3 {
   font-size: 1.05rem;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
 section {
   margin: 3rem 0;
 }
@@ -158,6 +164,36 @@ ul {
   margin-right: 0.35rem;
 }
 
+/* Accessibility */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 20;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: var(--sea);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 /* Header / nav */
 .site-header {
   position: sticky;
@@ -197,4 +233,24 @@ ul {
   padding-top: 1.5rem;
   padding-bottom: 3rem;
   font-size: 0.85rem;
+}
+
+/* Print */
+@media print {
+  .site-header,
+  .skip-link,
+  .btn {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+
+  main a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    color: var(--muted);
+  }
 }
