@@ -40,3 +40,20 @@ Empty sections are not rendered, so content can land one reviewed PR at a time.
 - Every change goes through a feature branch and a pull request.
 - CI (`.github/workflows/ci.yml`) type-checks and builds each PR.
 - Merging to `main` deploys via `.github/workflows/deploy.yml`.
+
+## Adding a project
+
+Add an entry to `src/data/projects.ts`:
+
+```ts
+{
+  name: 'Project name',
+  repo: 'ujjawal40/repo-name',
+  summary: 'One or two sentences on what it does.',
+  tags: ['Python', 'PyTorch'],
+  demo: 'https://…', // optional
+}
+```
+
+The card on the home page and the page at `/projects/<slug>/` are both generated from it.
+`npm test` checks the repo path, duplicates and slug clashes.
