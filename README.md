@@ -62,3 +62,18 @@ The card on the home page and the page at `/projects/<slug>/` are both generated
 
 Each lives in its own file under `src/data/` and follows the types in `src/data/types.ts`.
 Sections with no entries are hidden, and the nav only links the ones that are shown.
+
+## Design
+
+"Coastal vanilla" palette, defined as CSS variables in `src/styles/global.css`:
+
+| Token        | Hex       | Used for                    |
+| ------------ | --------- | --------------------------- |
+| `--bg`       | `#fff7ea` | Page background             |
+| `--fg`       | `#14202e` | Body text                   |
+| `--sea`      | `#1f4e79` | Name, buttons, links        |
+| `--sky`      | `#3d7ea6` | Section headings            |
+| `--sky-soft` | `#dcebf5` | Tag pills, icon backgrounds |
+| `--sand`     | `#f5e6cc` | Date pills, alternate tags  |
+
+More detail in [docs/design.md](docs/design.md).
