@@ -7,5 +7,6 @@
 ## Checklist
 
 - [ ] Personal content (role, education, projects, interests) reviewed and approved by Ujjawal
-- [ ] `npm run build` passes locally
-- [ ] Checked the page at phone width and in dark mode
+- [ ] `npm test`, `npm run check` and `npm run build` pass locally
+- [ ] Ran `npm run format`
+- [ ] Checked the page at desktop and phone width

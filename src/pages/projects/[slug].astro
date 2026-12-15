@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+import GithubIcon from '../../components/GithubIcon.astro';
+import { projects, type Project } from '../../data/projects';
+import { slugify } from '../../lib/slug';
+import { getRepoInfo } from '../../lib/github';
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { slug: slugify(project.name) },
+    props: { project, prev: projects[i - 1], next: projects[i + 1] },
+  }));
+}
+
+const { project, prev, next } = Astro.props as {
+  project: Project;
+  prev?: Project;
+  next?: Project;
+};
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const repoUrl = `https://github.com/${project.repo}`;
+const info = await getRepoInfo(project.repo);
+const updated = info
+  ? new Date(info.pushedAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+  : null;
+---
+
+<Base title={`${project.name} · Ujjawal Dwivedi`} description={project.summary}>
+  <article class="project-page">
+    <p class="back">
+      <a href={`${base}/#projects`}>← All projects</a>
+    </p>
+    <h1>{project.name}</h1>
+    <p class="summary">{project.summary}</p>
+    {project.tags.length > 0 && (
+      <p class="tags">
+        {project.tags.map((t, i) => (
+          <span class={i % 2 ? 'tag tag-sand' : 'tag'}>{t}</span>
+        ))}
+      </p>
+    )}
+    {info?.description && info.description !== project.summary && (
+      <p class="repo-desc muted">On GitHub: “{info.description}”</p>
+    )}
+    {info && (
+      <dl class="facts">
+        {info.language && (
+          <div>
+            <dt>Language</dt>
+            <dd>{info.language}</dd>
+          </div>
+        )}
+        {info.stars > 0 && (
+          <div>
+            <dt>Stars</dt>
+            <dd>{info.stars}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Last updated</dt>
+          <dd>{updated}</dd>
+        </div>
+      </dl>
+    )}
+    <p class="links">
+      <a class="btn btn-solid" href={repoUrl}>
+        <GithubIcon /> View code
+      </a>
+      {project.demo && (
+        <a class="btn" href={project.demo}>
+          Live demo ↗
+        </a>
+      )}
+    </p>
+    <nav class="pager" aria-label="More projects">
+      {prev ? <a href={`${base}/projects/${slugify(prev.name)}/`}>← {prev.name}</a> : <span />}
+      {next && <a href={`${base}/projects/${slugify(next.name)}/`}>{next.name} →</a>}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .project-page {
+    margin: 3rem 0;
+  }
+  .project-page h1 {
+    font-size: 2rem;
+  }
+  .back {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+  }
+  .summary {
+    font-size: 1.08rem;
+  }
+  .tags,
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .links {
+    margin-top: 1.25rem;
+  }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.95rem;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0 0;
+  }
+  .facts div {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 0.6rem 1rem;
+    min-width: 8rem;
+  }
+  .facts dt {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .facts dd {
+    margin: 0;
+    font-weight: 600;
+  }
+</style>

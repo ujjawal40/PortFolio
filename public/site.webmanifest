@@ -1,0 +1,9 @@
+{
+  "name": "Ujjawal Dwivedi",
+  "short_name": "Ujjawal",
+  "start_url": "/PortFolio/",
+  "display": "browser",
+  "background_color": "#fff7ea",
+  "theme_color": "#fff7ea",
+  "icons": [{ "src": "/PortFolio/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
