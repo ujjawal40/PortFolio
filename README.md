@@ -37,8 +37,11 @@ Empty sections are not rendered, so content can land one reviewed PR at a time.
 
 ## Workflow
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for branch and commit conventions.
+
 - Every change goes through a feature branch and a pull request.
-- CI (`.github/workflows/ci.yml`) type-checks and builds each PR.
+- CI (`.github/workflows/ci.yml`) runs on each PR: formatting, unit tests, type check, build, and
+  internal link check.
 - Merging to `main` deploys via `.github/workflows/deploy.yml`.
 
 ## Adding a project
