@@ -13,9 +13,17 @@ const initials = profile.name
   .join('')
   .slice(0, 2)
   .toUpperCase();
+
+// Only link sections that have content.
+const sections = [
+  { id: 'experience', label: 'Experience', show: experience.length > 0 },
+  { id: 'projects', label: 'Projects', show: projects.length > 0 },
+  { id: 'education', label: 'Education', show: education.length > 0 },
+  { id: 'interests', label: 'Interests', show: interests.length > 0 },
+].filter((s) => s.show);
 ---
 
-<Base>
+<Base sections={sections}>
   <div class="hero" slot="hero">
     <section id="about" class="intro">
       <div class="avatar" aria-hidden="true">{initials}</div>
@@ -81,14 +89,15 @@ const initials = profile.name
   {interests.length > 0 && (
     <section id="interests">
       <h2>Beyond work</h2>
-      <dl>
-        {interests.map((i) => (
-          <>
-            <dt>{i.name}</dt>
-            {i.note && <dd>{i.note}</dd>}
-          </>
+      <ul class="interests">
+        {interests.map((it, i) => (
+          <li class={`interest tone-${['teal', 'warm', 'violet'][i % 3]}`}>
+            {it.icon && <span class="icon" aria-hidden="true">{it.icon}</span>}
+            <span class="name">{it.name}</span>
+            {it.note && <span class="note muted">{it.note}</span>}
+          </li>
         ))}
-      </dl>
+      </ul>
     </section>
   )}
 </Base>
@@ -183,10 +192,47 @@ const initials = profile.name
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
     gap: 1rem;
   }
-  dt {
+  .interests {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+    gap: 0.75rem;
+  }
+  .interest {
+    --tone: var(--accent);
+    --tone-soft: var(--accent-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--tone);
+  }
+  .interest.tone-warm {
+    --tone: var(--warm);
+    --tone-soft: var(--warm-soft);
+  }
+  .interest.tone-violet {
+    --tone: var(--violet);
+    --tone-soft: var(--violet-soft);
+  }
+  .interest .icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--tone-soft);
+    font-size: 1.2rem;
+  }
+  .interest .name {
     font-weight: 600;
   }
-  dd {
-    margin: 0.15rem 0 1rem;
+  .interest .note {
+    font-size: 0.9rem;
   }
 </style>

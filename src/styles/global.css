@@ -210,6 +210,12 @@ ul {
   color: var(--accent);
 }
 
+.site-nav .home {
+  color: var(--fg);
+  font-weight: 700;
+  margin-right: auto;
+}
+
 .site-footer {
   border-top: 1px solid var(--rule);
   padding-top: 1.5rem;
