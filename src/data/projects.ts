@@ -49,7 +49,7 @@ export const projects: Project[] = [
     name: 'Desmos Music',
     repo: 'ujjawal40/desmos-music',
     summary:
-      'Composes music as math functions in the Desmos graphing calculator: each voice is a curve you can see and hear through Desmos\'s tone() function.',
+      "Composes music as math functions in the Desmos graphing calculator: each voice is a curve you can see and hear through Desmos's tone() function.",
     tags: ['Math', 'Music', 'Python'],
   },
 ];
