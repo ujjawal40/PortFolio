@@ -1,5 +1,6 @@
 ---
 import type { Project } from '../data/projects';
+import GithubIcon from './GithubIcon.astro';
 
 interface Props {
   project: Project;
@@ -12,34 +13,43 @@ const repoUrl = `https://github.com/${project.repo}`;
 <article class="project">
   <h3>{project.name}</h3>
   <p>{project.summary}</p>
-  {project.tags.length > 0 && <p class="tags">{project.tags.join(' · ')}</p>}
+  {project.tags.length > 0 && (
+    <p class="tags">
+      {project.tags.map((t, i) => <span class={i % 2 ? 'tag tag-sand' : 'tag'}>{t}</span>)}
+    </p>
+  )}
   <p class="links">
-    <a href={repoUrl}>Code</a>
-    {project.demo && <a href={project.demo}>Live demo</a>}
+    <a class="btn" href={repoUrl}><GithubIcon /> Code</a>
+    {project.demo && <a class="btn btn-solid" href={project.demo}>Live demo ↗</a>}
   </p>
 </article>
 
 <style>
   .project {
-    padding: 1.1rem 0;
-    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
   }
-  .project:first-of-type {
-    padding-top: 0;
-  }
-  .project:last-of-type {
-    border-bottom: none;
+  .project h3 {
+    color: var(--fg);
   }
   .project p {
-    margin: 0.35rem 0;
+    margin: 0.45rem 0;
+    font-size: 0.95rem;
   }
   .tags {
-    color: var(--muted);
-    font-size: 0.88rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
   }
   .links {
     display: flex;
-    gap: 1rem;
-    font-size: 0.95rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto !important;
+    padding-top: 0.5rem;
   }
 </style>

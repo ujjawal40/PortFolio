@@ -1,10 +1,17 @@
+/* "Coastal vanilla": vanilla cream, deep sea-blue, sky-blue, sand. */
 :root {
-  --bg: #faf6ec; /* cream */
-  --fg: #141414; /* near-black text */
-  --muted: #5c5a55;
-  --rule: #e6dfcf;
-  --accent: #1f7fc0; /* sky blue, for headings and links */
-  --maxw: 46rem;
+  --bg: #fff7ea; /* vanilla cream */
+  --surface: #ffffff;
+  --fg: #14202e; /* near-black navy for body text */
+  --muted: #5b6470;
+  --rule: #e8dcc4;
+  --sea: #1f4e79; /* name, buttons, body links */
+  --sky: #3d7ea6; /* section headings */
+  --sky-soft: #dcebf5;
+  --sand: #f5e6cc;
+  --sand-ink: #6b4a12;
+  --radius: 10px;
+  --maxw: 48rem;
   color-scheme: light;
 }
 
@@ -35,7 +42,7 @@ main,
 }
 
 a {
-  color: var(--accent);
+  color: var(--sea);
   text-underline-offset: 2px;
 }
 
@@ -46,12 +53,12 @@ h3 {
   margin: 0;
 }
 
-h1,
-h2 {
-  color: var(--accent);
+h1 {
+  color: var(--sea);
 }
 
 h2 {
+  color: var(--sky);
   font-size: 1.3rem;
   font-weight: 700;
   padding-bottom: 0.4rem;
@@ -61,7 +68,6 @@ h2 {
 
 h3 {
   font-size: 1.05rem;
-  color: var(--fg);
 }
 
 section {
@@ -76,6 +82,57 @@ ul {
   color: var(--muted);
 }
 
+/* Pill buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--sea);
+  color: var(--sea);
+  background: var(--surface);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--sky-soft);
+}
+
+.btn-solid {
+  background: var(--sea);
+  color: var(--bg);
+}
+
+.btn-solid:hover {
+  background: #173d5f;
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+/* Tags */
+.tag {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.05rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: var(--sky-soft);
+  color: var(--sea);
+}
+
+.tag-sand {
+  background: var(--sand);
+  color: var(--sand-ink);
+}
+
+/* Experience / education entries */
 .entries {
   list-style: none;
   margin: 0;
@@ -87,14 +144,21 @@ ul {
 }
 
 .entries .org {
+  color: var(--sea);
   font-weight: 500;
 }
 
 .entries .when {
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
   color: var(--muted);
-  font-size: 0.95rem;
 }
 
+.entries .when .tag {
+  margin-right: 0.35rem;
+}
+
+/* Header / nav */
 .site-header {
   position: sticky;
   top: 0;
@@ -119,10 +183,11 @@ ul {
 }
 
 .site-nav a:hover {
-  color: var(--accent);
+  color: var(--sky);
 }
 
 .site-nav .home {
+  color: var(--sea);
   font-weight: 700;
   margin-right: auto;
 }
