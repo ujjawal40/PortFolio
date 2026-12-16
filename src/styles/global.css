@@ -314,3 +314,28 @@ ul {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+.prose .katex {
+  font-size: 1.05em;
+  white-space: nowrap;
+}
+
+/* KaTeX numbers equations with class "tag", which would pick up the tag-pill style. */
+.prose .katex .tag {
+  background: none;
+  color: var(--muted);
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.9em;
+  font-weight: inherit;
+}
+
+.prose .katex-display {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
