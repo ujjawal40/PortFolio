@@ -339,3 +339,19 @@ ul {
   border: 1px solid var(--rule);
   border-radius: var(--radius);
 }
+
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--sky-soft);
+  color: var(--sea);
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+}
+
+.prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.25rem 1rem;
+  border-left: 3px solid var(--sky);
+  color: var(--muted);
+}
