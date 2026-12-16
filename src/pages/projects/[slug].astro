@@ -25,6 +25,7 @@ const slug = slugify(project.name);
 const [writeup] = await getCollection('writeups', (e) => e.data.project === slug);
 const rendered = writeup ? await render(writeup) : null;
 const Content = rendered?.Content;
+const toc = rendered?.headings.filter((h) => h.depth === 2) ?? [];
 const info = await getRepoInfo(project.repo);
 const updated = info
   ? new Date(info.pushedAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
@@ -81,6 +82,18 @@ const updated = info
     {Content && (
       <section class="writeup prose" aria-label="Write-up">
         {writeup?.data.basedOn && <p class="based-on muted">{writeup.data.basedOn}</p>}
+        {toc.length > 2 && (
+          <nav class="toc" aria-label="On this page">
+            <p class="toc-title">On this page</p>
+            <ol>
+              {toc.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
         <Content />
       </section>
     )}
