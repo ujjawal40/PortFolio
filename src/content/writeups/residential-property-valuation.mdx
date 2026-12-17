@@ -91,3 +91,23 @@ P^{\text{list}}_{z,t}, & \text{otherwise.}
 \end{cases}
 \tag{1}
 $$
+
+### Hierarchical pooling
+
+Many ZIP-months have few transactions or none at all. Rather than drop them, the index borrows strength from
+the geographies above. County and state medians are taken over their ZIPs,
+
+$$
+P^{\text{cty}}_{c,t} = \operatorname{median}_{z \in c}\, P^{\text{raw}}_{z,t},
+\qquad
+P^{\text{st}}_{s,t} = \operatorname{median}_{z \in s}\, P^{\text{raw}}_{z,t},
+$$
+
+and the effective index is the first of these that exists:
+
+$$
+P_{z,t} = \operatorname{coalesce}\!\left( P^{\text{raw}}_{z,t},\; P^{\text{cty}}_{c(z),t},\; P^{\text{st}}_{s(z),t} \right).
+\tag{2}
+$$
+
+So every ZIP gets a value every month, and a thin ZIP inherits its county's level instead of a gap.
