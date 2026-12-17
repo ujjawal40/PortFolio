@@ -13,6 +13,7 @@ export const depthCurve = linspace(0, 60, 61).map((n) => [n, depthWeight(n)]);
 export const season = (period) => linspace(0, 24, 97).map((m) => [m, Math.sin((2 * Math.PI * m) / period)]);
 import ArchitectureDiagram from '../../components/writeup/ArchitectureDiagram.astro';
 export const pinCurve = (tau) => linspace(-2, 2, 81).map((u) => [u, pinball(tau, u)]);
+import MetricGrid from '../../components/writeup/MetricGrid.astro';
 
 ## Overview
 
@@ -358,3 +359,19 @@ $$
 \qquad
 \mathcal{L}_{\text{total}} = \tilde{\mathcal{L}}^{(1)} + \mathcal{L}^{(2)}.
 $$
+
+## Training
+
+<MetricGrid
+  items={[
+    { value: 'AdamW', label: 'optimizer' },
+    { value: '2 × 10⁻³', label: 'learning rate' },
+    { value: '10⁻⁴', label: 'weight decay' },
+    { value: '2048', label: 'batch size' },
+    { value: '8 epochs', label: 'early-stopping patience' },
+    { value: '≈ 15', label: 'epoch selected' },
+  ]}
+/>
+
+Early stopping watches the *sum* of validation MAE across both horizons, so neither head can improve at the
+other's expense. In the main experiment it picked a model at around epoch 15.
