@@ -3,6 +3,9 @@ project: residential-property-valuation
 basedOn: Adapted from my paper “Enhancing Residential Property Valuation through Spatiotemporal Multi-Task Quantile Regression Framework”, Department of Data Science, The George Washington University.
 ---
 
+import Figure from '../../components/writeup/Figure.astro';
+import PipelineDiagram from '../../components/writeup/PipelineDiagram.astro';
+
 ## Overview
 
 Homebuilders, lenders and investors all need the same three things for every local market: where prices are
@@ -14,3 +17,7 @@ This project works at the **ZIP code × month** level instead: fine enough to se
 inventory shifts, coarse enough to average away the noise of individual sales. From raw listing and sale
 histories it builds a ZIP-level price index, then trains one neural network that forecasts that index one and
 two months ahead, as a full predictive distribution rather than a single number.
+
+<Figure caption="The pipeline end to end: per-dwelling event histories are flattened, pooled into a ZIP × month index, turned into features and log-return labels, and fed to a multi-task quantile network.">
+  <PipelineDiagram />
+</Figure>
