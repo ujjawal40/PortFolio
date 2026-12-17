@@ -14,6 +14,7 @@ export const season = (period) => linspace(0, 24, 97).map((m) => [m, Math.sin((2
 import ArchitectureDiagram from '../../components/writeup/ArchitectureDiagram.astro';
 export const pinCurve = (tau) => linspace(-2, 2, 81).map((u) => [u, pinball(tau, u)]);
 import MetricGrid from '../../components/writeup/MetricGrid.astro';
+import Algorithm from '../../components/writeup/Algorithm.astro';
 
 ## Overview
 
@@ -375,3 +376,32 @@ $$
 
 Early stopping watches the *sum* of validation MAE across both horizons, so neither head can improve at the
 other's expense. In the main experiment it picked a model at around epoch 15.
+
+<Algorithm
+  title="Algorithm 1 · ZIP × month multi-task training loop"
+  require="Raw property records with listing/sale event histories; hyperparameters for the index, winsorization, network and optimizer."
+  ensure="A trained multi-task quantile network $f_\theta$ for one- and two-month horizons."
+  steps={[
+    { text: 'Flatten each property’s event history into an event-level panel.' },
+    { text: 'Aggregate events to ZIP × month and compute $P^{\\text{raw}}_{z,t}$ (Eq. 1).' },
+    { text: 'Compute county and state medians and the effective index $P_{z,t}$ (Eq. 2).' },
+    { text: 'Derive temporal, macro and geo-tiling features for every ZIP × month cell.' },
+    { text: 'Compute reliability weights $w_{z,t}$ (Eq. 7).' },
+    { text: 'Build labels $R^{(1)}_{z,t}, R^{(2)}_{z,t}$ and winsorize them to $\\tilde{R}^{(1)}_{z,t}, \\tilde{R}^{(2)}_{z,t}$.' },
+    { text: 'Split rows into train / validation / holdout by calendar time.' },
+    { text: 'Fit scalers and categorical vocabularies on the training set only.' },
+    { text: 'for epoch $= 1$ to $E_{\\max}$ do' },
+    { text: 'for each minibatch $B$ of training data do', depth: 1 },
+    { text: 'Encode numeric and categorical features; compute $f_\\theta(B)$.', depth: 2 },
+    { text: 'Compute quantile and median losses for both horizons.', depth: 2 },
+    { text: 'Weight the horizon-1 losses by $w_{z,t}$; sum to get $\\mathcal{L}_{\\text{total}}$.', depth: 2 },
+    { text: 'Backpropagate and update $\\theta$ with AdamW.', depth: 2 },
+    { text: 'end for', depth: 1 },
+    { text: 'Evaluate validation MAE for both horizons; keep the best checkpoint.', depth: 1 },
+    { text: 'if no improvement for patience epochs then', depth: 1 },
+    { text: 'break', depth: 2 },
+    { text: 'end if', depth: 1 },
+    { text: 'end for' },
+    { text: 'return the best network $f_{\\theta^\\star}$.' },
+  ]}
+/>
