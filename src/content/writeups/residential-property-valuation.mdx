@@ -203,3 +203,24 @@ December and January end up next to each other, which a month number from 1 to 1
     ]}
   />
 </Figure>
+
+### Lags, momentum and volatility
+
+From the index itself come the usual time-series covariates: lagged levels
+$P_{z,t-1},\, P_{z,t-3},\, P_{z,t-6}$ (11), momentum over the same windows,
+
+$$
+\Delta^{(k)}_{z,t} = \frac{P_{z,t}}{P_{z,t-k}} - 1, \qquad k \in \{1, 3, 6\},
+\tag{12}
+$$
+
+and rolling volatility over the last three and six months:
+
+$$
+\sigma^{(3)}_{z,t} = \operatorname{std}\big(P_{z,t-2:t}\big),
+\qquad
+\sigma^{(6)}_{z,t} = \operatorname{std}\big(P_{z,t-5:t}\big).
+\tag{13, 14}
+$$
+
+Together they tell the model how fast a market is moving and how jumpy it has been.
