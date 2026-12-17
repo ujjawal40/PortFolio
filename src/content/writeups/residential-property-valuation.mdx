@@ -224,3 +224,10 @@ $$
 $$
 
 Together they tell the model how fast a market is moving and how jumpy it has been.
+
+### Geography
+
+True H3 hexagon indexing was not available in the environment I worked in, so I approximated it: property
+coordinates are aggregated to ZIP-month medians and latitude/longitude are rounded to three decimals, giving
+nested coarse and fine geo-cells. Alongside the ZIP, county and state IDs these act like a multi-scale
+positional encoding for space: the network can learn that neighbouring cells behave alike.
