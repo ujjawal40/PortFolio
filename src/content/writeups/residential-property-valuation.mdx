@@ -10,6 +10,7 @@ import { depthWeight, historyWeight, pinball } from '../../lib/formulas';
 import { linspace } from '../../lib/chart';
 export const histCurve = linspace(0, 36, 37).map((m) => [m, historyWeight(m)]);
 export const depthCurve = linspace(0, 60, 61).map((n) => [n, depthWeight(n)]);
+export const season = (period) => linspace(0, 24, 97).map((m) => [m, Math.sin((2 * Math.PI * m) / period)]);
 
 ## Overview
 
@@ -191,3 +192,14 @@ $$
 $$
 
 December and January end up next to each other, which a month number from 1 to 12 cannot express.
+
+<Figure caption="The annual ($\sin_{12}$, solid) and semi-annual ($\sin_{6}$, dashed) terms over two years of GMI.">
+  <LineChart
+    title="Seasonal encodings over 24 months"
+    xLabel="months (GMI)"
+    series={[
+      { name: 'sin, 12-month period', points: season(12), tone: 'sea' },
+      { name: 'sin, 6-month period', points: season(6), tone: 'sand', dashed: true },
+    ]}
+  />
+</Figure>
