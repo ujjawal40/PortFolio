@@ -1,0 +1,16 @@
+---
+project: residential-property-valuation
+basedOn: Adapted from my paper “Enhancing Residential Property Valuation through Spatiotemporal Multi-Task Quantile Regression Framework”, Department of Data Science, The George Washington University.
+---
+
+## Overview
+
+Homebuilders, lenders and investors all need the same three things for every local market: where prices are
+now, where they are heading over the next month or two, and how uncertain that path is. Most models answer at
+the wrong resolution. Metro-level repeat-sales indices are too coarse to see a single neighbourhood turn, and
+property-level hedonic models are too noisy to read a market from.
+
+This project works at the **ZIP code × month** level instead: fine enough to see neighbourhood trends and
+inventory shifts, coarse enough to average away the noise of individual sales. From raw listing and sale
+histories it builds a ZIP-level price index, then trains one neural network that forecasts that index one and
+two months ahead, as a full predictive distribution rather than a single number.

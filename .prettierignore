@@ -2,3 +2,5 @@ dist
 .astro
 node_modules
 package-lock.json
+# Prettier rewrites LaTeX inside MDX; write-ups are formatted by hand.
+*.mdx
