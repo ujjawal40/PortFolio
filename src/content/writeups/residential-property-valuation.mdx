@@ -494,3 +494,19 @@ medium-term ZIP dynamics are smoother and easier to forecast than month-to-month
 
 Accuracy holds up across time. The first fold, with the least training history, is the hardest; after that
 WAPE settles between 4% and 6%.
+
+### Out of sample: a third-party company index
+
+The real test was data the model had never seen: a separately produced company index covering **486
+ZIP × month cells across seven US states**, with a median level around \$435k. The same index construction and
+features were reused and the trained model was applied without retraining.
+
+| Metric | 1 month ahead | 2 months ahead |
+| --- | --- | --- |
+| MAE (USD) | 112.31 | 71.12 |
+| $R^2$ | 0.9004 | 0.9651 |
+| 10–90 interval coverage | 0.9973 | 1.0000 |
+
+$R^2$ stays high, especially two months out, so the model still explains most of the cross-sectional variation
+in a new geography. Percentage errors are larger because this index is more volatile and nothing was
+re-fitted, and the intervals become very conservative: coverage near 100% with wide bands.
