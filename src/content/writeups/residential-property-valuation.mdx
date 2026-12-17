@@ -441,3 +441,29 @@ $$
 
 Prediction intervals are judged by how often the 10th–90th band contains the truth (coverage, ideally near
 0.8) and how wide it is relative to the price (sharpness).
+
+## Results
+
+### Holdout
+
+<MetricGrid
+  items={[
+    { value: '4.2%', label: 'WAPE, one month ahead' },
+    { value: '0.997', label: 'R², one month ahead' },
+    { value: '3.1%', label: 'median abs. % error' },
+    { value: '98%', label: '10–90 interval coverage' },
+  ]}
+/>
+
+| Metric | 1 month ahead | 2 months ahead |
+| --- | --- | --- |
+| MAE (USD) | 31.73 | 31.27 |
+| $R^2$ | 0.9971 | 0.9960 |
+| WAPE | 0.0424 | 0.0428 |
+| MdAPE | 0.0311 | 0.0294 |
+| Share within 10% | 0.8093 | 0.8232 |
+| 10–90 interval coverage | 0.9803 | 0.9774 |
+| Mean relative interval width | 0.8913 | 0.8500 |
+
+The two-month horizon is as good as or slightly better than the one-month horizon on most metrics:
+medium-term ZIP dynamics are smoother and easier to forecast than month-to-month wiggles.
