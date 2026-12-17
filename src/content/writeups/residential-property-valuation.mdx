@@ -168,3 +168,26 @@ scale the one-month loss during training (see [the loss](#loss-function)).
     ]}
   />
 </Figure>
+
+## Features
+
+### Time and seasonality
+
+A global month index puts every month on one axis,
+
+$$
+\text{GMI} = 12 \cdot (\text{year} - 2015) + (\text{month} - 1),
+\tag{8}
+$$
+
+and sine/cosine pairs encode annual and semi-annual cycles without one-hot month dummies:
+
+$$
+\begin{aligned}
+\text{sin}_{12} &= \sin\!\Big(\tfrac{2\pi}{12}\,\text{GMI}\Big), & \text{cos}_{12} &= \cos\!\Big(\tfrac{2\pi}{12}\,\text{GMI}\Big), \\
+\text{sin}_{6} &= \sin\!\Big(\tfrac{2\pi}{6}\,\text{GMI}\Big), & \text{cos}_{6} &= \cos\!\Big(\tfrac{2\pi}{6}\,\text{GMI}\Big).
+\end{aligned}
+\tag{9, 10}
+$$
+
+December and January end up next to each other, which a month number from 1 to 12 cannot express.
