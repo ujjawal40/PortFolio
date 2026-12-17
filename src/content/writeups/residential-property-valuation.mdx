@@ -111,3 +111,17 @@ P_{z,t} = \operatorname{coalesce}\!\left( P^{\text{raw}}_{z,t},\; P^{\text{cty}}
 $$
 
 So every ZIP gets a value every month, and a thin ZIP inherits its county's level instead of a gap.
+
+### Relative indices
+
+Two ratios say whether a ZIP is cheap or expensive for its surroundings in a given month:
+
+$$
+\text{RelCty}_{z,t} = \frac{P_{z,t}}{P^{\text{cty}}_{c(z),t}},
+\qquad
+\text{RelSt}_{z,t} = \frac{P_{z,t}}{P^{\text{st}}_{s(z),t}}.
+\tag{3, 4}
+$$
+
+They become cross-sectional features later: a ZIP priced well above its county tends to behave differently
+from one at the county median.
