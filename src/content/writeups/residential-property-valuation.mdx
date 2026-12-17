@@ -295,3 +295,20 @@ One tabular network with a shared trunk and two heads, one per horizon.
 <Figure caption="Embeddings and standardised numeric features are concatenated into $x \in \mathbb{R}^D$, passed through a shared MLP trunk, and read out by one linear head per horizon.">
   <ArchitectureDiagram />
 </Figure>
+
+The trunk is a deep MLP with 384 hidden units per layer and dropout 0.15:
+
+$$
+h_0 = x, \qquad
+h_{l+1} = \operatorname{Dropout}\!\big(\operatorname{ReLU}(W_l h_l + b_l)\big), \quad l = 0, \dots, L-1.
+\tag{26, 27}
+$$
+
+Each head is a linear map from the last hidden layer to three numbers, one per quantile:
+
+$$
+\hat{q}^{(h)} = W^{(h)} h_L + b^{(h)} \in \mathbb{R}^3, \qquad h \in \{1, 2\},\;\; \tau \in \{0.1, 0.5, 0.9\}.
+$$
+
+Sharing the trunk means both horizons learn from the same representation of a market; the heads only decide
+how far ahead to look.
