@@ -11,6 +11,7 @@ import { linspace } from '../../lib/chart';
 export const histCurve = linspace(0, 36, 37).map((m) => [m, historyWeight(m)]);
 export const depthCurve = linspace(0, 60, 61).map((n) => [n, depthWeight(n)]);
 export const season = (period) => linspace(0, 24, 97).map((m) => [m, Math.sin((2 * Math.PI * m) / period)]);
+import ArchitectureDiagram from '../../components/writeup/ArchitectureDiagram.astro';
 
 ## Overview
 
@@ -281,3 +282,16 @@ $$
 
 The one-month labels are clipped hard because short horizons are mostly noise; the two-month fences are twice
 as wide so genuine medium-term swings survive.
+
+## The model
+
+One tabular network with a shared trunk and two heads, one per horizon.
+
+- **Numeric features** (lags, momentum, volatility, seasonal terms, macro lags, the reliability weight, the
+  relative indices) are standardised with a scaler fit on the training set.
+- **Categorical features** (ZIP, county, state, geo-cells) are mapped to integer IDs and looked up in learned
+  embedding tables. Categories never seen in training share one "unknown" embedding.
+
+<Figure caption="Embeddings and standardised numeric features are concatenated into $x \in \mathbb{R}^D$, passed through a shared MLP trunk, and read out by one linear head per horizon.">
+  <ArchitectureDiagram />
+</Figure>
