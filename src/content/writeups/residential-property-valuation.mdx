@@ -231,3 +231,19 @@ True H3 hexagon indexing was not available in the environment I worked in, so I 
 coordinates are aggregated to ZIP-month medians and latitude/longitude are rounded to three decimals, giving
 nested coarse and fine geo-cells. Alongside the ZIP, county and state IDs these act like a multi-scale
 positional encoding for space: the network can learn that neighbouring cells behave alike.
+
+### Macro lags
+
+Every macro series $X_t$ (mortgage rate, unemployment rate, ...) contributes lagged levels and differences at
+one, three and twelve months:
+
+$$
+\begin{aligned}
+X^{L1}_t &= X_{t-1}, & X^{D1}_t &= X_t - X_{t-1}, \\
+X^{L3}_t &= X_{t-3}, & X^{D3}_t &= X_t - X_{t-3}, \\
+X^{L12}_t &= X_{t-12}, & X^{D12}_t &= X_t - X_{t-12}.
+\end{aligned}
+\tag{15-17}
+$$
+
+These let the model react to changes in financing costs and local labour markets, not just their levels.
