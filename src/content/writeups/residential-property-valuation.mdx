@@ -77,3 +77,17 @@ n^{\text{list}}_{z,t} &= \#\{\text{listing-like events with a price}\}, &
 P^{\text{list}}_{z,t} &= \operatorname{median}(\text{listing-like prices}).
 \end{aligned}
 $$
+
+### The raw index
+
+Realised prices are better evidence than asking prices, so the raw index uses sales whenever a ZIP had any
+that month and falls back to listings otherwise:
+
+$$
+P^{\text{raw}}_{z,t} =
+\begin{cases}
+P^{\text{sold}}_{z,t}, & \text{if } n^{\text{sold}}_{z,t} > 0, \\[2pt]
+P^{\text{list}}_{z,t}, & \text{otherwise.}
+\end{cases}
+\tag{1}
+$$
