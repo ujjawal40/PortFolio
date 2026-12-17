@@ -41,3 +41,20 @@ f_\theta : \text{features}(z, t) \;\longmapsto\; \Big\{ \hat{Q}^{(1)}_\tau(z,t),
 $$
 
 The median ($\tau = 0.5$) is the point forecast; the 10th and 90th percentiles give an 80% prediction interval.
+
+## Building the event panel
+
+The listing histories arrive as nested lists of event records, one list per dwelling. Turning them into
+something a model can learn from took five steps:
+
+1. **Parse and normalise** each history: dates, times, prices and event types into consistent fields.
+2. **Explode** every history into one row per event, keeping the event's position in its sequence.
+3. **Extract fields** per event: calendar date and Unix timestamp, event type ("listed for sale",
+   "price change", "sold"), the quoted price and price per square foot when present, a rental flag, and MLS
+   metadata.
+4. **Pick a canonical time**: the high-resolution Unix timestamp when it exists, otherwise the calendar date.
+5. **Order within each property** by date, canonical time and sequence index, and compute the time since the
+   previous event and since the first one.
+
+The result is a clean, chronologically ordered panel of roughly **half a million** listing and sale events,
+each linked back to its property.
