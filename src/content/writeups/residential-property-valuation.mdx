@@ -405,3 +405,17 @@ other's expense. In the main experiment it picked a model at around epoch 15.
     { text: 'return the best network $f_{\\theta^\\star}$.' },
   ]}
 />
+
+## Evaluation
+
+### Splits
+
+Everything is split by calendar time, never at random, so the model is always scored on months it has not
+seen. With $t_{\max}$ the latest month in the panel:
+
+- **holdout**: the last two months, $t_{\max}$ and $t_{\max} - 1$;
+- **validation**: the two months before that;
+- **training**: everything earlier.
+
+On top of that, a **rolling 60-day backtest** with three folds: each fold holds out a different 60-day window
+and trains on all data before it. This checks that the model is not just fitting the final months.
