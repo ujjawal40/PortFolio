@@ -15,6 +15,7 @@ import ArchitectureDiagram from '../../components/writeup/ArchitectureDiagram.as
 export const pinCurve = (tau) => linspace(-2, 2, 81).map((u) => [u, pinball(tau, u)]);
 import MetricGrid from '../../components/writeup/MetricGrid.astro';
 import Algorithm from '../../components/writeup/Algorithm.astro';
+import BarChart from '../../components/writeup/BarChart.astro';
 
 ## Overview
 
@@ -467,3 +468,29 @@ Prediction intervals are judged by how often the 10th–90th band contains the t
 
 The two-month horizon is as good as or slightly better than the one-month horizon on most metrics:
 medium-term ZIP dynamics are smoother and easier to forecast than month-to-month wiggles.
+
+### Rolling backtest
+
+| Fold | Horizon | MAE | $R^2$ | WAPE | MdAPE |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 84.83 | 0.9738 | 0.0993 | 0.0466 |
+| 1 | 2 | 71.82 | 0.9837 | 0.0872 | 0.0459 |
+| 2 | 1 | 39.99 | 0.9977 | 0.0474 | 0.0411 |
+| 2 | 2 | 28.76 | 0.9976 | 0.0398 | 0.0341 |
+| 3 | 1 | 41.54 | 0.9932 | 0.0555 | 0.0279 |
+| 3 | 2 | 28.03 | 0.9978 | 0.0383 | 0.0335 |
+
+<Figure caption="Backtest MAE by fold. In every fold the two-month head beats the one-month head.">
+  <BarChart
+    title="Rolling 60-day backtest MAE by fold"
+    categories={['Fold 1', 'Fold 2', 'Fold 3']}
+    yLabel="MAE"
+    series={[
+      { name: '1 month ahead', values: [84.83, 39.99, 41.54], tone: 'sea' },
+      { name: '2 months ahead', values: [71.82, 28.76, 28.03], tone: 'sky' },
+    ]}
+  />
+</Figure>
+
+Accuracy holds up across time. The first fold, with the least training history, is the hardest; after that
+WAPE settles between 4% and 6%.
