@@ -510,3 +510,18 @@ features were reused and the trained model was applied without retraining.
 $R^2$ stays high, especially two months out, so the model still explains most of the cross-sectional variation
 in a new geography. Percentage errors are larger because this index is more volatile and nothing was
 re-fitted, and the intervals become very conservative: coverage near 100% with wide bands.
+
+<Figure caption="State-level MAE on the company index (number of ZIP × month cells in brackets). Virginia and Maryland are pulled up by a few high-priced, volatile ZIPs.">
+  <BarChart
+    title="MAE by state on the company index"
+    categories={['SC (80)', 'VA (74)', 'FL (67)', 'NC (55)', 'GA (48)', 'MD (31)', 'WV (10)']}
+    yLabel="MAE"
+    series={[
+      { name: '1 month ahead', values: [99.68, 153.58, 89.9, 107.44, 97.28, 128.81, 105.72], tone: 'sea' },
+      { name: '2 months ahead', values: [61.57, 92.44, 61.9, 66.9, 65.84, 83.16, 62.77], tone: 'sky' },
+    ]}
+  />
+</Figure>
+
+Most states land between \$60 and \$90 two-month MAE, and in every state the two-month head is more accurate
+than the one-month head.
