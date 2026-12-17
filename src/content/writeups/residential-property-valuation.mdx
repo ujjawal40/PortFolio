@@ -341,3 +341,20 @@ $$
     ]}
   />
 </Figure>
+
+On top of that sits an L1 term on the median, which steadies the point forecast early in training:
+
+$$
+\mathcal{L}^{(h)}_{\text{med}} = \mathbb{E}\big|\,y^{(h)} - \hat{y}^{(h)}_{0.5}\big|,
+\qquad
+\mathcal{L}^{(h)} = \mathcal{L}^{(h)}_{\text{pin}} + \lambda_{\text{med}}\, \mathcal{L}^{(h)}_{\text{med}},
+\quad \lambda_{\text{med}} = 0.5.
+$$
+
+The one-month loss is reweighted by reliability (Eq. 7), and the two horizons are summed:
+
+$$
+\tilde{\mathcal{L}}^{(1)} = \mathbb{E}\big[\, w_{z,t} \cdot \mathcal{L}^{(1)}_{z,t} \big],
+\qquad
+\mathcal{L}_{\text{total}} = \tilde{\mathcal{L}}^{(1)} + \mathcal{L}^{(2)}.
+$$
