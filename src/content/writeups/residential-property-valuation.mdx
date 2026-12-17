@@ -247,3 +247,16 @@ X^{L12}_t &= X_{t-12}, & X^{D12}_t &= X_t - X_{t-12}.
 $$
 
 These let the model react to changes in financing costs and local labour markets, not just their levels.
+
+## Targets: log returns
+
+The network never predicts a price level directly. It predicts the log return of the index one and two months
+ahead:
+
+$$
+R^{(h)}_{z,t} = \log\!\big(1 + P_{z,t+h}\big) - \log\!\big(1 + P_{z,t}\big), \qquad h \in \{1, 2\}.
+\tag{18-21}
+$$
+
+Working in log space puts a \$200k ZIP and a \$2M ZIP on the same scale and turns multiplicative moves into
+roughly additive ones. In practice this gave better-behaved label distributions and steadier optimisation.
