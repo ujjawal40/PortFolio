@@ -260,3 +260,24 @@ $$
 
 Working in log space puts a \$200k ZIP and a \$2M ZIP on the same scale and turns multiplicative moves into
 roughly additive ones. In practice this gave better-behaved label distributions and steadier optimisation.
+
+### State-aware winsorization
+
+A handful of ZIP-months jump implausibly from one month to the next. Within every (state, month) group, on the
+training set only, labels outside interquartile fences are clipped:
+
+$$
+\begin{aligned}
+\ell^{(1)} &= Q_1 - 1.5 \cdot \text{IQR}, & h^{(1)} &= Q_3 + 1.5 \cdot \text{IQR}, \\
+\ell^{(2)} &= Q_1 - 3.0 \cdot \text{IQR}, & h^{(2)} &= Q_3 + 3.0 \cdot \text{IQR},
+\end{aligned}
+\tag{22, 23}
+$$
+
+$$
+\tilde{R}^{(h)}_{z,t} = \operatorname{clip}\!\big(R^{(h)}_{z,t},\; \ell^{(h)},\; h^{(h)}\big).
+\tag{24, 25}
+$$
+
+The one-month labels are clipped hard because short horizons are mostly noise; the two-month fences are twice
+as wide so genuine medium-term swings survive.
