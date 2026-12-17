@@ -5,6 +5,11 @@ basedOn: Adapted from my paper “Enhancing Residential Property Valuation throu
 
 import Figure from '../../components/writeup/Figure.astro';
 import PipelineDiagram from '../../components/writeup/PipelineDiagram.astro';
+import LineChart from '../../components/writeup/LineChart.astro';
+import { depthWeight, historyWeight, pinball } from '../../lib/formulas';
+import { linspace } from '../../lib/chart';
+export const histCurve = linspace(0, 36, 37).map((m) => [m, historyWeight(m)]);
+export const depthCurve = linspace(0, 60, 61).map((n) => [n, depthWeight(n)]);
 
 ## Overview
 
@@ -151,3 +156,15 @@ $$
 The history term reaches 1.0 at a year and stops growing after two; the depth term grows with the log of the
 transaction count but never drops below 0.2, so sparse ZIPs still teach the model something. The weights
 scale the one-month loss during training (see [the loss](#loss-function)).
+
+<Figure caption="Left term of Eq. (7) against months of history (solid) and right term against transactions in the month (dashed). Both curves are computed from the formulas above at build time.">
+  <LineChart
+    title="Reliability weight components"
+    xLabel="months of history (solid) / transactions in the month (dashed)"
+    yLabel="weight"
+    series={[
+      { name: 'History weight, Eq. (5)', points: histCurve, tone: 'sea' },
+      { name: 'Depth weight, Eq. (6)', points: depthCurve, tone: 'sky', dashed: true },
+    ]}
+  />
+</Figure>
