@@ -534,3 +534,10 @@ than the one-month head.
   training stable in the presence of sparse ZIPs and extreme jumps.
 - **A carefully engineered tabular network goes a long way.** It gave competitive spatio-temporal forecasts
   without sequence models or graph neural networks, and it transferred to a new index with high $R^2$.
+
+## Next steps
+
+- Replace the approximate geo-tiling with true H3 indices and an explicit neighbour graph.
+- Stack the ZIP × month model with property-level hedonic models, so one system forecasts both the market and
+  each home's deviation from it.
+- Add local supply indicators, such as building permits and inventory, to the macro features.
