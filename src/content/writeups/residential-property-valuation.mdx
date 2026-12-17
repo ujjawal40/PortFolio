@@ -12,6 +12,7 @@ export const histCurve = linspace(0, 36, 37).map((m) => [m, historyWeight(m)]);
 export const depthCurve = linspace(0, 60, 61).map((n) => [n, depthWeight(n)]);
 export const season = (period) => linspace(0, 24, 97).map((m) => [m, Math.sin((2 * Math.PI * m) / period)]);
 import ArchitectureDiagram from '../../components/writeup/ArchitectureDiagram.astro';
+export const pinCurve = (tau) => linspace(-2, 2, 81).map((u) => [u, pinball(tau, u)]);
 
 ## Overview
 
@@ -327,3 +328,16 @@ the 90th percentile; at $\tau = 0.5$ it is half the absolute error. Averaged ove
 $$
 \mathcal{L}^{(h)}_{\text{pin}} = \frac{1}{3} \sum_{\tau \in \{0.1, 0.5, 0.9\}} \mathbb{E}\Big[\rho_\tau\big(y^{(h)} - \hat{y}^{(h)}_\tau\big)\Big].
 $$
+
+<Figure caption="Pinball loss $\rho_\tau(u)$ against the residual $u = y - \hat{y}_\tau$. The asymmetry is what turns each head output into a specific quantile.">
+  <LineChart
+    title="Pinball loss for three quantiles"
+    xLabel="residual u = y − ŷ"
+    yLabel="loss"
+    series={[
+      { name: 'τ = 0.1', points: pinCurve(0.1), tone: 'sand' },
+      { name: 'τ = 0.5', points: pinCurve(0.5), tone: 'sea' },
+      { name: 'τ = 0.9', points: pinCurve(0.9), tone: 'sky', dashed: true },
+    ]}
+  />
+</Figure>
