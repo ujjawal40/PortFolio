@@ -21,3 +21,23 @@ two months ahead, as a full predictive distribution rather than a single number.
 <Figure caption="The pipeline end to end: per-dwelling event histories are flattened, pooled into a ZIP × month index, turned into features and log-return labels, and fed to a multi-task quantile network.">
   <PipelineDiagram />
 </Figure>
+
+## The problem
+
+The raw data is a large, web-scraped set of US residential listings. Each dwelling has a unique property ID
+that joins three kinds of information:
+
+- **structured attributes**: bedrooms, bathrooms, square footage, lot size, year built, home type;
+- **location**: ZIP code, county, state, latitude and longitude;
+- **an event history**: a time-ordered list of listings, price changes and sales, each with a date and price.
+
+A few macro and market indicators (mortgage rate, unemployment, market "hotness" scores) come alongside.
+
+The goal is to learn one function that, for every ZIP $z$ and month $t$, predicts three quantiles of the
+one- and two-month-ahead log return of the ZIP's price index:
+
+$$
+f_\theta : \text{features}(z, t) \;\longmapsto\; \Big\{ \hat{Q}^{(1)}_\tau(z,t),\; \hat{Q}^{(2)}_\tau(z,t) \Big\}_{\tau \in \{0.1,\, 0.5,\, 0.9\}}
+$$
+
+The median ($\tau = 0.5$) is the point forecast; the 10th and 90th percentiles give an 80% prediction interval.
