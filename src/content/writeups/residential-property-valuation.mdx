@@ -419,3 +419,25 @@ seen. With $t_{\max}$ the latest month in the panel:
 
 On top of that, a **rolling 60-day backtest** with three folds: each fold holds out a different 60-day window
 and trains on all data before it. This checks that the model is not just fitting the final months.
+
+### Metrics
+
+Predicted log returns are mapped back to price levels and scored in dollars. With $P_i$ the true level,
+$\hat{P}_i$ the predicted median and $\bar{P}$ the mean level:
+
+$$
+\text{MAE} = \frac{1}{n}\sum_i \big|P_i - \hat{P}_i\big|,
+\qquad
+R^2 = 1 - \frac{\sum_i (P_i - \hat{P}_i)^2}{\sum_i (P_i - \bar{P})^2},
+$$
+
+$$
+\text{WAPE} = \frac{\sum_i |P_i - \hat{P}_i|}{\sum_i |P_i|},
+\qquad
+\text{MdAPE} = \operatorname{median}_i \frac{|P_i - \hat{P}_i|}{|P_i|},
+\qquad
+\text{Pct}_{10} = \frac{1}{n}\sum_i \mathbb{1}\!\left[\frac{|P_i - \hat{P}_i|}{|P_i|} \le 0.1\right].
+$$
+
+Prediction intervals are judged by how often the 10th–90th band contains the truth (coverage, ideally near
+0.8) and how wide it is relative to the price (sharpness).
