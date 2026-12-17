@@ -125,3 +125,29 @@ $$
 
 They become cross-sectional features later: a ZIP priced well above its county tends to behave differently
 from one at the county median.
+
+## Reliability weights
+
+Not every ZIP-month deserves the same trust. A ZIP that entered the data last month with two listings says much
+less than one with two years of history and dozens of sales. Each observation gets a weight from two things:
+how long the ZIP has been observed, $A_{z,t}$ months, and how many transactions it had that month,
+$n^{\text{tx}}_{z,t} = \max(n^{\text{sold}}_{z,t},\, n^{\text{list}}_{z,t})$.
+
+$$
+w^{\text{hist}}_{z,t} = \frac{\log\!\big(1 + \min(A_{z,t},\, 24)\big)}{\log(1 + 12)}
+\tag{5}
+$$
+
+$$
+w^{\text{tx}}_{z,t} = \max\!\left( \frac{\log(1 + n^{\text{tx}}_{z,t})}{3},\; 0.2 \right)
+\tag{6}
+$$
+
+$$
+w_{z,t} = \min\!\left( w^{\text{hist}}_{z,t} \cdot w^{\text{tx}}_{z,t},\; 1.0 \right)
+\tag{7}
+$$
+
+The history term reaches 1.0 at a year and stops growing after two; the depth term grows with the log of the
+transaction count but never drops below 0.2, so sparse ZIPs still teach the model something. The weights
+scale the one-month loss during training (see [the loss](#loss-function)).
