@@ -525,3 +525,12 @@ re-fitted, and the intervals become very conservative: coverage near 100% with w
 
 Most states land between \$60 and \$90 two-month MAE, and in every state the two-month head is more accurate
 than the one-month head.
+
+## What I took away
+
+- **Two months is easier than one.** Both in sample and out of sample, the longer horizon is more predictable,
+  most likely because medium-term price movements are smoother than month-to-month noise.
+- **Data hygiene mattered as much as architecture.** Reliability weighting and winsorization were what made
+  training stable in the presence of sparse ZIPs and extreme jumps.
+- **A carefully engineered tabular network goes a long way.** It gave competitive spatio-temporal forecasts
+  without sequence models or graph neural networks, and it transferred to a new index with high $R^2$.
