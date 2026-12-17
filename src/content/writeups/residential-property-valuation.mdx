@@ -58,3 +58,22 @@ something a model can learn from took five steps:
 
 The result is a clean, chronologically ordered panel of roughly **half a million** listing and sale events,
 each linked back to its property.
+
+## From events to a ZIP × month index
+
+Only non-rental events from January 2022 onward are kept. Each event goes into a month bucket,
+$t = \operatorname{floor\_to\_month}(\text{event date})$, and into one of two families:
+
+- **listing-like** events (new listings, relistings, price changes), which carry *asking* prices;
+- **sold-like** events (sales, closings), which carry *realised* prices.
+
+For every ZIP $z$ (in county $c$ and state $s$) and month $t$:
+
+$$
+\begin{aligned}
+n^{\text{sold}}_{z,t} &= \#\{\text{sold-like events with a price}\}, &
+P^{\text{sold}}_{z,t} &= \operatorname{median}(\text{sold-like prices}), \\
+n^{\text{list}}_{z,t} &= \#\{\text{listing-like events with a price}\}, &
+P^{\text{list}}_{z,t} &= \operatorname{median}(\text{listing-like prices}).
+\end{aligned}
+$$
