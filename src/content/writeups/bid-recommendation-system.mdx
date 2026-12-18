@@ -12,6 +12,8 @@ export const winCurve = ratios.map((r) => [r, 0.9 / (1 + Math.exp(4 * (r - 1.05)
 export const evCurve = winCurve.map(([r, p]) => [r, expectedValue(p, r)]);
 import BidArchitectureDiagram from '../../components/writeup/BidArchitectureDiagram.astro';
 import Algorithm from '../../components/writeup/Algorithm.astro';
+export const adjCurve = linspace(0, 2.5, 101).map((r) => [r, sigmoidAdjustment(r)]);
+export const parity = [[0, 1], [2.5, 1]];
 
 ## Overview
 
@@ -224,3 +226,24 @@ $$
 \text{adjustment}(r) = \frac{2}{1 + e^{\,k (r - 1)}}, \qquad r = \frac{\text{fee}}{\text{benchmark}}, \quad k = 3.
 \tag{4}
 $$
+
+<Figure caption="The retired adjustment from Eq. (4) with $k = 3$: it nearly doubles the win probability for very cheap fees and drives it towards zero for expensive ones, with a steepness nobody had validated against data.">
+  <LineChart
+    title="Legacy sigmoid adjustment against fee ratio"
+    xLabel="r = fee ÷ benchmark"
+    yLabel="multiplier on P(Win)"
+    series={[
+      { name: 'adjustment(r), k = 3', points: adjCurve, tone: 'sea' },
+      { name: 'no adjustment', points: parity, tone: 'sand', dashed: true },
+    ]}
+  />
+</Figure>
+
+It was replaced because:
+
+- the steepness $k$ was picked by hand, never fitted;
+- one flat segment average as the benchmark distorted deals whose context differed from the segment mean, such
+  as a cheap property type in an expensive segment;
+- cheap fees could be pushed straight to the probability ceiling;
+- it was circular: the regressor predicts a fee appropriate to the context, and the adjustment then treated
+  that same fee as a competitive undercut.
