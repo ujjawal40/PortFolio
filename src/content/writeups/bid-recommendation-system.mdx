@@ -10,6 +10,7 @@ import { expectedValue, sigmoidAdjustment } from '../../lib/formulas';
 export const ratios = linspace(0.4, 2, 65);
 export const winCurve = ratios.map((r) => [r, 0.9 / (1 + Math.exp(4 * (r - 1.05)))]);
 export const evCurve = winCurve.map(([r, p]) => [r, expectedValue(p, r)]);
+import BidArchitectureDiagram from '../../components/writeup/BidArchitectureDiagram.astro';
 
 ## Overview
 
@@ -51,4 +52,21 @@ explicit instead of leaving it to instinct.
       { name: 'EV = fee × P(Win)', points: evCurve, tone: 'sand', dashed: true },
     ]}
   />
+</Figure>
+
+## System architecture
+
+It ships as a small full-stack application with three layers:
+
+- a **React frontend** with a six-field bid form (business segment, property type, state, office, target
+  turnaround time, distance) and a results panel showing the predicted fee, its confidence band, the win
+  probability, the expected value and a plain-language recommendation;
+- a **Flask API** that expands those six inputs into the full engineered feature set from precomputed group
+  statistics and runs both models;
+- an **offline training pipeline** that cleans the bid history, engineers features and exports both models as
+  portable LightGBM text files with metadata. All hyperparameters, paths and feature exclusions live in one
+  config module rather than in the serving code.
+
+<Figure caption="The fee predicted by Phase 1A is fed into Phase 1B, so the two models are connected rather than independent. The dashed arrow is the offline pipeline shipping model files to the API.">
+  <BidArchitectureDiagram />
 </Figure>
