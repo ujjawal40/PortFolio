@@ -88,3 +88,19 @@ It ships as a small full-stack application with three layers:
     { text: 'return $\\hat{y}$, $\\hat{p}$, EV, confidence and recommendation text.' },
   ]}
 />
+
+## Feature engineering
+
+This is where most of the work went. Taken one at a time, the raw numeric inputs (turnaround time, distance,
+local demographics) are almost uncorrelated with the fee. Nearly all the predictive power comes from
+engineered features that describe the *market context* of a bid. They fall into nine families:
+
+1. **Rolling time series**: 90-day rolling means, counts and spreads of fees by segment, property type and office.
+2. **Client lags**: the client's previous fee, days since their last bid, and similar.
+3. **Cumulative client history**: total bids and wins with the client, their win rate and average fee.
+4. **Group aggregates**: average and spread of fees by office, state, segment, property type and client.
+5. **Interactions**: products of features, such as distance × local volume.
+6. **Categorical encodings**: frequency and label encodings for high-cardinality IDs.
+7. **Temporal trends**: days since the start of the data, quarterly averages, season.
+8. **Ratios**: fee and turnaround time relative to their group averages.
+9. **Utilities**: a numeric building size and a fee z-score.
