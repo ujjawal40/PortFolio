@@ -115,3 +115,22 @@ $$
 \text{segment\_avg\_fee}_i = \frac{\sum_{j \in \text{segment},\, j \neq i} \text{BidFee}_j}{|\text{segment}| - 1}.
 \tag{2}
 $$
+
+It costs nothing extra to compute: take each group's sum and count once, then subtract the row's own value.
+
+<Algorithm
+  title="Algorithm 2 · Leave-one-out group mean"
+  require="Rows with group key $g_i$ and target $y_i$."
+  ensure="Leave-one-out mean $m_i$ for every row."
+  steps={[
+    { text: 'for each group $g$ do' },
+    { text: '$S_g \\leftarrow \\sum_{i : g_i = g} y_i$, $\\;N_g \\leftarrow |\\{i : g_i = g\\}|$', depth: 1 },
+    { text: 'end for' },
+    { text: 'for each row $i$ do' },
+    { text: 'if $N_{g_i} > 1$ then', depth: 1 },
+    { text: '$m_i \\leftarrow (S_{g_i} - y_i) / (N_{g_i} - 1)$', depth: 2 },
+    { text: 'end if', depth: 1 },
+    { text: 'Rows alone in their group fall back to the global mean.', depth: 1 },
+    { text: 'end for' },
+  ]}
+/>
