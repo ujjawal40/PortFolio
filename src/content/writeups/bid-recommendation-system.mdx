@@ -375,3 +375,12 @@ files: small, portable and diffable in version control.
   on every count.
 - **Suspicious importance is a bug report.** Leave-one-out aggregation and the `JobCount` fix cost headline
   accuracy and bought numbers that hold up in production.
+
+## Next steps
+
+- Calibrate the win probabilities with Platt scaling or isotonic regression, where they run slightly
+  overconfident in the middle of the range.
+- Train the fee model on $\log(\text{fee})$ to cut the large percentage errors on small bids.
+- Update the models online as new outcomes arrive, so group statistics don't go stale.
+- Optimise a whole portfolio of open bids at once under capacity and revenue constraints.
+- Show per-prediction SHAP explanations in the app, and A/B test recommendations against human pricing.
