@@ -200,3 +200,17 @@ $$
 Every feature derived from the target (win rates, win counts) is excluded from this model, and a small
 positive-class weight balances the classes. Crucially, the historical **fee is a feature**, which is what the
 next section is about.
+
+## Fee-conditioned win probability
+
+Because the classifier saw each historical bid together with its actual fee and outcome, it learned how win
+probability moves with price inside each market context. At serving time the fee predicted by Phase 1A is
+injected as that feature:
+
+$$
+P(\text{Win} \mid \text{context}, \text{fee}) = f_{\text{classifier}}\Big(\text{context},\; \text{BidFee} = \hat{f}_{\text{regressor}}(\text{context})\Big).
+\tag{3}
+$$
+
+The fee turns out to be a subtle signal rather than a dominant one, which makes sense: the data never shows the
+same deal bid at several different prices.
