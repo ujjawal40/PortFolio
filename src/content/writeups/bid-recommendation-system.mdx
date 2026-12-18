@@ -333,3 +333,17 @@ The recommendation text is generated from the numbers, not written by hand:
 A few business rules always apply: the fee never drops below a floor, the win probability is clamped away from
 0% and 100%, and win confidence can never exceed fee confidence. Segments with deep history produce confident
 recommendations; thin segments are explicitly marked less certain.
+
+## Guarding against overfitting
+
+Overfitting was the main risk throughout, so it was attacked from several sides at once:
+
+1. L1 and L2 penalties on leaf values;
+2. fewer leaves and a depth cap;
+3. feature and row subsampling for every tree;
+4. a minimum number of samples per leaf;
+5. early stopping on validation loss;
+6. **chronological** 60/20/20 train/validation/test splits, so the model is always tested on later bids than it
+   trained on;
+7. leave-one-out aggregation for all target-derived features;
+8. SHAP-guided removal of noisy features.
