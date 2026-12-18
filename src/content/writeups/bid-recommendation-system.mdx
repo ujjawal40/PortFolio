@@ -366,3 +366,12 @@ fallback, edge cases such as a zero benchmark, the response schema, the EV formu
 
 The frontend deploys to Vercel, the API runs under gunicorn on Render, and the models travel as LightGBM text
 files: small, portable and diffable in version control.
+
+## What I took away
+
+- **Frame the decision, not just the prediction.** Predicting a fee is easy to evaluate and not that useful on
+  its own; expected value is what the business actually optimises.
+- **Connect the models.** Letting the classifier learn fee sensitivity from data beat a hand-tuned adjustment
+  on every count.
+- **Suspicious importance is a bug report.** Leave-one-out aggregation and the `JobCount` fix cost headline
+  accuracy and bought numbers that hold up in production.
