@@ -357,3 +357,12 @@ Overfitting was the main risk throughout, so it was attacked from several sides 
 - **Outliers.** Fees were capped at the 99th percentile; the raw data contained absurd values from data-entry
   errors.
 - **Survivor bias.** Fields that only exist for won work were excluded wholesale, the same trap as `JobCount`.
+
+## Testing and deployment
+
+The service has a unit-test suite that runs in GitHub Actions on two Python versions without needing model
+files or data. It covers input validation, the confidence logic and its hierarchy, the fee-sensitivity
+fallback, edge cases such as a zero benchmark, the response schema, the EV formula and post-processing.
+
+The frontend deploys to Vercel, the API runs under gunicorn on Render, and the models travel as LightGBM text
+files: small, portable and diffable in version control.
