@@ -291,3 +291,17 @@ $$
 \text{win\_confidence} = \min\big(\text{win\_model\_confidence},\; \text{fee\_confidence}\big).
 \tag{6}
 $$
+
+<Algorithm
+  title="Algorithm 4 · Confidence levels"
+  require="Segment and state record counts $n_{\text{seg}}, n_{\text{st}}$; fee $\hat{y}$ and band width $b$; win probability $\hat{p}$. Levels are ordered low < medium < high."
+  ensure="Fee and win confidence levels."
+  steps={[
+    { text: '$c_{\\text{data}} \\leftarrow$ level of $\\min(n_{\\text{seg}}, n_{\\text{st}})$ against count thresholds' },
+    { text: '$c_{\\text{band}} \\leftarrow$ level of $b / \\hat{y}$ against band-ratio thresholds' },
+    { text: '$c_{\\text{fee}} \\leftarrow \\min(c_{\\text{data}}, c_{\\text{band}})$' },
+    { text: '$c_{\\text{model}} \\leftarrow$ level of $|\\hat{p} - 0.5|$' },
+    { text: '$c_{\\text{win}} \\leftarrow \\min(c_{\\text{model}}, c_{\\text{fee}})$' },
+    { text: 'return $c_{\\text{fee}}, c_{\\text{win}}$' },
+  ]}
+/>
