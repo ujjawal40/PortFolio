@@ -314,3 +314,9 @@ Four training windows were compared, from the full multi-year history down to on
 years. The surprise was that a mid-length window starting in 2023 matched the full history on test error with a
 fraction of the data and less overfitting, while windows starting a year earlier or later did clearly worse.
 The likeliest explanation is a regime shift in the market around 2022–2023 that makes older bids misleading.
+
+### Regularisation search
+
+A grid of sixteen configurations traded L1/L2 strength against tree size and depth. Weak regularisation gave
+the lowest raw test error but overfit badly; aggressive regularisation underfit. The production setting sits
+between them, accepting slightly higher test error in exchange for a train/test gap inside the target.
