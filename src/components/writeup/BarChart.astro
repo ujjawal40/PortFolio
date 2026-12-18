@@ -1,0 +1,124 @@
+---
+import { linearScale, niceTicks } from '../../lib/chart';
+
+type Tone = 'sea' | 'sky' | 'sand';
+interface Series {
+  name: string;
+  values: number[];
+  tone?: Tone;
+}
+interface Props {
+  title: string;
+  categories: string[];
+  series: Series[];
+  yLabel?: string;
+  unit?: string;
+}
+
+const { title, categories, series, yLabel, unit = '' } = Astro.props;
+const W = 640;
+const H = 280;
+const M = { top: 16, right: 12, bottom: 40, left: 58 };
+const fills: Record<Tone, string> = { sea: 'var(--sea)', sky: 'var(--sky)', sand: '#d9b77a' };
+const toneOf = (s: Series, j: number): Tone => s.tone ?? (['sea', 'sky', 'sand'] as Tone[])[j % 3];
+const max = Math.max(...series.flatMap((s) => s.values));
+const ticks = niceTicks(0, max * 1.08, 5);
+const top = ticks[ticks.length - 1];
+const y = linearScale([0, top], [H - M.bottom, M.top]);
+const band = (W - M.left - M.right) / categories.length;
+const barW = (band * 0.72) / series.length;
+---
+
+<svg viewBox={`0 0 ${W} ${H}`} class="chart" role="img" aria-label={title}>
+  <title>{title}</title>
+  {ticks.map((t) => (
+    <g>
+      <line x1={M.left} x2={W - M.right} y1={y(t)} y2={y(t)} class="grid" />
+      <text x={M.left - 8} y={y(t)} class="tick" text-anchor="end" dominant-baseline="middle">
+        {unit}
+        {t}
+      </text>
+    </g>
+  ))}
+  {categories.map((c, i) => {
+    const x0 = M.left + i * band + band * 0.14;
+    return (
+      <g>
+        {series.map((s, j) => (
+          <rect
+            x={x0 + j * barW}
+            y={y(s.values[i])}
+            width={barW - 3}
+            height={y(0) - y(s.values[i])}
+            fill={fills[toneOf(s, j)]}
+            rx="2"
+          >
+            <title>{`${s.name}, ${c}: ${unit}${s.values[i]}`}</title>
+          </rect>
+        ))}
+        <text
+          x={M.left + i * band + band / 2}
+          y={H - M.bottom + 20}
+          class="tick"
+          text-anchor="middle"
+        >
+          {c}
+        </text>
+      </g>
+    );
+  })}
+  {yLabel && (
+    <text
+      transform={`translate(14 ${(H - M.bottom + M.top) / 2}) rotate(-90)`}
+      class="axis"
+      text-anchor="middle"
+    >
+      {yLabel}
+    </text>
+  )}
+</svg>
+<ul class="legend">
+  {series.map((s, j) => (
+    <li>
+      <span class="swatch" style={`background:${fills[toneOf(s, j)]}`} />
+      {s.name}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .chart {
+    display: block;
+    width: 100%;
+    min-width: 30rem;
+    height: auto;
+  }
+  .grid {
+    stroke: var(--rule);
+  }
+  .tick {
+    font-size: 12px;
+    fill: var(--muted);
+  }
+  .axis {
+    font-size: 12px;
+    fill: var(--fg);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    list-style: none;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    font-size: 0.85rem;
+  }
+  .swatch {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 2px;
+    margin-right: 0.35rem;
+    vertical-align: -1px;
+  }
+</style>

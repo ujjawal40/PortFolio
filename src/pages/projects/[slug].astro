@@ -4,6 +4,8 @@ import GithubIcon from '../../components/GithubIcon.astro';
 import { projects, type Project } from '../../data/projects';
 import { slugify } from '../../lib/slug';
 import { getRepoInfo } from '../../lib/github';
+import { getCollection, render } from 'astro:content';
+import 'katex/dist/katex.min.css';
 
 export function getStaticPaths() {
   return projects.map((project, i) => ({
@@ -19,6 +21,11 @@ const { project, prev, next } = Astro.props as {
 };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const repoUrl = `https://github.com/${project.repo}`;
+const slug = slugify(project.name);
+const [writeup] = await getCollection('writeups', (e) => e.data.project === slug);
+const rendered = writeup ? await render(writeup) : null;
+const Content = rendered?.Content;
+const toc = rendered?.headings.filter((h) => h.depth === 2) ?? [];
 const info = await getRepoInfo(project.repo);
 const updated = info
   ? new Date(info.pushedAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
@@ -72,6 +79,24 @@ const updated = info
         </a>
       )}
     </p>
+    {Content && (
+      <section class="writeup prose" aria-label="Write-up">
+        {writeup?.data.basedOn && <p class="based-on muted">{writeup.data.basedOn}</p>}
+        {toc.length > 2 && (
+          <nav class="toc" aria-label="On this page">
+            <p class="toc-title">On this page</p>
+            <ol>
+              {toc.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <Content />
+      </section>
+    )}
     <nav class="pager" aria-label="More projects">
       {prev ? <a href={`${base}/projects/${slugify(prev.name)}/`}>← {prev.name}</a> : <span />}
       {next && <a href={`${base}/projects/${slugify(next.name)}/`}>{next.name} →</a>}
@@ -110,6 +135,26 @@ const updated = info
     padding-top: 1rem;
     border-top: 1px solid var(--rule);
     font-size: 0.95rem;
+  }
+  .toc {
+    margin: 1.5rem 0 2rem;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+  .toc-title {
+    margin: 0 0 0.4rem;
+    font-weight: 600;
+    color: var(--sea);
+  }
+  .toc ol {
+    margin: 0;
+    columns: 2 14rem;
+    column-gap: 2rem;
+  }
+  .based-on {
+    font-size: 0.9rem;
   }
   .facts {
     display: flex;

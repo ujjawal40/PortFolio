@@ -1,0 +1,109 @@
+---
+// Shared-trunk, two-head quantile network (Section V of the write-up).
+const boxes = [
+  { x: 20, y: 30, w: 160, h: 64, title: 'Numeric features', sub: 'lags, momentum, macro' },
+  { x: 20, y: 196, w: 160, h: 64, title: 'Categorical IDs', sub: 'ZIP, county, state, geo-cell' },
+  { x: 210, y: 196, w: 130, h: 64, title: 'Embeddings', sub: 'one table per ID' },
+  { x: 210, y: 30, w: 130, h: 64, title: 'Concatenate', sub: 'x ∈ ℝᴰ' },
+  {
+    x: 380,
+    y: 95,
+    w: 150,
+    h: 110,
+    title: 'Shared MLP trunk',
+    sub: '384 units · ReLU',
+    sub2: 'dropout 0.15',
+  },
+  { x: 570, y: 30, w: 130, h: 64, title: 'Head h = 1', sub: 'q̂ at τ = .1 .5 .9', head: true },
+  { x: 570, y: 196, w: 130, h: 64, title: 'Head h = 2', sub: 'q̂ at τ = .1 .5 .9', head: true },
+];
+const arrows = [
+  'M180,62 L206,62',
+  'M180,228 L206,228',
+  'M275,196 L275,98',
+  'M340,62 C360,62 360,130 376,130',
+  'M530,130 C550,130 550,62 566,62',
+  'M530,170 C550,170 550,228 566,228',
+];
+---
+
+<svg
+  viewBox="0 0 720 290"
+  class="diagram"
+  role="img"
+  aria-label="Network architecture: numeric features and embedded categorical IDs are concatenated, passed through a shared MLP trunk, then two heads predict three quantiles for each horizon"
+>
+  <defs>
+    <marker
+      id="arch-arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--sea)" />
+    </marker>
+  </defs>
+  {arrows.map((d) => (
+    <path d={d} class="arrow" marker-end="url(#arch-arrow)" />
+  ))}
+  {boxes.map((b) => (
+    <g>
+      <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="8" class={b.head ? 'box head' : 'box'} />
+      <text
+        x={b.x + b.w / 2}
+        y={b.y + b.h / 2 - (b.sub2 ? 16 : 6)}
+        class="title"
+        text-anchor="middle"
+      >
+        {b.title}
+      </text>
+      <text
+        x={b.x + b.w / 2}
+        y={b.y + b.h / 2 + (b.sub2 ? 6 : 14)}
+        class="sub"
+        text-anchor="middle"
+      >
+        {b.sub}
+      </text>
+      {b.sub2 && (
+        <text x={b.x + b.w / 2} y={b.y + b.h / 2 + 24} class="sub" text-anchor="middle">
+          {b.sub2}
+        </text>
+      )}
+    </g>
+  ))}
+</svg>
+
+<style>
+  .diagram {
+    display: block;
+    width: 100%;
+    min-width: 34rem;
+    height: auto;
+  }
+  .box {
+    fill: var(--bg);
+    stroke: var(--sea);
+    stroke-width: 1.5;
+  }
+  .box.head {
+    fill: var(--sky-soft);
+  }
+  .title {
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--fg);
+  }
+  .sub {
+    font-size: 11.5px;
+    fill: var(--muted);
+  }
+  .arrow {
+    fill: none;
+    stroke: var(--sea);
+    stroke-width: 1.5;
+  }
+</style>

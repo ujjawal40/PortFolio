@@ -2,6 +2,7 @@
 import type { Project } from '../data/projects';
 import GithubIcon from './GithubIcon.astro';
 import { slugify } from '../lib/slug';
+import { getCollection } from 'astro:content';
 
 interface Props {
   project: Project;
@@ -10,6 +11,8 @@ interface Props {
 const { project } = Astro.props;
 const repoUrl = `https://github.com/${project.repo}`;
 const pageUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/projects/${slugify(project.name)}/`;
+const hasWriteup =
+  (await getCollection('writeups', (e) => e.data.project === slugify(project.name))).length > 0;
 const headingId = `project-${project.repo.split('/')[1].toLowerCase()}`;
 ---
 
@@ -32,6 +35,11 @@ const headingId = `project-${project.repo.split('/')[1].toLowerCase()}`;
     {project.demo && (
       <a class="btn btn-solid" href={project.demo} aria-label={`Live demo of ${project.name}`}>
         Live demo ↗
+      </a>
+    )}
+    {hasWriteup && (
+      <a class="btn" href={pageUrl}>
+        Read the write-up
       </a>
     )}
   </p>

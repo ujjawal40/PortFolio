@@ -1,0 +1,75 @@
+---
+import { renderInlineMath } from '../../lib/math';
+
+interface Step {
+  text: string;
+  depth?: number;
+}
+interface Props {
+  title: string;
+  require?: string;
+  ensure?: string;
+  steps: Step[];
+}
+
+const { title, require, ensure, steps } = Astro.props;
+const KEYWORD = /^(end for|end if|for|if|return|break)\b/;
+
+function line(text: string): string {
+  const m = text.match(KEYWORD);
+  if (!m) return renderInlineMath(text);
+  return `<strong>${m[1]}</strong>${renderInlineMath(text.slice(m[1].length))}`;
+}
+---
+
+<figure class="algorithm">
+  <figcaption>
+    <strong>{title}</strong>
+  </figcaption>
+  {require && (
+    <p class="io">
+      <strong>Require:</strong> <span set:html={renderInlineMath(require)} />
+    </p>
+  )}
+  {ensure && (
+    <p class="io">
+      <strong>Ensure:</strong> <span set:html={renderInlineMath(ensure)} />
+    </p>
+  )}
+  <ol>
+    {steps.map((s) => (
+      <li style={`--depth:${s.depth ?? 0}`} set:html={line(s.text)} />
+    ))}
+  </ol>
+</figure>
+
+<style>
+  .algorithm {
+    margin: 2rem 0;
+    padding: 0.9rem 1.1rem;
+    background: var(--surface);
+    border-top: 2px solid var(--fg);
+    border-bottom: 2px solid var(--fg);
+    font-size: 0.93rem;
+  }
+  figcaption {
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--fg);
+  }
+  .io {
+    margin: 0.25rem 0;
+  }
+  ol {
+    margin: 0.5rem 0 0;
+    padding-left: 2rem;
+  }
+  li {
+    padding-left: calc(var(--depth) * 1.4rem);
+    max-width: none;
+  }
+  li::marker {
+    color: var(--muted);
+    font-size: 0.85em;
+  }
+</style>

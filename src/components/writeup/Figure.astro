@@ -1,0 +1,35 @@
+---
+import { renderInlineMath } from '../../lib/math';
+
+interface Props {
+  caption: string;
+  id?: string;
+}
+
+const { caption, id } = Astro.props;
+---
+
+<figure class="figure" id={id}>
+  <div class="figure-body">
+    <slot />
+  </div>
+  <figcaption set:html={renderInlineMath(caption)} />
+</figure>
+
+<style>
+  .figure {
+    margin: 2rem 0;
+    padding: 1rem 1rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+  .figure-body {
+    overflow-x: auto;
+  }
+  figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+</style>

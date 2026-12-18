@@ -1,0 +1,92 @@
+---
+// End-to-end pipeline from raw listing histories to quantile forecasts.
+const steps = [
+  ['Listing / sale', 'event sequences'],
+  ['Event panel', '~0.5M events'],
+  ['ZIP × month', 'pooled index'],
+  ['Features +', 'log-return labels'],
+  ['Multi-task', 'quantile network'],
+  ['Forecasts', 'h = 1, 2 months'],
+];
+const w = 104;
+const gap = 18;
+---
+
+<svg
+  viewBox="0 0 716 96"
+  class="diagram"
+  role="img"
+  aria-label={`Pipeline: ${steps.map((s) => s.join(' ')).join(' → ')}`}
+>
+  <defs>
+    <marker
+      id="pipe-arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="6"
+      markerHeight="6"
+      orient="auto"
+    >
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--sea)" />
+    </marker>
+  </defs>
+  {steps.map(([a, b], i) => {
+    const x = 2 + i * (w + gap);
+    return (
+      <g>
+        <rect
+          x={x}
+          y="14"
+          width={w}
+          height="64"
+          rx="8"
+          class={i === steps.length - 1 ? 'box last' : 'box'}
+        />
+        <text x={x + w / 2} y="42" class="title" text-anchor="middle">
+          {a}
+        </text>
+        <text x={x + w / 2} y="60" class="sub" text-anchor="middle">
+          {b}
+        </text>
+        {i < steps.length - 1 && (
+          <path
+            d={`M${x + w + 2},46 L${x + w + gap - 2},46`}
+            class="arrow"
+            marker-end="url(#pipe-arrow)"
+          />
+        )}
+      </g>
+    );
+  })}
+</svg>
+
+<style>
+  .diagram {
+    display: block;
+    width: 100%;
+    min-width: 36rem;
+    height: auto;
+  }
+  .box {
+    fill: var(--bg);
+    stroke: var(--sea);
+    stroke-width: 1.5;
+  }
+  .box.last {
+    fill: var(--sky-soft);
+  }
+  .title {
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: var(--fg);
+  }
+  .sub {
+    font-size: 11px;
+    fill: var(--muted);
+  }
+  .arrow {
+    stroke: var(--sea);
+    stroke-width: 1.5;
+  }
+</style>
