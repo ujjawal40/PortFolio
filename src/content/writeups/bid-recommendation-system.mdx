@@ -163,3 +163,15 @@ uses the set at the minimum, about a fifth smaller than where it started.
     { text: 'return $F_{k^\\star}$ with $k^\\star = \\arg\\min_k e_k$.' },
   ]}
 />
+
+## Choosing the model
+
+Three families were compared on the same splits:
+
+- **Econometric panel models** (pooled OLS, fixed effects, random effects), the standard tools of real-estate
+  economics. They could not capture the non-linear interactions between market context features and explained
+  only a small part of the fee variance.
+- **XGBoost**, a strong gradient-boosting baseline. Close on accuracy, but it overfit far more under comparable
+  settings.
+- **LightGBM**, selected for accuracy, training speed, native categorical handling and good behaviour with
+  high-cardinality IDs like office and client.
