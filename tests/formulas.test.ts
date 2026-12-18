@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { depthWeight, historyWeight, pinball, reliabilityWeight } from '../src/lib/formulas';
+import {
+  depthWeight,
+  expectedValue,
+  historyWeight,
+  pinball,
+  reliabilityWeight,
+  sigmoidAdjustment,
+} from '../src/lib/formulas';
 
 describe('reliability weights', () => {
   it('history weight is 1 at 12 months and flat after 24', () => {
@@ -27,5 +34,24 @@ describe('pinball loss', () => {
   it('is half the absolute error at the median', () => {
     expect(pinball(0.5, -4)).toBe(2);
     expect(pinball(0.5, 4)).toBe(2);
+  });
+});
+
+describe('bid expected value', () => {
+  it('prefers a likely modest win over an unlikely big one', () => {
+    expect(expectedValue(0.6, 100)).toBeGreaterThan(expectedValue(0.2, 200));
+  });
+});
+
+describe('sigmoid adjustment', () => {
+  it('is exactly 1 at parity and decreases with the fee ratio', () => {
+    expect(sigmoidAdjustment(1)).toBe(1);
+    expect(sigmoidAdjustment(0.8)).toBeGreaterThan(1);
+    expect(sigmoidAdjustment(1.2)).toBeLessThan(1);
+  });
+
+  it('is bounded by 0 and 2', () => {
+    expect(sigmoidAdjustment(-10)).toBeLessThanOrEqual(2);
+    expect(sigmoidAdjustment(10)).toBeGreaterThanOrEqual(0);
   });
 });
