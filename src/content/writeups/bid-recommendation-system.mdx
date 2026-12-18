@@ -305,3 +305,12 @@ $$
     { text: 'return $c_{\\text{fee}}, c_{\\text{win}}$' },
   ]}
 />
+
+## Experiments that shaped the model
+
+### How much history to train on
+
+Four training windows were compared, from the full multi-year history down to only the most recent couple of
+years. The surprise was that a mid-length window starting in 2023 matched the full history on test error with a
+fraction of the data and less overfitting, while windows starting a year earlier or later did clearly worse.
+The likeliest explanation is a regime shift in the market around 2022–2023 that makes older bids misleading.
