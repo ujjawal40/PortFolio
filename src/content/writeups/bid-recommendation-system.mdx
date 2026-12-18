@@ -141,3 +141,25 @@ The segment's average fee is by far the most important feature, followed by the 
 averages. That matches how the business works: a bid's price is driven mostly by which market it sits in and
 what similar engagements usually cost, and only then refined by the specifics of the deal: turnaround time,
 distance, client history.
+
+### SHAP-guided backward elimination
+
+More features were not better. Starting from the full set, features were ranked by mean absolute SHAP value
+and removed in 10% steps from the bottom, retraining and checking test error each time. Error *fell* for the
+first couple of steps as noisy features went, then rose once real signal started being removed. Production
+uses the set at the minimum, about a fifth smaller than where it started.
+
+<Algorithm
+  title="Algorithm 3 · SHAP-based backward elimination"
+  require="Feature set $F_0$, train and test splits."
+  ensure="The feature subset with the lowest test error."
+  steps={[
+    { text: 'Train on $F_0$; record test error $e_0$.' },
+    { text: 'for $k = 1, 2, \\dots$ do' },
+    { text: 'Rank features in $F_{k-1}$ by mean $|\\text{SHAP}|$.', depth: 1 },
+    { text: '$F_k \\leftarrow F_{k-1}$ minus its lowest-ranked 10% of $F_0$.', depth: 1 },
+    { text: 'Retrain on $F_k$; record test error $e_k$.', depth: 1 },
+    { text: 'end for' },
+    { text: 'return $F_{k^\\star}$ with $k^\\star = \\arg\\min_k e_k$.' },
+  ]}
+/>
