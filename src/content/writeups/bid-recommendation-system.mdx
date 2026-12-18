@@ -214,3 +214,13 @@ $$
 
 The fee turns out to be a subtle signal rather than a dominant one, which makes sense: the data never shows the
 same deal bid at several different prices.
+
+### Why not adjust afterwards?
+
+An earlier version left the fee out of the classifier and bolted fee sensitivity on afterwards, multiplying
+the predicted probability by a sigmoid of the fee's ratio to a benchmark:
+
+$$
+\text{adjustment}(r) = \frac{2}{1 + e^{\,k (r - 1)}}, \qquad r = \frac{\text{fee}}{\text{benchmark}}, \quad k = 3.
+\tag{4}
+$$
