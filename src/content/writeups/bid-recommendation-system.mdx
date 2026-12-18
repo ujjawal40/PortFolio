@@ -259,3 +259,17 @@ $$
 \qquad w_{\text{seg}} + w_{\text{st}} + w_{\text{pt}} = 1.
 \tag{5}
 $$
+
+## The leakage that inflated early results
+
+At one point a feature called `JobCount`, the number of completed appraisal jobs at a property, was carrying
+close to half of the win model's importance. That was suspicious, and it was leakage. A job is only created
+*after* a bid is won:
+
+- won bid → job created → `JobCount` ≥ 1;
+- lost bid → no job → `JobCount` is null → `fillna(0)` → `JobCount` = 0.
+
+The model had learned "zero jobs means lost": it was reading the answer, not predicting it. `JobCount` and
+three sibling counts went out. The headline metrics dropped noticeably, and that was the right outcome: the
+new numbers measure what the model can actually do on a bid that hasn't been decided yet. The lesson stuck:
+when one feature looks too good, ask *when* its value becomes known.
