@@ -5,6 +5,7 @@
 - Long-form project write-ups in MDX with KaTeX math, SVG charts, diagrams and pseudocode.
 - First write-up: the ZIP × month multi-task quantile forecasting framework behind Residential Property
   Valuation.
+- Second write-up: the expected-value bid recommendation system (methods only).
 
 ## Unreleased
 

@@ -1,0 +1,386 @@
+---
+project: bid-recommendation-system
+basedOn: Adapted from the project's technical report for Global Stat Solutions. Client data, model metrics and business thresholds are left out; charts marked illustrative use made-up curves.
+---
+
+import Figure from '../../components/writeup/Figure.astro';
+import LineChart from '../../components/writeup/LineChart.astro';
+import { linspace } from '../../lib/chart';
+import { expectedValue, sigmoidAdjustment } from '../../lib/formulas';
+export const ratios = linspace(0.4, 2, 65);
+export const winCurve = ratios.map((r) => [r, 0.9 / (1 + Math.exp(4 * (r - 1.05)))]);
+export const evCurve = winCurve.map(([r, p]) => [r, expectedValue(p, r)]);
+import BidArchitectureDiagram from '../../components/writeup/BidArchitectureDiagram.astro';
+import Algorithm from '../../components/writeup/Algorithm.astro';
+export const adjCurve = linspace(0, 2.5, 101).map((r) => [r, sigmoidAdjustment(r)]);
+export const parity = [[0, 1], [2.5, 1]];
+
+## Overview
+
+Commercial real-estate appraisal firms win work by bidding for it, and every bid is a one-shot pricing
+decision with lopsided consequences. Bid too high and the engagement goes to someone else: zero revenue. Bid
+too low and you win, but leave money on the table. Historically the number came from appraiser judgment,
+past norms and spreadsheet lookups.
+
+This system turns that judgment call into an optimisation problem. For a given engagement it asks two
+questions, answers each with its own model, and combines them:
+
+- **What should we charge?** A regression model predicts the fee the market supports.
+- **Will we win at that price?** A classifier predicts the probability of winning at that fee.
+
+The recommendation maximises the expected value of the bid:
+
+$$
+\text{EV}(\text{fee}) = P(\text{Win} \mid \text{fee}, \text{context}) \times \text{fee}.
+\tag{1}
+$$
+
+Higher fees raise revenue per deal but lower the chance of getting the deal at all. A high fee with a low win
+probability can be worth less than a modest fee the firm is likely to win, and EV makes that trade-off
+explicit instead of leaving it to instinct.
+
+### Why the old way fell short
+
+1. **Inconsistency.** Different offices and appraisers priced near-identical engagements differently.
+2. **No win probability.** There was no systematic estimate of the odds of winning at a given price.
+3. **No portfolio view.** Each bid was priced in isolation, not against expected revenue across all open bids.
+
+<Figure caption="Illustrative, not client data. As the fee rises relative to the market benchmark, the chance of winning falls (solid) while expected value, fee × $P(\text{Win})$, rises and then falls (dashed). The recommendation sits near the peak of the dashed curve.">
+  <LineChart
+    title="Illustrative win probability and expected value against relative fee"
+    xLabel="fee ÷ market benchmark"
+    yLabel="probability / EV (benchmark units)"
+    series={[
+      { name: 'P(Win | fee)', points: winCurve, tone: 'sea' },
+      { name: 'EV = fee × P(Win)', points: evCurve, tone: 'sand', dashed: true },
+    ]}
+  />
+</Figure>
+
+## System architecture
+
+It ships as a small full-stack application with three layers:
+
+- a **React frontend** with a six-field bid form (business segment, property type, state, office, target
+  turnaround time, distance) and a results panel showing the predicted fee, its confidence band, the win
+  probability, the expected value and a plain-language recommendation;
+- a **Flask API** that expands those six inputs into the full engineered feature set from precomputed group
+  statistics and runs both models;
+- an **offline training pipeline** that cleans the bid history, engineers features and exports both models as
+  portable LightGBM text files with metadata. All hyperparameters, paths and feature exclusions live in one
+  config module rather than in the serving code.
+
+<Figure caption="The fee predicted by Phase 1A is fed into Phase 1B, so the two models are connected rather than independent. The dashed arrow is the offline pipeline shipping model files to the API.">
+  <BidArchitectureDiagram />
+</Figure>
+
+<Algorithm
+  title="Algorithm 1 · Serving a bid recommendation"
+  require="Six raw inputs $x$ (segment, property type, state, office, target time, distance); precomputed group statistics $S$; trained models $f_{\text{fee}}$ and $f_{\text{win}}$."
+  ensure="Recommended fee, win probability, expected value and confidence levels."
+  steps={[
+    { text: 'Expand $x$ into engineered features $z$ using the group statistics in $S$.' },
+    { text: 'Predict the fee: $\\hat{y} \\leftarrow f_{\\text{fee}}(z)$, with an empirical confidence band.' },
+    { text: 'Apply the minimum-fee floor to $\\hat{y}$.' },
+    { text: 'Inject the fee as a feature: $\\hat{p} \\leftarrow f_{\\text{win}}(z, \\text{BidFee} = \\hat{y})$.' },
+    { text: 'Clamp $\\hat{p}$ away from 0 and 1.' },
+    { text: 'Compute $\\text{EV} \\leftarrow \\hat{p} \\cdot \\hat{y}$.' },
+    { text: 'Compare $\\hat{y}$ with the blended market benchmark (Eq. 5).' },
+    { text: 'Score fee and win-probability confidence (Algorithm 4).' },
+    { text: 'return $\\hat{y}$, $\\hat{p}$, EV, confidence and recommendation text.' },
+  ]}
+/>
+
+## Feature engineering
+
+This is where most of the work went. Taken one at a time, the raw numeric inputs (turnaround time, distance,
+local demographics) are almost uncorrelated with the fee. Nearly all the predictive power comes from
+engineered features that describe the *market context* of a bid. They fall into nine families:
+
+1. **Rolling time series**: 90-day rolling means, counts and spreads of fees by segment, property type and office.
+2. **Client lags**: the client's previous fee, days since their last bid, and similar.
+3. **Cumulative client history**: total bids and wins with the client, their win rate and average fee.
+4. **Group aggregates**: average and spread of fees by office, state, segment, property type and client.
+5. **Interactions**: products of features, such as distance × local volume.
+6. **Categorical encodings**: frequency and label encodings for high-cardinality IDs.
+7. **Temporal trends**: days since the start of the data, quarterly averages, season.
+8. **Ratios**: fee and turnaround time relative to their group averages.
+9. **Utilities**: a numeric building size and a fee z-score.
+
+### Leave-one-out aggregation
+
+Many of those features average the target over a group. Computed naively, the average for row $i$ includes
+row $i$'s own fee, so the feature quietly contains the answer: metrics look great offline and fall apart in
+production. Every target-derived aggregate therefore leaves the current row out:
+
+$$
+\text{segment\_avg\_fee}_i = \frac{\sum_{j \in \text{segment},\, j \neq i} \text{BidFee}_j}{|\text{segment}| - 1}.
+\tag{2}
+$$
+
+It costs nothing extra to compute: take each group's sum and count once, then subtract the row's own value.
+
+<Algorithm
+  title="Algorithm 2 · Leave-one-out group mean"
+  require="Rows with group key $g_i$ and target $y_i$."
+  ensure="Leave-one-out mean $m_i$ for every row."
+  steps={[
+    { text: 'for each group $g$ do' },
+    { text: '$S_g \\leftarrow \\sum_{i : g_i = g} y_i$, $\\;N_g \\leftarrow |\\{i : g_i = g\\}|$', depth: 1 },
+    { text: 'end for' },
+    { text: 'for each row $i$ do' },
+    { text: 'if $N_{g_i} > 1$ then', depth: 1 },
+    { text: '$m_i \\leftarrow (S_{g_i} - y_i) / (N_{g_i} - 1)$', depth: 2 },
+    { text: 'end if', depth: 1 },
+    { text: 'Rows alone in their group fall back to the global mean.', depth: 1 },
+    { text: 'end for' },
+  ]}
+/>
+
+### What the fee model leans on
+
+The segment's average fee is by far the most important feature, followed by the state and property-type
+averages. That matches how the business works: a bid's price is driven mostly by which market it sits in and
+what similar engagements usually cost, and only then refined by the specifics of the deal: turnaround time,
+distance, client history.
+
+### SHAP-guided backward elimination
+
+More features were not better. Starting from the full set, features were ranked by mean absolute SHAP value
+and removed in 10% steps from the bottom, retraining and checking test error each time. Error *fell* for the
+first couple of steps as noisy features went, then rose once real signal started being removed. Production
+uses the set at the minimum, about a fifth smaller than where it started.
+
+<Algorithm
+  title="Algorithm 3 · SHAP-based backward elimination"
+  require="Feature set $F_0$, train and test splits."
+  ensure="The feature subset with the lowest test error."
+  steps={[
+    { text: 'Train on $F_0$; record test error $e_0$.' },
+    { text: 'for $k = 1, 2, \\dots$ do' },
+    { text: 'Rank features in $F_{k-1}$ by mean $|\\text{SHAP}|$.', depth: 1 },
+    { text: '$F_k \\leftarrow F_{k-1}$ minus its lowest-ranked 10% of $F_0$.', depth: 1 },
+    { text: 'Retrain on $F_k$; record test error $e_k$.', depth: 1 },
+    { text: 'end for' },
+    { text: 'return $F_{k^\\star}$ with $k^\\star = \\arg\\min_k e_k$.' },
+  ]}
+/>
+
+## Choosing the model
+
+Three families were compared on the same splits:
+
+- **Econometric panel models** (pooled OLS, fixed effects, random effects), the standard tools of real-estate
+  economics. They could not capture the non-linear interactions between market context features and explained
+  only a small part of the fee variance.
+- **XGBoost**, a strong gradient-boosting baseline. Close on accuracy, but it overfit far more under comparable
+  settings.
+- **LightGBM**, selected for accuracy, training speed, native categorical handling and good behaviour with
+  high-cardinality IDs like office and client.
+
+## Phase 1A: predicting the fee
+
+The fee model is a gradient-boosted tree ensemble with squared-error loss. LightGBM fits trees $f_t$ one at a
+time, each minimising a regularised objective:
+
+$$
+\mathcal{L}^{(t)} = \sum_i \Big(y_i - \hat{y}^{(t-1)}_i - f_t(x_i)\Big)^2 + \alpha \sum_{\ell} |w_\ell| + \tfrac{\lambda}{2} \sum_{\ell} w_\ell^2,
+$$
+
+where $w_\ell$ are the leaf values of the new tree. The L1 and L2 penalties $\alpha$ and $\lambda$, a modest
+leaf count, a depth cap and a minimum number of samples per leaf were tuned together with one explicit target:
+keep the ratio of test to train error under a fixed ceiling, so the model generalises rather than memorises.
+
+## Phase 1B: predicting the win
+
+The classifier is another LightGBM ensemble, trained with log loss on whether each historical bid was won:
+
+$$
+\mathcal{L} = -\sum_i \Big[\, y_i \log \hat{p}_i + (1 - y_i) \log(1 - \hat{p}_i) \Big].
+$$
+
+Every feature derived from the target (win rates, win counts) is excluded from this model, and a small
+positive-class weight balances the classes. Crucially, the historical **fee is a feature**, which is what the
+next section is about.
+
+## Fee-conditioned win probability
+
+Because the classifier saw each historical bid together with its actual fee and outcome, it learned how win
+probability moves with price inside each market context. At serving time the fee predicted by Phase 1A is
+injected as that feature:
+
+$$
+P(\text{Win} \mid \text{context}, \text{fee}) = f_{\text{classifier}}\Big(\text{context},\; \text{BidFee} = \hat{f}_{\text{regressor}}(\text{context})\Big).
+\tag{3}
+$$
+
+The fee turns out to be a subtle signal rather than a dominant one, which makes sense: the data never shows the
+same deal bid at several different prices.
+
+### Why not adjust afterwards?
+
+An earlier version left the fee out of the classifier and bolted fee sensitivity on afterwards, multiplying
+the predicted probability by a sigmoid of the fee's ratio to a benchmark:
+
+$$
+\text{adjustment}(r) = \frac{2}{1 + e^{\,k (r - 1)}}, \qquad r = \frac{\text{fee}}{\text{benchmark}}, \quad k = 3.
+\tag{4}
+$$
+
+<Figure caption="The retired adjustment from Eq. (4) with $k = 3$: it nearly doubles the win probability for very cheap fees and drives it towards zero for expensive ones, with a steepness nobody had validated against data.">
+  <LineChart
+    title="Legacy sigmoid adjustment against fee ratio"
+    xLabel="r = fee ÷ benchmark"
+    yLabel="multiplier on P(Win)"
+    series={[
+      { name: 'adjustment(r), k = 3', points: adjCurve, tone: 'sea' },
+      { name: 'no adjustment', points: parity, tone: 'sand', dashed: true },
+    ]}
+  />
+</Figure>
+
+It was replaced because:
+
+- the steepness $k$ was picked by hand, never fitted;
+- one flat segment average as the benchmark distorted deals whose context differed from the segment mean, such
+  as a cheap property type in an expensive segment;
+- cheap fees could be pushed straight to the probability ceiling;
+- it was circular: the regressor predicts a fee appropriate to the context, and the adjustment then treated
+  that same fee as a competitive undercut.
+
+### A blended benchmark for the explanation
+
+The model's probability no longer depends on a benchmark, but the recommendation text still tells the user
+whether a fee is competitive, at market or premium. That comparison uses a benchmark blended from the deal's
+own context instead of a flat segment average:
+
+$$
+\text{benchmark} = w_{\text{seg}} \cdot \overline{\text{fee}}_{\text{segment}} + w_{\text{st}} \cdot \overline{\text{fee}}_{\text{state}} + w_{\text{pt}} \cdot \overline{\text{fee}}_{\text{property type}},
+\qquad w_{\text{seg}} + w_{\text{st}} + w_{\text{pt}} = 1.
+\tag{5}
+$$
+
+## The leakage that inflated early results
+
+At one point a feature called `JobCount`, the number of completed appraisal jobs at a property, was carrying
+close to half of the win model's importance. That was suspicious, and it was leakage. A job is only created
+*after* a bid is won:
+
+- won bid → job created → `JobCount` ≥ 1;
+- lost bid → no job → `JobCount` is null → `fillna(0)` → `JobCount` = 0.
+
+The model had learned "zero jobs means lost": it was reading the answer, not predicting it. `JobCount` and
+three sibling counts went out. The headline metrics dropped noticeably, and that was the right outcome: the
+new numbers measure what the model can actually do on a bid that hasn't been decided yet. The lesson stuck:
+when one feature looks too good, ask *when* its value becomes known.
+
+## Confidence scoring
+
+Every prediction carries a confidence level of high, medium or low, built from independent signals and
+combined so that a weak link always wins.
+
+**Fee confidence** is the lower of two scores:
+
+- *data availability*: how many historical bids exist for this segment and this state;
+- *band width*: the width of the fee's confidence band relative to the fee itself.
+
+**Win confidence** comes from the classifier's certainty (distance of $\hat{p}$ from 0.5), but it is capped by
+the fee confidence, because the win probability is computed *at* that fee:
+
+$$
+\text{win\_confidence} = \min\big(\text{win\_model\_confidence},\; \text{fee\_confidence}\big).
+\tag{6}
+$$
+
+<Algorithm
+  title="Algorithm 4 · Confidence levels"
+  require="Segment and state record counts $n_{\text{seg}}, n_{\text{st}}$; fee $\hat{y}$ and band width $b$; win probability $\hat{p}$. Levels are ordered low < medium < high."
+  ensure="Fee and win confidence levels."
+  steps={[
+    { text: '$c_{\\text{data}} \\leftarrow$ level of $\\min(n_{\\text{seg}}, n_{\\text{st}})$ against count thresholds' },
+    { text: '$c_{\\text{band}} \\leftarrow$ level of $b / \\hat{y}$ against band-ratio thresholds' },
+    { text: '$c_{\\text{fee}} \\leftarrow \\min(c_{\\text{data}}, c_{\\text{band}})$' },
+    { text: '$c_{\\text{model}} \\leftarrow$ level of $|\\hat{p} - 0.5|$' },
+    { text: '$c_{\\text{win}} \\leftarrow \\min(c_{\\text{model}}, c_{\\text{fee}})$' },
+    { text: 'return $c_{\\text{fee}}, c_{\\text{win}}$' },
+  ]}
+/>
+
+## Experiments that shaped the model
+
+### How much history to train on
+
+Four training windows were compared, from the full multi-year history down to only the most recent couple of
+years. The surprise was that a mid-length window starting in 2023 matched the full history on test error with a
+fraction of the data and less overfitting, while windows starting a year earlier or later did clearly worse.
+The likeliest explanation is a regime shift in the market around 2022–2023 that makes older bids misleading.
+
+### Regularisation search
+
+A grid of sixteen configurations traded L1/L2 strength against tree size and depth. Weak regularisation gave
+the lowest raw test error but overfit badly; aggressive regularisation underfit. The production setting sits
+between them, accepting slightly higher test error in exchange for a train/test gap inside the target.
+
+## From prediction to recommendation
+
+The recommendation text is generated from the numbers, not written by hand:
+
+1. compute $\text{EV} = P(\text{Win}) \times \text{fee}$;
+2. place the fee against the blended benchmark: competitive, at market, or premium;
+3. read the win probability: high reinforces the positioning, low flags a difficult market;
+4. state the fee, its market position, the win likelihood and the expected revenue in plain language.
+
+A few business rules always apply: the fee never drops below a floor, the win probability is clamped away from
+0% and 100%, and win confidence can never exceed fee confidence. Segments with deep history produce confident
+recommendations; thin segments are explicitly marked less certain.
+
+## Guarding against overfitting
+
+Overfitting was the main risk throughout, so it was attacked from several sides at once:
+
+1. L1 and L2 penalties on leaf values;
+2. fewer leaves and a depth cap;
+3. feature and row subsampling for every tree;
+4. a minimum number of samples per leaf;
+5. early stopping on validation loss;
+6. **chronological** 60/20/20 train/validation/test splits, so the model is always tested on later bids than it
+   trained on;
+7. leave-one-out aggregation for all target-derived features;
+8. SHAP-guided removal of noisy features.
+
+## Cleaning the data
+
+- **Duplicates.** A master/sub-job hierarchy duplicated a large share of the records; they were aggregated so
+  the same engagement could not appear on both sides of a split.
+- **Missing targets.** Bids without a fee were dropped.
+- **Missing turnaround times** were imputed with medians by property type and segment.
+- **Outliers.** Fees were capped at the 99th percentile; the raw data contained absurd values from data-entry
+  errors.
+- **Survivor bias.** Fields that only exist for won work were excluded wholesale, the same trap as `JobCount`.
+
+## Testing and deployment
+
+The service has a unit-test suite that runs in GitHub Actions on two Python versions without needing model
+files or data. It covers input validation, the confidence logic and its hierarchy, the fee-sensitivity
+fallback, edge cases such as a zero benchmark, the response schema, the EV formula and post-processing.
+
+The frontend deploys to Vercel, the API runs under gunicorn on Render, and the models travel as LightGBM text
+files: small, portable and diffable in version control.
+
+## What I took away
+
+- **Frame the decision, not just the prediction.** Predicting a fee is easy to evaluate and not that useful on
+  its own; expected value is what the business actually optimises.
+- **Connect the models.** Letting the classifier learn fee sensitivity from data beat a hand-tuned adjustment
+  on every count.
+- **Suspicious importance is a bug report.** Leave-one-out aggregation and the `JobCount` fix cost headline
+  accuracy and bought numbers that hold up in production.
+
+## Next steps
+
+- Calibrate the win probabilities with Platt scaling or isotonic regression, where they run slightly
+  overconfident in the middle of the range.
+- Train the fee model on $\log(\text{fee})$ to cut the large percentage errors on small bids.
+- Update the models online as new outcomes arrive, so group statistics don't go stale.
+- Optimise a whole portfolio of open bids at once under capacity and revenue constraints.
+- Show per-prediction SHAP explanations in the app, and A/B test recommendations against human pricing.

@@ -14,7 +14,7 @@ export const projects: Project[] = [
     repo: 'ujjawal40/BidRecommendationSystem',
     summary:
       'Recommends a bid fee for commercial real-estate appraisal engagements by maximizing expected value, P(win) × fee, using two LightGBM models: one predicts the fee, the other the chance of winning. Built for Global Stat Solutions.',
-    tags: ['LightGBM', 'Python', 'Real estate'],
+    tags: ['LightGBM', 'Python', 'Expected value', 'Real estate'],
   },
   {
     name: 'Residential Property Valuation',
