@@ -247,3 +247,15 @@ It was replaced because:
 - cheap fees could be pushed straight to the probability ceiling;
 - it was circular: the regressor predicts a fee appropriate to the context, and the adjustment then treated
   that same fee as a competitive undercut.
+
+### A blended benchmark for the explanation
+
+The model's probability no longer depends on a benchmark, but the recommendation text still tells the user
+whether a fee is competitive, at market or premium. That comparison uses a benchmark blended from the deal's
+own context instead of a flat segment average:
+
+$$
+\text{benchmark} = w_{\text{seg}} \cdot \overline{\text{fee}}_{\text{segment}} + w_{\text{st}} \cdot \overline{\text{fee}}_{\text{state}} + w_{\text{pt}} \cdot \overline{\text{fee}}_{\text{property type}},
+\qquad w_{\text{seg}} + w_{\text{st}} + w_{\text{pt}} = 1.
+\tag{5}
+$$
