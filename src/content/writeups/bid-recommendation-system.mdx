@@ -320,3 +320,16 @@ The likeliest explanation is a regime shift in the market around 2022–2023 tha
 A grid of sixteen configurations traded L1/L2 strength against tree size and depth. Weak regularisation gave
 the lowest raw test error but overfit badly; aggressive regularisation underfit. The production setting sits
 between them, accepting slightly higher test error in exchange for a train/test gap inside the target.
+
+## From prediction to recommendation
+
+The recommendation text is generated from the numbers, not written by hand:
+
+1. compute $\text{EV} = P(\text{Win}) \times \text{fee}$;
+2. place the fee against the blended benchmark: competitive, at market, or premium;
+3. read the win probability: high reinforces the positioning, low flags a difficult market;
+4. state the fee, its market position, the win likelihood and the expected revenue in plain language.
+
+A few business rules always apply: the fee never drops below a floor, the win probability is clamped away from
+0% and 100%, and win confidence can never exceed fee confidence. Segments with deep history produce confident
+recommendations; thin segments are explicitly marked less certain.
