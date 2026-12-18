@@ -1,0 +1,24 @@
+---
+project: bid-recommendation-system
+basedOn: Adapted from the project's technical report for Global Stat Solutions. Client data, model metrics and business thresholds are left out; charts marked illustrative use made-up curves.
+---
+
+## Overview
+
+Commercial real-estate appraisal firms win work by bidding for it, and every bid is a one-shot pricing
+decision with lopsided consequences. Bid too high and the engagement goes to someone else: zero revenue. Bid
+too low and you win, but leave money on the table. Historically the number came from appraiser judgment,
+past norms and spreadsheet lookups.
+
+This system turns that judgment call into an optimisation problem. For a given engagement it asks two
+questions, answers each with its own model, and combines them:
+
+- **What should we charge?** A regression model predicts the fee the market supports.
+- **Will we win at that price?** A classifier predicts the probability of winning at that fee.
+
+The recommendation maximises the expected value of the bid:
+
+$$
+\text{EV}(\text{fee}) = P(\text{Win} \mid \text{fee}, \text{context}) \times \text{fee}.
+\tag{1}
+$$
