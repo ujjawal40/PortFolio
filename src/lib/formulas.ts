@@ -20,3 +20,17 @@ export function reliabilityWeight(months: number, transactions: number): number 
 export function pinball(tau: number, u: number): number {
   return Math.max(tau * u, (tau - 1) * u);
 }
+
+/** Expected value of a bid, Eq. (1) of the bid write-up: P(win) x fee. */
+export function expectedValue(winProbability: number, fee: number): number {
+  return winProbability * fee;
+}
+
+/**
+ * The post-prediction sigmoid the bid system used to apply before the
+ * classifier learned fee sensitivity itself: 1.0 at parity (r = 1), above 1
+ * for fees below the benchmark, below 1 for fees above it.
+ */
+export function sigmoidAdjustment(feeRatio: number, k = 3): number {
+  return 2 / (1 + Math.exp(k * (feeRatio - 1)));
+}
