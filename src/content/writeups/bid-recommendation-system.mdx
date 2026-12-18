@@ -3,6 +3,14 @@ project: bid-recommendation-system
 basedOn: Adapted from the project's technical report for Global Stat Solutions. Client data, model metrics and business thresholds are left out; charts marked illustrative use made-up curves.
 ---
 
+import Figure from '../../components/writeup/Figure.astro';
+import LineChart from '../../components/writeup/LineChart.astro';
+import { linspace } from '../../lib/chart';
+import { expectedValue, sigmoidAdjustment } from '../../lib/formulas';
+export const ratios = linspace(0.4, 2, 65);
+export const winCurve = ratios.map((r) => [r, 0.9 / (1 + Math.exp(4 * (r - 1.05)))]);
+export const evCurve = winCurve.map(([r, p]) => [r, expectedValue(p, r)]);
+
 ## Overview
 
 Commercial real-estate appraisal firms win work by bidding for it, and every bid is a one-shot pricing
@@ -32,3 +40,15 @@ explicit instead of leaving it to instinct.
 1. **Inconsistency.** Different offices and appraisers priced near-identical engagements differently.
 2. **No win probability.** There was no systematic estimate of the odds of winning at a given price.
 3. **No portfolio view.** Each bid was priced in isolation, not against expected revenue across all open bids.
+
+<Figure caption="Illustrative, not client data. As the fee rises relative to the market benchmark, the chance of winning falls (solid) while expected value, fee × $P(\text{Win})$, rises and then falls (dashed). The recommendation sits near the peak of the dashed curve.">
+  <LineChart
+    title="Illustrative win probability and expected value against relative fee"
+    xLabel="fee ÷ market benchmark"
+    yLabel="probability / EV (benchmark units)"
+    series={[
+      { name: 'P(Win | fee)', points: winCurve, tone: 'sea' },
+      { name: 'EV = fee × P(Win)', points: evCurve, tone: 'sand', dashed: true },
+    ]}
+  />
+</Figure>
