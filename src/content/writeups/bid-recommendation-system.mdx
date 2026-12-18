@@ -11,6 +11,7 @@ export const ratios = linspace(0.4, 2, 65);
 export const winCurve = ratios.map((r) => [r, 0.9 / (1 + Math.exp(4 * (r - 1.05)))]);
 export const evCurve = winCurve.map(([r, p]) => [r, expectedValue(p, r)]);
 import BidArchitectureDiagram from '../../components/writeup/BidArchitectureDiagram.astro';
+import Algorithm from '../../components/writeup/Algorithm.astro';
 
 ## Overview
 
@@ -70,3 +71,20 @@ It ships as a small full-stack application with three layers:
 <Figure caption="The fee predicted by Phase 1A is fed into Phase 1B, so the two models are connected rather than independent. The dashed arrow is the offline pipeline shipping model files to the API.">
   <BidArchitectureDiagram />
 </Figure>
+
+<Algorithm
+  title="Algorithm 1 · Serving a bid recommendation"
+  require="Six raw inputs $x$ (segment, property type, state, office, target time, distance); precomputed group statistics $S$; trained models $f_{\text{fee}}$ and $f_{\text{win}}$."
+  ensure="Recommended fee, win probability, expected value and confidence levels."
+  steps={[
+    { text: 'Expand $x$ into engineered features $z$ using the group statistics in $S$.' },
+    { text: 'Predict the fee: $\\hat{y} \\leftarrow f_{\\text{fee}}(z)$, with an empirical confidence band.' },
+    { text: 'Apply the minimum-fee floor to $\\hat{y}$.' },
+    { text: 'Inject the fee as a feature: $\\hat{p} \\leftarrow f_{\\text{win}}(z, \\text{BidFee} = \\hat{y})$.' },
+    { text: 'Clamp $\\hat{p}$ away from 0 and 1.' },
+    { text: 'Compute $\\text{EV} \\leftarrow \\hat{p} \\cdot \\hat{y}$.' },
+    { text: 'Compare $\\hat{y}$ with the blended market benchmark (Eq. 5).' },
+    { text: 'Score fee and win-probability confidence (Algorithm 4).' },
+    { text: 'return $\\hat{y}$, $\\hat{p}$, EV, confidence and recommendation text.' },
+  ]}
+/>
