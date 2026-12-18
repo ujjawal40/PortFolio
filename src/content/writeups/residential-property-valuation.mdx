@@ -1,0 +1,543 @@
+---
+project: residential-property-valuation
+basedOn: Adapted from my paper “Enhancing Residential Property Valuation through Spatiotemporal Multi-Task Quantile Regression Framework”, Department of Data Science, The George Washington University.
+---
+
+import Figure from '../../components/writeup/Figure.astro';
+import PipelineDiagram from '../../components/writeup/PipelineDiagram.astro';
+import LineChart from '../../components/writeup/LineChart.astro';
+import { depthWeight, historyWeight, pinball } from '../../lib/formulas';
+import { linspace } from '../../lib/chart';
+export const histCurve = linspace(0, 36, 37).map((m) => [m, historyWeight(m)]);
+export const depthCurve = linspace(0, 60, 61).map((n) => [n, depthWeight(n)]);
+export const season = (period) => linspace(0, 24, 97).map((m) => [m, Math.sin((2 * Math.PI * m) / period)]);
+import ArchitectureDiagram from '../../components/writeup/ArchitectureDiagram.astro';
+export const pinCurve = (tau) => linspace(-2, 2, 81).map((u) => [u, pinball(tau, u)]);
+import MetricGrid from '../../components/writeup/MetricGrid.astro';
+import Algorithm from '../../components/writeup/Algorithm.astro';
+import BarChart from '../../components/writeup/BarChart.astro';
+
+## Overview
+
+Homebuilders, lenders and investors all need the same three things for every local market: where prices are
+now, where they are heading over the next month or two, and how uncertain that path is. Most models answer at
+the wrong resolution. Metro-level repeat-sales indices are too coarse to see a single neighbourhood turn, and
+property-level hedonic models are too noisy to read a market from.
+
+This project works at the **ZIP code × month** level instead: fine enough to see neighbourhood trends and
+inventory shifts, coarse enough to average away the noise of individual sales. From raw listing and sale
+histories it builds a ZIP-level price index, then trains one neural network that forecasts that index one and
+two months ahead, as a full predictive distribution rather than a single number.
+
+<Figure caption="The pipeline end to end: per-dwelling event histories are flattened, pooled into a ZIP × month index, turned into features and log-return labels, and fed to a multi-task quantile network.">
+  <PipelineDiagram />
+</Figure>
+
+## The problem
+
+The raw data is a large, web-scraped set of US residential listings. Each dwelling has a unique property ID
+that joins three kinds of information:
+
+- **structured attributes**: bedrooms, bathrooms, square footage, lot size, year built, home type;
+- **location**: ZIP code, county, state, latitude and longitude;
+- **an event history**: a time-ordered list of listings, price changes and sales, each with a date and price.
+
+A few macro and market indicators (mortgage rate, unemployment, market "hotness" scores) come alongside.
+
+The goal is to learn one function that, for every ZIP $z$ and month $t$, predicts three quantiles of the
+one- and two-month-ahead log return of the ZIP's price index:
+
+$$
+f_\theta : \text{features}(z, t) \;\longmapsto\; \Big\{ \hat{Q}^{(1)}_\tau(z,t),\; \hat{Q}^{(2)}_\tau(z,t) \Big\}_{\tau \in \{0.1,\, 0.5,\, 0.9\}}
+$$
+
+The median ($\tau = 0.5$) is the point forecast; the 10th and 90th percentiles give an 80% prediction interval.
+
+## Building the event panel
+
+The listing histories arrive as nested lists of event records, one list per dwelling. Turning them into
+something a model can learn from took five steps:
+
+1. **Parse and normalise** each history: dates, times, prices and event types into consistent fields.
+2. **Explode** every history into one row per event, keeping the event's position in its sequence.
+3. **Extract fields** per event: calendar date and Unix timestamp, event type ("listed for sale",
+   "price change", "sold"), the quoted price and price per square foot when present, a rental flag, and MLS
+   metadata.
+4. **Pick a canonical time**: the high-resolution Unix timestamp when it exists, otherwise the calendar date.
+5. **Order within each property** by date, canonical time and sequence index, and compute the time since the
+   previous event and since the first one.
+
+The result is a clean, chronologically ordered panel of roughly **half a million** listing and sale events,
+each linked back to its property.
+
+## From events to a ZIP × month index
+
+Only non-rental events from January 2022 onward are kept. Each event goes into a month bucket,
+$t = \operatorname{floor\_to\_month}(\text{event date})$, and into one of two families:
+
+- **listing-like** events (new listings, relistings, price changes), which carry *asking* prices;
+- **sold-like** events (sales, closings), which carry *realised* prices.
+
+For every ZIP $z$ (in county $c$ and state $s$) and month $t$:
+
+$$
+\begin{aligned}
+n^{\text{sold}}_{z,t} &= \#\{\text{sold-like events with a price}\}, &
+P^{\text{sold}}_{z,t} &= \operatorname{median}(\text{sold-like prices}), \\
+n^{\text{list}}_{z,t} &= \#\{\text{listing-like events with a price}\}, &
+P^{\text{list}}_{z,t} &= \operatorname{median}(\text{listing-like prices}).
+\end{aligned}
+$$
+
+### The raw index
+
+Realised prices are better evidence than asking prices, so the raw index uses sales whenever a ZIP had any
+that month and falls back to listings otherwise:
+
+$$
+P^{\text{raw}}_{z,t} =
+\begin{cases}
+P^{\text{sold}}_{z,t}, & \text{if } n^{\text{sold}}_{z,t} > 0, \\[2pt]
+P^{\text{list}}_{z,t}, & \text{otherwise.}
+\end{cases}
+\tag{1}
+$$
+
+### Hierarchical pooling
+
+Many ZIP-months have few transactions or none at all. Rather than drop them, the index borrows strength from
+the geographies above. County and state medians are taken over their ZIPs,
+
+$$
+P^{\text{cty}}_{c,t} = \operatorname{median}_{z \in c}\, P^{\text{raw}}_{z,t},
+\qquad
+P^{\text{st}}_{s,t} = \operatorname{median}_{z \in s}\, P^{\text{raw}}_{z,t},
+$$
+
+and the effective index is the first of these that exists:
+
+$$
+P_{z,t} = \operatorname{coalesce}\!\left( P^{\text{raw}}_{z,t},\; P^{\text{cty}}_{c(z),t},\; P^{\text{st}}_{s(z),t} \right).
+\tag{2}
+$$
+
+So every ZIP gets a value every month, and a thin ZIP inherits its county's level instead of a gap.
+
+### Relative indices
+
+Two ratios say whether a ZIP is cheap or expensive for its surroundings in a given month:
+
+$$
+\text{RelCty}_{z,t} = \frac{P_{z,t}}{P^{\text{cty}}_{c(z),t}},
+\qquad
+\text{RelSt}_{z,t} = \frac{P_{z,t}}{P^{\text{st}}_{s(z),t}}.
+\tag{3, 4}
+$$
+
+They become cross-sectional features later: a ZIP priced well above its county tends to behave differently
+from one at the county median.
+
+## Reliability weights
+
+Not every ZIP-month deserves the same trust. A ZIP that entered the data last month with two listings says much
+less than one with two years of history and dozens of sales. Each observation gets a weight from two things:
+how long the ZIP has been observed, $A_{z,t}$ months, and how many transactions it had that month,
+$n^{\text{tx}}_{z,t} = \max(n^{\text{sold}}_{z,t},\, n^{\text{list}}_{z,t})$.
+
+$$
+w^{\text{hist}}_{z,t} = \frac{\log\!\big(1 + \min(A_{z,t},\, 24)\big)}{\log(1 + 12)}
+\tag{5}
+$$
+
+$$
+w^{\text{tx}}_{z,t} = \max\!\left( \frac{\log(1 + n^{\text{tx}}_{z,t})}{3},\; 0.2 \right)
+\tag{6}
+$$
+
+$$
+w_{z,t} = \min\!\left( w^{\text{hist}}_{z,t} \cdot w^{\text{tx}}_{z,t},\; 1.0 \right)
+\tag{7}
+$$
+
+The history term reaches 1.0 at a year and stops growing after two; the depth term grows with the log of the
+transaction count but never drops below 0.2, so sparse ZIPs still teach the model something. The weights
+scale the one-month loss during training (see [the loss](#loss-function)).
+
+<Figure caption="Left term of Eq. (7) against months of history (solid) and right term against transactions in the month (dashed). Both curves are computed from the formulas above at build time.">
+  <LineChart
+    title="Reliability weight components"
+    xLabel="months of history (solid) / transactions in the month (dashed)"
+    yLabel="weight"
+    series={[
+      { name: 'History weight, Eq. (5)', points: histCurve, tone: 'sea' },
+      { name: 'Depth weight, Eq. (6)', points: depthCurve, tone: 'sky', dashed: true },
+    ]}
+  />
+</Figure>
+
+## Features
+
+### Time and seasonality
+
+A global month index puts every month on one axis,
+
+$$
+\text{GMI} = 12 \cdot (\text{year} - 2015) + (\text{month} - 1),
+\tag{8}
+$$
+
+and sine/cosine pairs encode annual and semi-annual cycles without one-hot month dummies:
+
+$$
+\begin{aligned}
+\text{sin}_{12} &= \sin\!\Big(\tfrac{2\pi}{12}\,\text{GMI}\Big), & \text{cos}_{12} &= \cos\!\Big(\tfrac{2\pi}{12}\,\text{GMI}\Big), \\
+\text{sin}_{6} &= \sin\!\Big(\tfrac{2\pi}{6}\,\text{GMI}\Big), & \text{cos}_{6} &= \cos\!\Big(\tfrac{2\pi}{6}\,\text{GMI}\Big).
+\end{aligned}
+\tag{9, 10}
+$$
+
+December and January end up next to each other, which a month number from 1 to 12 cannot express.
+
+<Figure caption="The annual ($\sin_{12}$, solid) and semi-annual ($\sin_{6}$, dashed) terms over two years of GMI.">
+  <LineChart
+    title="Seasonal encodings over 24 months"
+    xLabel="months (GMI)"
+    series={[
+      { name: 'sin, 12-month period', points: season(12), tone: 'sea' },
+      { name: 'sin, 6-month period', points: season(6), tone: 'sand', dashed: true },
+    ]}
+  />
+</Figure>
+
+### Lags, momentum and volatility
+
+From the index itself come the usual time-series covariates: lagged levels
+$P_{z,t-1},\, P_{z,t-3},\, P_{z,t-6}$ (11), momentum over the same windows,
+
+$$
+\Delta^{(k)}_{z,t} = \frac{P_{z,t}}{P_{z,t-k}} - 1, \qquad k \in \{1, 3, 6\},
+\tag{12}
+$$
+
+and rolling volatility over the last three and six months:
+
+$$
+\sigma^{(3)}_{z,t} = \operatorname{std}\big(P_{z,t-2:t}\big),
+\qquad
+\sigma^{(6)}_{z,t} = \operatorname{std}\big(P_{z,t-5:t}\big).
+\tag{13, 14}
+$$
+
+Together they tell the model how fast a market is moving and how jumpy it has been.
+
+### Geography
+
+True H3 hexagon indexing was not available in the environment I worked in, so I approximated it: property
+coordinates are aggregated to ZIP-month medians and latitude/longitude are rounded to three decimals, giving
+nested coarse and fine geo-cells. Alongside the ZIP, county and state IDs these act like a multi-scale
+positional encoding for space: the network can learn that neighbouring cells behave alike.
+
+### Macro lags
+
+Every macro series $X_t$ (mortgage rate, unemployment rate, ...) contributes lagged levels and differences at
+one, three and twelve months:
+
+$$
+\begin{aligned}
+X^{L1}_t &= X_{t-1}, & X^{D1}_t &= X_t - X_{t-1}, \\
+X^{L3}_t &= X_{t-3}, & X^{D3}_t &= X_t - X_{t-3}, \\
+X^{L12}_t &= X_{t-12}, & X^{D12}_t &= X_t - X_{t-12}.
+\end{aligned}
+\tag{15-17}
+$$
+
+These let the model react to changes in financing costs and local labour markets, not just their levels.
+
+## Targets: log returns
+
+The network never predicts a price level directly. It predicts the log return of the index one and two months
+ahead:
+
+$$
+R^{(h)}_{z,t} = \log\!\big(1 + P_{z,t+h}\big) - \log\!\big(1 + P_{z,t}\big), \qquad h \in \{1, 2\}.
+\tag{18-21}
+$$
+
+Working in log space puts a \$200k ZIP and a \$2M ZIP on the same scale and turns multiplicative moves into
+roughly additive ones. In practice this gave better-behaved label distributions and steadier optimisation.
+
+### State-aware winsorization
+
+A handful of ZIP-months jump implausibly from one month to the next. Within every (state, month) group, on the
+training set only, labels outside interquartile fences are clipped:
+
+$$
+\begin{aligned}
+\ell^{(1)} &= Q_1 - 1.5 \cdot \text{IQR}, & h^{(1)} &= Q_3 + 1.5 \cdot \text{IQR}, \\
+\ell^{(2)} &= Q_1 - 3.0 \cdot \text{IQR}, & h^{(2)} &= Q_3 + 3.0 \cdot \text{IQR},
+\end{aligned}
+\tag{22, 23}
+$$
+
+$$
+\tilde{R}^{(h)}_{z,t} = \operatorname{clip}\!\big(R^{(h)}_{z,t},\; \ell^{(h)},\; h^{(h)}\big).
+\tag{24, 25}
+$$
+
+The one-month labels are clipped hard because short horizons are mostly noise; the two-month fences are twice
+as wide so genuine medium-term swings survive.
+
+## The model
+
+One tabular network with a shared trunk and two heads, one per horizon.
+
+- **Numeric features** (lags, momentum, volatility, seasonal terms, macro lags, the reliability weight, the
+  relative indices) are standardised with a scaler fit on the training set.
+- **Categorical features** (ZIP, county, state, geo-cells) are mapped to integer IDs and looked up in learned
+  embedding tables. Categories never seen in training share one "unknown" embedding.
+
+<Figure caption="Embeddings and standardised numeric features are concatenated into $x \in \mathbb{R}^D$, passed through a shared MLP trunk, and read out by one linear head per horizon.">
+  <ArchitectureDiagram />
+</Figure>
+
+The trunk is a deep MLP with 384 hidden units per layer and dropout 0.15:
+
+$$
+h_0 = x, \qquad
+h_{l+1} = \operatorname{Dropout}\!\big(\operatorname{ReLU}(W_l h_l + b_l)\big), \quad l = 0, \dots, L-1.
+\tag{26, 27}
+$$
+
+Each head is a linear map from the last hidden layer to three numbers, one per quantile:
+
+$$
+\hat{q}^{(h)} = W^{(h)} h_L + b^{(h)} \in \mathbb{R}^3, \qquad h \in \{1, 2\},\;\; \tau \in \{0.1, 0.5, 0.9\}.
+$$
+
+Sharing the trunk means both horizons learn from the same representation of a market; the heads only decide
+how far ahead to look.
+
+## Loss function
+
+Quantiles are learned with the pinball loss. For a residual $u = y - \hat{y}_\tau$:
+
+$$
+\rho_\tau(u) = \max\big(\tau u,\; (\tau - 1)\,u\big).
+$$
+
+At $\tau = 0.9$ under-predicting costs nine times more than over-predicting, which pushes the prediction up to
+the 90th percentile; at $\tau = 0.5$ it is half the absolute error. Averaged over the three quantiles:
+
+$$
+\mathcal{L}^{(h)}_{\text{pin}} = \frac{1}{3} \sum_{\tau \in \{0.1, 0.5, 0.9\}} \mathbb{E}\Big[\rho_\tau\big(y^{(h)} - \hat{y}^{(h)}_\tau\big)\Big].
+$$
+
+<Figure caption="Pinball loss $\rho_\tau(u)$ against the residual $u = y - \hat{y}_\tau$. The asymmetry is what turns each head output into a specific quantile.">
+  <LineChart
+    title="Pinball loss for three quantiles"
+    xLabel="residual u = y − ŷ"
+    yLabel="loss"
+    series={[
+      { name: 'τ = 0.1', points: pinCurve(0.1), tone: 'sand' },
+      { name: 'τ = 0.5', points: pinCurve(0.5), tone: 'sea' },
+      { name: 'τ = 0.9', points: pinCurve(0.9), tone: 'sky', dashed: true },
+    ]}
+  />
+</Figure>
+
+On top of that sits an L1 term on the median, which steadies the point forecast early in training:
+
+$$
+\mathcal{L}^{(h)}_{\text{med}} = \mathbb{E}\big|\,y^{(h)} - \hat{y}^{(h)}_{0.5}\big|,
+\qquad
+\mathcal{L}^{(h)} = \mathcal{L}^{(h)}_{\text{pin}} + \lambda_{\text{med}}\, \mathcal{L}^{(h)}_{\text{med}},
+\quad \lambda_{\text{med}} = 0.5.
+$$
+
+The one-month loss is reweighted by reliability (Eq. 7), and the two horizons are summed:
+
+$$
+\tilde{\mathcal{L}}^{(1)} = \mathbb{E}\big[\, w_{z,t} \cdot \mathcal{L}^{(1)}_{z,t} \big],
+\qquad
+\mathcal{L}_{\text{total}} = \tilde{\mathcal{L}}^{(1)} + \mathcal{L}^{(2)}.
+$$
+
+## Training
+
+<MetricGrid
+  items={[
+    { value: 'AdamW', label: 'optimizer' },
+    { value: '2 × 10⁻³', label: 'learning rate' },
+    { value: '10⁻⁴', label: 'weight decay' },
+    { value: '2048', label: 'batch size' },
+    { value: '8 epochs', label: 'early-stopping patience' },
+    { value: '≈ 15', label: 'epoch selected' },
+  ]}
+/>
+
+Early stopping watches the *sum* of validation MAE across both horizons, so neither head can improve at the
+other's expense. In the main experiment it picked a model at around epoch 15.
+
+<Algorithm
+  title="Algorithm 1 · ZIP × month multi-task training loop"
+  require="Raw property records with listing/sale event histories; hyperparameters for the index, winsorization, network and optimizer."
+  ensure="A trained multi-task quantile network $f_\theta$ for one- and two-month horizons."
+  steps={[
+    { text: 'Flatten each property’s event history into an event-level panel.' },
+    { text: 'Aggregate events to ZIP × month and compute $P^{\\text{raw}}_{z,t}$ (Eq. 1).' },
+    { text: 'Compute county and state medians and the effective index $P_{z,t}$ (Eq. 2).' },
+    { text: 'Derive temporal, macro and geo-tiling features for every ZIP × month cell.' },
+    { text: 'Compute reliability weights $w_{z,t}$ (Eq. 7).' },
+    { text: 'Build labels $R^{(1)}_{z,t}, R^{(2)}_{z,t}$ and winsorize them to $\\tilde{R}^{(1)}_{z,t}, \\tilde{R}^{(2)}_{z,t}$.' },
+    { text: 'Split rows into train / validation / holdout by calendar time.' },
+    { text: 'Fit scalers and categorical vocabularies on the training set only.' },
+    { text: 'for epoch $= 1$ to $E_{\\max}$ do' },
+    { text: 'for each minibatch $B$ of training data do', depth: 1 },
+    { text: 'Encode numeric and categorical features; compute $f_\\theta(B)$.', depth: 2 },
+    { text: 'Compute quantile and median losses for both horizons.', depth: 2 },
+    { text: 'Weight the horizon-1 losses by $w_{z,t}$; sum to get $\\mathcal{L}_{\\text{total}}$.', depth: 2 },
+    { text: 'Backpropagate and update $\\theta$ with AdamW.', depth: 2 },
+    { text: 'end for', depth: 1 },
+    { text: 'Evaluate validation MAE for both horizons; keep the best checkpoint.', depth: 1 },
+    { text: 'if no improvement for patience epochs then', depth: 1 },
+    { text: 'break', depth: 2 },
+    { text: 'end if', depth: 1 },
+    { text: 'end for' },
+    { text: 'return the best network $f_{\\theta^\\star}$.' },
+  ]}
+/>
+
+## Evaluation
+
+### Splits
+
+Everything is split by calendar time, never at random, so the model is always scored on months it has not
+seen. With $t_{\max}$ the latest month in the panel:
+
+- **holdout**: the last two months, $t_{\max}$ and $t_{\max} - 1$;
+- **validation**: the two months before that;
+- **training**: everything earlier.
+
+On top of that, a **rolling 60-day backtest** with three folds: each fold holds out a different 60-day window
+and trains on all data before it. This checks that the model is not just fitting the final months.
+
+### Metrics
+
+Predicted log returns are mapped back to price levels and scored in dollars. With $P_i$ the true level,
+$\hat{P}_i$ the predicted median and $\bar{P}$ the mean level:
+
+$$
+\text{MAE} = \frac{1}{n}\sum_i \big|P_i - \hat{P}_i\big|,
+\qquad
+R^2 = 1 - \frac{\sum_i (P_i - \hat{P}_i)^2}{\sum_i (P_i - \bar{P})^2},
+$$
+
+$$
+\text{WAPE} = \frac{\sum_i |P_i - \hat{P}_i|}{\sum_i |P_i|},
+\qquad
+\text{MdAPE} = \operatorname{median}_i \frac{|P_i - \hat{P}_i|}{|P_i|},
+\qquad
+\text{Pct}_{10} = \frac{1}{n}\sum_i \mathbb{1}\!\left[\frac{|P_i - \hat{P}_i|}{|P_i|} \le 0.1\right].
+$$
+
+Prediction intervals are judged by how often the 10th–90th band contains the truth (coverage, ideally near
+0.8) and how wide it is relative to the price (sharpness).
+
+## Results
+
+### Holdout
+
+<MetricGrid
+  items={[
+    { value: '4.2%', label: 'WAPE, one month ahead' },
+    { value: '0.997', label: 'R², one month ahead' },
+    { value: '3.1%', label: 'median abs. % error' },
+    { value: '98%', label: '10–90 interval coverage' },
+  ]}
+/>
+
+| Metric | 1 month ahead | 2 months ahead |
+| --- | --- | --- |
+| MAE (USD) | 31.73 | 31.27 |
+| $R^2$ | 0.9971 | 0.9960 |
+| WAPE | 0.0424 | 0.0428 |
+| MdAPE | 0.0311 | 0.0294 |
+| Share within 10% | 0.8093 | 0.8232 |
+| 10–90 interval coverage | 0.9803 | 0.9774 |
+| Mean relative interval width | 0.8913 | 0.8500 |
+
+The two-month horizon is as good as or slightly better than the one-month horizon on most metrics:
+medium-term ZIP dynamics are smoother and easier to forecast than month-to-month wiggles.
+
+### Rolling backtest
+
+| Fold | Horizon | MAE | $R^2$ | WAPE | MdAPE |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 84.83 | 0.9738 | 0.0993 | 0.0466 |
+| 1 | 2 | 71.82 | 0.9837 | 0.0872 | 0.0459 |
+| 2 | 1 | 39.99 | 0.9977 | 0.0474 | 0.0411 |
+| 2 | 2 | 28.76 | 0.9976 | 0.0398 | 0.0341 |
+| 3 | 1 | 41.54 | 0.9932 | 0.0555 | 0.0279 |
+| 3 | 2 | 28.03 | 0.9978 | 0.0383 | 0.0335 |
+
+<Figure caption="Backtest MAE by fold. In every fold the two-month head beats the one-month head.">
+  <BarChart
+    title="Rolling 60-day backtest MAE by fold"
+    categories={['Fold 1', 'Fold 2', 'Fold 3']}
+    yLabel="MAE"
+    series={[
+      { name: '1 month ahead', values: [84.83, 39.99, 41.54], tone: 'sea' },
+      { name: '2 months ahead', values: [71.82, 28.76, 28.03], tone: 'sky' },
+    ]}
+  />
+</Figure>
+
+Accuracy holds up across time. The first fold, with the least training history, is the hardest; after that
+WAPE settles between 4% and 6%.
+
+### Out of sample: a third-party company index
+
+The real test was data the model had never seen: a separately produced company index covering **486
+ZIP × month cells across seven US states**, with a median level around \$435k. The same index construction and
+features were reused and the trained model was applied without retraining.
+
+| Metric | 1 month ahead | 2 months ahead |
+| --- | --- | --- |
+| MAE (USD) | 112.31 | 71.12 |
+| $R^2$ | 0.9004 | 0.9651 |
+| 10–90 interval coverage | 0.9973 | 1.0000 |
+
+$R^2$ stays high, especially two months out, so the model still explains most of the cross-sectional variation
+in a new geography. Percentage errors are larger because this index is more volatile and nothing was
+re-fitted, and the intervals become very conservative: coverage near 100% with wide bands.
+
+<Figure caption="State-level MAE on the company index (number of ZIP × month cells in brackets). Virginia and Maryland are pulled up by a few high-priced, volatile ZIPs.">
+  <BarChart
+    title="MAE by state on the company index"
+    categories={['SC (80)', 'VA (74)', 'FL (67)', 'NC (55)', 'GA (48)', 'MD (31)', 'WV (10)']}
+    yLabel="MAE"
+    series={[
+      { name: '1 month ahead', values: [99.68, 153.58, 89.9, 107.44, 97.28, 128.81, 105.72], tone: 'sea' },
+      { name: '2 months ahead', values: [61.57, 92.44, 61.9, 66.9, 65.84, 83.16, 62.77], tone: 'sky' },
+    ]}
+  />
+</Figure>
+
+Most states land between \$60 and \$90 two-month MAE, and in every state the two-month head is more accurate
+than the one-month head.
+
+## What I took away
+
+- **Two months is easier than one.** Both in sample and out of sample, the longer horizon is more predictable,
+  most likely because medium-term price movements are smoother than month-to-month noise.
+- **Data hygiene mattered as much as architecture.** Reliability weighting and winsorization were what made
+  training stable in the presence of sparse ZIPs and extreme jumps.
+- **A carefully engineered tabular network goes a long way.** It gave competitive spatio-temporal forecasts
+  without sequence models or graph neural networks, and it transferred to a new index with high $R^2$.
+
+## Next steps
+
+- Replace the approximate geo-tiling with true H3 indices and an explicit neighbour graph.
+- Stack the ZIP × month model with property-level hedonic models, so one system forecasts both the market and
+  each home's deviation from it.
+- Add local supply indicators, such as building permits and inventory, to the macro features.

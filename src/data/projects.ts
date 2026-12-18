@@ -21,7 +21,7 @@ export const projects: Project[] = [
     repo: 'ujjawal40/Residential-Property-Valuation-via-Latent-Manifolds-and-Multi-Task-Quantile-Regression',
     summary:
       'House-price forecasting at ZIP × month level with a multi-task, multi-quantile neural net checked by rolling backtests, plus an experimental model that splits price into intrinsic value and a learned spatial-desirability surface.',
-    tags: ['PyTorch', 'Quantile regression', 'Real estate'],
+    tags: ['PyTorch', 'Quantile regression', 'Spatio-temporal', 'Real estate'],
   },
   {
     name: 'Brain Tumor Segmentation (BraTS 2024)',

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Long-form project write-ups in MDX with KaTeX math, SVG charts, diagrams and pseudocode.
+- First write-up: the ZIP × month multi-task quantile forecasting framework behind Residential Property
+  Valuation.
+
+## Unreleased
+
 ### Design
 
 - Coastal vanilla palette: cream background, sea-blue and sky-blue accents.
