@@ -104,3 +104,14 @@ engineered features that describe the *market context* of a bid. They fall into 
 7. **Temporal trends**: days since the start of the data, quarterly averages, season.
 8. **Ratios**: fee and turnaround time relative to their group averages.
 9. **Utilities**: a numeric building size and a fee z-score.
+
+### Leave-one-out aggregation
+
+Many of those features average the target over a group. Computed naively, the average for row $i$ includes
+row $i$'s own fee, so the feature quietly contains the answer: metrics look great offline and fall apart in
+production. Every target-derived aggregate therefore leaves the current row out:
+
+$$
+\text{segment\_avg\_fee}_i = \frac{\sum_{j \in \text{segment},\, j \neq i} \text{BidFee}_j}{|\text{segment}| - 1}.
+\tag{2}
+$$
