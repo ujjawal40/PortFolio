@@ -273,3 +273,21 @@ The model had learned "zero jobs means lost": it was reading the answer, not pre
 three sibling counts went out. The headline metrics dropped noticeably, and that was the right outcome: the
 new numbers measure what the model can actually do on a bid that hasn't been decided yet. The lesson stuck:
 when one feature looks too good, ask *when* its value becomes known.
+
+## Confidence scoring
+
+Every prediction carries a confidence level of high, medium or low, built from independent signals and
+combined so that a weak link always wins.
+
+**Fee confidence** is the lower of two scores:
+
+- *data availability*: how many historical bids exist for this segment and this state;
+- *band width*: the width of the fee's confidence band relative to the fee itself.
+
+**Win confidence** comes from the classifier's certainty (distance of $\hat{p}$ from 0.5), but it is capped by
+the fee confidence, because the win probability is computed *at* that fee:
+
+$$
+\text{win\_confidence} = \min\big(\text{win\_model\_confidence},\; \text{fee\_confidence}\big).
+\tag{6}
+$$
