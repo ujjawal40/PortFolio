@@ -347,3 +347,13 @@ Overfitting was the main risk throughout, so it was attacked from several sides 
    trained on;
 7. leave-one-out aggregation for all target-derived features;
 8. SHAP-guided removal of noisy features.
+
+## Cleaning the data
+
+- **Duplicates.** A master/sub-job hierarchy duplicated a large share of the records; they were aggregated so
+  the same engagement could not appear on both sides of a split.
+- **Missing targets.** Bids without a fee were dropped.
+- **Missing turnaround times** were imputed with medians by property type and segment.
+- **Outliers.** Fees were capped at the 99th percentile; the raw data contained absurd values from data-entry
+  errors.
+- **Survivor bias.** Fields that only exist for won work were excluded wholesale, the same trap as `JobCount`.
