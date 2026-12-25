@@ -21,6 +21,7 @@ import resEx1 from '../../assets/writeups/brats/resunet-example-1.png';
 import resEx2 from '../../assets/writeups/brats/resunet-example-2.png';
 import BarChart from '../../components/writeup/BarChart.astro';
 import FcnFusionDiagram from '../../components/writeup/FcnFusionDiagram.astro';
+import TransposedConvDiagram from '../../components/writeup/TransposedConvDiagram.astro';
 
 ## Overview
 
@@ -311,6 +312,21 @@ are cropped to match before each addition. For a 128 × 128 slice:
 | Upsample 2×, add cropped pool3 scores | 26 |
 | Upsample 8× | 216 |
 | Crop to the input | 128 |
+
+### Growing the map back: transposed convolution
+
+An ordinary convolution with kernel $k$, stride $s$ and padding $p$ turns a map of side $i$ into one of side
+
+$$
+o = \left\lfloor \frac{i + 2p - k}{s} \right\rfloor + 1.
+$$
+
+A **transposed convolution** runs that size change the other way. It spreads the input out with zeros, then
+slides a learned kernel over the result:
+
+<Figure caption="A transposed convolution with $k = 4$, $s = 2$, $p = 1$. The outlined square is the kernel's first position.">
+  <TransposedConvDiagram />
+</Figure>
 
 ## Takeaways
 
