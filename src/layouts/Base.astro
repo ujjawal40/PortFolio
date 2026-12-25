@@ -93,9 +93,13 @@ const person = {
     <main id="main">
       <slot />
     </main>
-    <footer class="site-footer muted">
-      © {year} {profile.name} · Built with Astro ·{' '}
-      <a href="https://github.com/ujjawal40/PortFolio">Source</a>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <Logo size={26} name={profile.name} />
+        <p>
+          © {year} · Built with Astro · <a href="https://github.com/ujjawal40/PortFolio">Source</a>
+        </p>
+      </div>
     </footer>
   </body>
 </html>

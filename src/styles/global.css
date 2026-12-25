@@ -1,6 +1,7 @@
 @import './tokens.css';
 @import './type.css';
 @import './header.css';
+@import './footer.css';
 
 *,
 *::before,
@@ -23,8 +24,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-main,
-.site-footer {
+main {
   max-width: var(--maxw);
   margin: 0 auto;
   padding: 0 1rem;
@@ -157,13 +157,6 @@ ul {
   outline: 2px solid var(--sea);
   outline-offset: 2px;
   border-radius: 4px;
-}
-
-.site-footer {
-  border-top: 1px solid var(--rule);
-  padding-top: 1.5rem;
-  padding-bottom: 3rem;
-  font-size: 0.85rem;
 }
 
 /* Print */
