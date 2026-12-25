@@ -1,159 +1,133 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import GithubIcon from '../components/GithubIcon.astro';
+import Cover from '../components/Cover.astro';
+import FactList from '../components/FactList.astro';
+import SideIndex from '../components/SideIndex.astro';
+import { sections } from '../data/nav';
 import { profile } from '../data/profile';
 import { projects } from '../data/projects';
 import { experience } from '../data/experience';
 import { education } from '../data/education';
 import { interests } from '../data/interests';
-import { initials } from '../lib/initials';
 
-const avatarText = initials(profile.name);
+const facts = [
+  { label: 'Role', value: profile.headline },
+  ...(experience[0] ? [{ label: 'Company', value: experience[0].org }] : []),
+  { label: 'Based in', value: profile.location },
+  ...profile.links.map((l) => ({
+    label: l.label,
+    value: l.href.replace(/^https:\/\/(www\.)?/, ''),
+    href: l.href,
+  })),
+];
 ---
 
 <Base>
-  <section id="about" class="intro">
-    <div class="avatar" aria-hidden="true">
-      {avatarText}
-    </div>
-    <div>
-      <h1>{profile.name}</h1>
-      <p class="muted role">
-        {profile.headline} · {profile.location}
-      </p>
-      {profile.about.map((p) => (
-        <p>{p}</p>
-      ))}
-      <p class="links">
-        {profile.links.map((l) => (
-          <a class={l.label === 'GitHub' ? 'btn btn-solid' : 'btn'} href={l.href}>
-            {l.label === 'GitHub' && <GithubIcon />}
-            {l.label}
-          </a>
-        ))}
-      </p>
-    </div>
-  </section>
-
-  {experience.length > 0 && (
-    <section id="experience">
-      <h2>Experience</h2>
-      <ol class="entries" role="list">
-        {experience.map((r) => (
-          <li>
-            <h3>{r.title}</h3>
-            <div class="org">{r.org}</div>
-            <div class="when">
-              <span class="tag tag-sand">
-                {r.start ? `${r.start} – ` : ''}
-                {r.end ?? 'Present'}
-              </span>
-              {r.location}
-            </div>
-            {r.points.length > 0 && (
-              <ul>
-                {r.points.map((pt) => (
-                  <li>{pt}</li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))}
-      </ol>
-    </section>
-  )}
-
-  {projects.length > 0 && (
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="project-grid">
-        {projects.map((p) => (
-          <ProjectCard project={p} />
+  <h1 class="page-title" id="about">
+    {profile.name}
+  </h1>
+  <div class="editorial">
+    <SideIndex
+      label="On this page"
+      items={sections.map((x) => ({ href: `#${x.id}`, text: x.label }))}
+    />
+    <Cover name="home" />
+    <FactList items={facts} />
+    <div class="body">
+      <div class="lead">
+        {profile.about.map((p) => (
+          <p>{p}</p>
         ))}
       </div>
-    </section>
-  )}
 
-  {education.length > 0 && (
-    <section id="education">
-      <h2>Education</h2>
-      <ol class="entries" role="list">
-        {education.map((d) => (
-          <li>
-            <h3>{d.degree}</h3>
-            <div class="org">{d.school}</div>
-            <div class="when">
-              <span class="tag tag-sand">{d.dates}</span>
-              {d.location}
-            </div>
-            {d.details.length > 0 && (
-              <ul>
-                {d.details.map((x) => (
-                  <li>{x}</li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))}
-      </ol>
-    </section>
-  )}
+      {experience.length > 0 && (
+        <section id="experience">
+          <h2>Experience</h2>
+          <ol class="entries" role="list">
+            {experience.map((r) => (
+              <li>
+                <h3>{r.title}</h3>
+                <div class="org">{r.org}</div>
+                <div class="when">
+                  <span class="tag tag-sand">
+                    {r.start ? `${r.start} – ` : ''}
+                    {r.end ?? 'Present'}
+                  </span>
+                  {r.location}
+                </div>
+                {r.points.length > 0 && (
+                  <ul>
+                    {r.points.map((pt) => (
+                      <li>{pt}</li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
-  {interests.length > 0 && (
-    <section id="interests">
-      <h2>Beyond work</h2>
-      <ul class="interests" role="list">
-        {interests.map((it) => (
-          <li>
-            {it.icon && (
-              <span class="icon" aria-hidden="true">
-                {it.icon}
-              </span>
-            )}
-            <span class="name">{it.name}</span>
-            {it.note && <span class="note muted">{it.note}</span>}
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
+      {projects.length > 0 && (
+        <section id="projects">
+          <h2>Projects</h2>
+          <div class="project-grid">
+            {projects.map((p) => (
+              <ProjectCard project={p} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {education.length > 0 && (
+        <section id="education">
+          <h2>Education</h2>
+          <ol class="entries" role="list">
+            {education.map((d) => (
+              <li>
+                <h3>{d.degree}</h3>
+                <div class="org">{d.school}</div>
+                <div class="when">
+                  <span class="tag tag-sand">{d.dates}</span>
+                  {d.location}
+                </div>
+                {d.details.length > 0 && (
+                  <ul>
+                    {d.details.map((x) => (
+                      <li>{x}</li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {interests.length > 0 && (
+        <section id="interests">
+          <h2>Beyond work</h2>
+          <ul class="interests" role="list">
+            {interests.map((it) => (
+              <li>
+                {it.icon && (
+                  <span class="icon" aria-hidden="true">
+                    {it.icon}
+                  </span>
+                )}
+                <span class="name">{it.name}</span>
+                {it.note && <span class="note muted">{it.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  </div>
 </Base>
 
 <style>
-  .intro {
-    margin-top: 3rem;
-    display: flex;
-    gap: 1.5rem;
-    align-items: flex-start;
-  }
-  .avatar {
-    flex: none;
-    width: 4.25rem;
-    height: 4.25rem;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: var(--sea);
-    color: var(--bg);
-    font-weight: 700;
-    font-size: 1.35rem;
-  }
-  .intro h1 {
-    font-size: 2.2rem;
-  }
-  .intro p {
-    margin: 0.5rem 0;
-  }
-  .intro .role {
-    margin-top: 0.25rem;
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: 1rem !important;
-  }
   .project-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
@@ -190,12 +164,5 @@ const avatarText = initials(profile.name);
   }
   .interests .note {
     font-size: 0.9rem;
-  }
-  @media (max-width: 560px) {
-    .intro {
-      flex-direction: column;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
   }
 </style>
