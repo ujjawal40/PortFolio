@@ -36,3 +36,18 @@ Each voxel belongs to the background or to one of four regions:
 
 Figure from [The 2024 BraTS Challenge: Glioma Segmentation on Post-treatment MRI](https://arxiv.org/abs/2405.18368),
 used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## The data
+
+BraTS 2024 is a multi-institution collection of post-treatment scans. The project used **1,350 cases**, each
+with four MRI volumes of 182 × 216 × 182 voxels and an expert segmentation mask. No single scan type shows
+everything, which is why the network sees all four at once:
+
+| Scan | What it shows best |
+| --- | --- |
+| T1c (contrast-enhanced T1) | Enhancing tissue, which appears bright |
+| T1n (native T1) | Tumor core, which appears dark |
+| T2w (T2-weighted) | Swelling and infiltration, which appear bright |
+| T2f (T2-FLAIR) | The same swelling, with fluid signal suppressed |
+
+Cases were shuffled with a fixed seed and split 80/20 into training and validation sets.
