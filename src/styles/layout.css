@@ -44,3 +44,15 @@
     row-gap: 2rem;
   }
 }
+
+/* Keep the contents in view beside a long write-up. */
+@media (min-width: 75.01rem) {
+  .editorial > .index {
+    position: sticky;
+    top: 5.5rem;
+    align-self: start;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
