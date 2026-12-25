@@ -127,3 +127,17 @@ where $C = 5$ and $y_c$ is 1 for the correct class and 0 otherwise.
 After every epoch the model is scored on the validation set, and the checkpoint with the best Dice score is
 kept. Training stops early if five epochs pass without improvement. The residual model also uses mixed
 precision, which runs much of the arithmetic in 16 bits to save memory and time.
+
+### Measuring overlap: the Dice score
+
+Loss is a poor guide here, because most voxels are background. A model that found no tumor at all would still
+get most voxels right. The Dice score measures the overlap between predicted and true regions instead, from
+0 (none) to 1 (perfect), averaged over the four tumor classes and leaving background out:
+
+$$
+\text{Dice} = \frac{1}{C - 1} \sum_{c=1}^{C-1}
+\frac{2\,|\text{Pred}_c \cap \text{Target}_c|}{|\text{Pred}_c| + |\text{Target}_c| + \epsilon},
+\qquad \epsilon = 10^{-6}.
+$$
+
+The small $\epsilon$ avoids dividing by zero when a region is missing from both.
