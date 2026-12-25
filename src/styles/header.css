@@ -1,0 +1,32 @@
+/* Header: section links, centred logo, outside links. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 1rem var(--gutter);
+}
+
+.site-nav,
+.site-links {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.site-links {
+  justify-content: flex-end;
+}
+
+.home {
+  color: var(--fg);
+  text-decoration: none;
+}

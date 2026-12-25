@@ -19,5 +19,7 @@
   --mono: 'DM Mono', ui-monospace, Menlo, monospace;
   --radius: 4px;
   --maxw: 48rem;
+  --page: 88rem; /* full page width */
+  --gutter: clamp(1.1rem, 4vw, 3.5rem);
   color-scheme: light;
 }
