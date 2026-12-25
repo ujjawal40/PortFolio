@@ -15,6 +15,8 @@ import unetDice from '../../assets/writeups/brats/unet-dice.png';
 import unetEx1 from '../../assets/writeups/brats/unet-example-1.png';
 import unetEx2 from '../../assets/writeups/brats/unet-example-2.png';
 import ResidualBlockDiagram from '../../components/writeup/ResidualBlockDiagram.astro';
+import resLoss from '../../assets/writeups/brats/resunet-loss.png';
+import resDice from '../../assets/writeups/brats/resunet-dice.png';
 
 ## Overview
 
@@ -208,4 +210,14 @@ through unchanged.
 
 <Figure caption="One residual block. These shortcuts work inside a level; the U-Net's own skip connections still run across it.">
   <ResidualBlockDiagram />
+</Figure>
+
+## Results: Residual 3D U-Net
+
+<Figure caption="Training and validation loss over 20 epochs.">
+  <ReportImage src={resLoss} alt="Line chart of Residual U-Net loss; training loss falls from 0.057 to under 0.01, validation loss drifts down with some bumps to about 0.01" />
+</Figure>
+
+<Figure caption="Training and validation Dice. Validation is bumpier but still rising at epoch 20.">
+  <ReportImage src={resDice} alt="Line chart of Residual U-Net Dice score, reaching about 0.61 on training data and 0.54 on validation data by epoch 20" />
 </Figure>
