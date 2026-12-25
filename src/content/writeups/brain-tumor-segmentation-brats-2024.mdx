@@ -353,6 +353,17 @@ label map.
 VGG16 halves the slice five times, from 128 down to 4. Four transposed convolutions double it back to 64, so
 the label map comes out at half the input size and the masks are shrunk to match during training.
 
+| Layer | Channels | Map size | Parameters |
+| --- | --- | --- | --- |
+| VGG16 features (frozen) | 3 → 512 | 128 → 4 | 14,714,688 |
+| Convolution, 435 × 435 | 512 → 3 | 4 → 4 | 290,649,603 |
+| Transposed convolution 1 | 3 → 64 | 4 → 8 | 3,136 |
+| Transposed convolution 2 | 64 → 32 | 8 → 16 | 32,800 |
+| Transposed convolution 3 | 32 → 16 | 16 → 32 | 8,208 |
+| Transposed convolution 4 | 16 → 8 | 32 → 64 | 2,056 |
+| Convolution, 3 × 3 | 8 → 3 | 64 → 64 | 219 |
+| Convolution, 3 × 3 | 3 → 3 | 64 → 64 | 84 |
+
 ## Takeaways
 
 - **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
