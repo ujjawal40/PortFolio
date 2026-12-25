@@ -25,6 +25,9 @@ import TransposedConvDiagram from '../../components/writeup/TransposedConvDiagra
 import FcnVggDiagram from '../../components/writeup/FcnVggDiagram.astro';
 import { convParams } from '../../lib/conv';
 import OverlapDiagram from '../../components/writeup/OverlapDiagram.astro';
+import LineChart from '../../components/writeup/LineChart.astro';
+import { linspace } from '../../lib/chart';
+import { iouFromDice } from '../../lib/overlap';
 
 ## Overview
 
@@ -443,6 +446,24 @@ $$
 
 <Figure caption="Both scores compare the shared area with the total. They differ in how the total is counted.">
   <OverlapDiagram />
+</Figure>
+
+For a single region the two always agree on which prediction is better, because one determines the other:
+
+$$
+\text{IoU} = \frac{\text{Dice}}{2 - \text{Dice}}.
+$$
+
+<Figure caption="IoU against Dice for one region. IoU is the stricter of the two everywhere between 0 and 1.">
+  <LineChart
+    title="IoU as a function of Dice, compared with the line where they would be equal"
+    xLabel="Dice"
+    yLabel="IoU"
+    series={[
+      { name: 'IoU', points: linspace(0, 1, 51).map((d) => [d, iouFromDice(d)]), tone: 'sea' },
+      { name: 'equal scores', points: [[0, 0], [1, 1]], tone: 'sand', dashed: true },
+    ]}
+  />
 </Figure>
 
 ## Takeaways
