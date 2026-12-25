@@ -12,6 +12,8 @@ import MetricGrid from '../../components/writeup/MetricGrid.astro';
 import Algorithm from '../../components/writeup/Algorithm.astro';
 import unetLoss from '../../assets/writeups/brats/unet-loss.png';
 import unetDice from '../../assets/writeups/brats/unet-dice.png';
+import unetEx1 from '../../assets/writeups/brats/unet-example-1.png';
+import unetEx2 from '../../assets/writeups/brats/unet-example-2.png';
 
 ## Overview
 
@@ -176,3 +178,13 @@ The small $\epsilon$ avoids dividing by zero when a region is missing from both.
 
 The pair shows why loss alone misleads. By epoch 4 the loss looks finished, yet Dice is still climbing at
 epoch 10: the background was learned almost at once, and the tumor took much longer.
+
+### What it gets right and wrong
+
+<Figure caption="Input slice, expert label and U-Net prediction. The swelling (green) and resection cavity (yellow) are found, but the small enhancing area (blue) is missed.">
+  <ReportImage src={unetEx1} alt="Brain slice with expert label and U-Net prediction side by side; the prediction reproduces the green and yellow regions but not the blue one" />
+</Figure>
+
+<Figure caption="A harder case. The prediction finds the right place but breaks one region into two pieces and drops the small one below. Only two labels appear in this slice, so the plot stretched its colours and they do not match the legend.">
+  <ReportImage src={unetEx2} alt="Brain slice with expert label and U-Net prediction; the predicted region is smaller and split into two parts" />
+</Figure>
