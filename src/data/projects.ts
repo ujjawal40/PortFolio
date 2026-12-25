@@ -27,8 +27,8 @@ export const projects: Project[] = [
     name: 'Brain Tumor Segmentation (BraTS 2024)',
     repo: 'ujjawal40/DL_Group5',
     summary:
-      '3D U-Net and Residual 3D U-Net models that label four brain tumor regions, voxel by voxel, in post-treatment MRI scans from the BraTS 2024 dataset.',
-    tags: ['PyTorch', 'Deep learning', '3D U-Net', 'Medical imaging'],
+      '3D U-Net and Residual 3D U-Net models that label four brain tumor regions, voxel by voxel, in post-treatment MRI scans from the BraTS 2024 dataset, plus 2D FCN baselines built on VGG16.',
+    tags: ['PyTorch', 'Deep learning', '3D U-Net', 'Transfer learning', 'Medical imaging'],
   },
   {
     name: 'Quantum Visual',

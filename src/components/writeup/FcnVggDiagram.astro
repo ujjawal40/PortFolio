@@ -1,0 +1,116 @@
+---
+import { transposedSize } from '../../lib/conv';
+
+// FCN-VGG as defined in the code, for a 128 x 128 slice.
+const sizes = [4];
+for (let i = 0; i < 4; i++) sizes.push(transposedSize(sizes[i], 4, 2, 1));
+const channels = [3, 64, 32, 16, 8];
+const x = (i: number) => 226 + i * 82;
+---
+
+<svg
+  viewBox="0 0 720 150"
+  class="diagram"
+  role="img"
+  aria-label="FCN-VGG: a 128 pixel slice enters frozen VGG16 features, then one large convolution, four transposed convolutions that grow the map from 4 to 64 pixels, and two final convolutions giving three class maps"
+>
+  <defs>
+    <marker
+      id="vgg-arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto"
+    >
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--sea)"></path>
+    </marker>
+  </defs>
+  <rect x="6" y="50" width="62" height="46" rx="6" class="box plain"></rect>
+  <text x="37" y="69" class="title" text-anchor="middle">
+    slice
+  </text>
+  <text x="37" y="86" class="sub" text-anchor="middle">
+    128 × 128
+  </text>
+  <path d="M68,73 L88,73" class="arrow" marker-end="url(#vgg-arrow)"></path>
+  <rect x="92" y="38" width="108" height="70" rx="6" class="box accent"></rect>
+  <text x="146" y="62" class="title" text-anchor="middle">
+    VGG16
+  </text>
+  <text x="146" y="79" class="sub" text-anchor="middle">
+    frozen
+  </text>
+  <text x="146" y="96" class="sub" text-anchor="middle">
+    512 ch, 4 × 4
+  </text>
+  {channels.map((c, i) => (
+    <g>
+      <path
+        d={`M${i ? x(i - 1) + 60 : 200},73 L${x(i) - 4},73`}
+        class="arrow"
+        marker-end="url(#vgg-arrow)"
+      />
+      <rect x={x(i)} y="50" width="60" height="46" rx="6" class="box" />
+      <text x={x(i) + 30} y="69" class="title" text-anchor="middle">{`${c} ch`}</text>
+      <text
+        x={x(i) + 30}
+        y="86"
+        class="sub"
+        text-anchor="middle"
+      >{`${sizes[i]} × ${sizes[i]}`}</text>
+      <text x={x(i) + 30} y="118" class="sub" text-anchor="middle">
+        {i ? 'up 2×' : 'conv'}
+      </text>
+    </g>
+  ))}
+  <path d="M614,73 L634,73" class="arrow" marker-end="url(#vgg-arrow)"></path>
+  <rect x="638" y="50" width="76" height="46" rx="6" class="box plain"></rect>
+  <text x="676" y="69" class="title" text-anchor="middle">
+    3 classes
+  </text>
+  <text x="676" y="86" class="sub" text-anchor="middle">
+    64 × 64
+  </text>
+  <text x="676" y="118" class="sub" text-anchor="middle">
+    2 convs
+  </text>
+</svg>
+
+<style>
+  .diagram {
+    display: block;
+    width: 100%;
+    min-width: 34rem;
+    height: auto;
+  }
+  .box {
+    fill: var(--sky-soft);
+    stroke: var(--sea);
+    stroke-width: 1.5;
+  }
+  .box.plain {
+    fill: var(--bg);
+  }
+  .box.accent {
+    fill: var(--sand);
+  }
+  .title {
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--fg);
+  }
+  .sub {
+    font-size: 11.5px;
+    fill: var(--muted);
+  }
+  .arrow {
+    fill: none;
+    stroke: var(--sea);
+    stroke-width: 1.5;
+  }
+  .arrow.dashed {
+    stroke-dasharray: 5 4;
+  }
+</style>
