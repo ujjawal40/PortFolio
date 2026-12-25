@@ -416,6 +416,14 @@ paper first would have caught it.
 These are the settings in the saved training script. Cases were split 80/20 into
 training and validation, and training used mixed precision.
 
+Each class gets its own yes-or-no score per pixel, trained with binary cross-entropy on the raw output $z$:
+
+$$
+\mathcal{L}_{\text{BCE}} = -\frac{1}{N} \sum_{i=1}^{N}
+\Big[\, y_i \log \sigma(z_i) + (1 - y_i) \log\big(1 - \sigma(z_i)\big) \Big],
+\qquad \sigma(z) = \frac{1}{1 + e^{-z}}.
+$$
+
 ## Takeaways
 
 - **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
