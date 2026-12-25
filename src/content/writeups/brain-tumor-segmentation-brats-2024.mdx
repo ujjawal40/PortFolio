@@ -23,6 +23,7 @@ import BarChart from '../../components/writeup/BarChart.astro';
 import FcnFusionDiagram from '../../components/writeup/FcnFusionDiagram.astro';
 import TransposedConvDiagram from '../../components/writeup/TransposedConvDiagram.astro';
 import FcnVggDiagram from '../../components/writeup/FcnVggDiagram.astro';
+import { convParams } from '../../lib/conv';
 
 ## Overview
 
@@ -386,6 +387,20 @@ That gives a single layer 290.6 million weights, about twenty times all of VGG16
 them do anything. On a 4 × 4 map, two positions are never more than 3 pixels apart, so only the central 7 × 7
 patch of the kernel ever touches real data. The other 99.97% only ever multiplies padding zeros and never gets a
 gradient.
+
+<Figure caption="Parameters in the first new convolution, in millions. A 7 × 7 kernel would compute the same thing here with about 0.08 million.">
+  <BarChart
+    title="Parameters in millions: VGG16 features, the 435-pixel convolution, and an equivalent 7-pixel convolution"
+    categories={['VGG16 (frozen)', '435 × 435 conv', '7 × 7 conv']}
+    yLabel="million parameters"
+    series={[
+      { name: 'Parameters', values: [14714688, convParams(512, 3, 435), convParams(512, 3, 7)].map((n) => Math.round(n / 1e4) / 100), tone: 'sea' },
+    ]}
+  />
+</Figure>
+
+A bigger kernel does not make a bigger output; the transposed convolutions do that. Working out the sizes on
+paper first would have caught it.
 
 ## Takeaways
 
