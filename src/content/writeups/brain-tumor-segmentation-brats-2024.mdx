@@ -283,6 +283,12 @@ below. Each case became one training example:
 - that single channel repeated three times, because VGG16 expects a colour image;
 - a mask with one channel each for background, tumor core (NETC) and swelling (SNFH).
 
+### From classifying an image to labelling every pixel
+
+An image classifier ends in fully connected layers, which throw away position: they say *what* is in the
+picture, not *where*. An FCN replaces them with convolutions, so the output is still a map. That map is small,
+because pooling has shrunk it many times, and the rest of the network has to grow it back.
+
 ## Takeaways
 
 - **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
