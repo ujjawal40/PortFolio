@@ -466,6 +466,25 @@ $$
   />
 </Figure>
 
+<Algorithm
+  title="Algorithm 2 · Training FCN-VGG with a frozen encoder"
+  require="Slices $X$ with masks $Y$; pretrained VGG16 features $g$; new layers $h_\theta$."
+  ensure="Weights $\theta^\star$ with the best validation Dice."
+  steps={[
+    { text: 'Freeze $g$; initialise $\\theta$ (Kaiming); $\\;D^\\star \\leftarrow -\\infty$' },
+    { text: 'for each epoch do' },
+    { text: 'for each batch $(X, Y)$ do', depth: 1 },
+    { text: '$Z \\leftarrow h_\\theta(g(X))$', depth: 2 },
+    { text: 'Resize $Y$ to the 64 × 64 size of $Z$.', depth: 2 },
+    { text: 'Update $\\theta$ with Adam on $\\mathcal{L}_{\\text{BCE}}(Z, Y)$.', depth: 2 },
+    { text: 'end for', depth: 1 },
+    { text: 'Mark validation pixels where $\\sigma(Z) > 0.5$; compute mean Dice $D$ and IoU.', depth: 1 },
+    { text: 'if $D \\ge D^\\star$ then save $\\theta^\\star \\leftarrow \\theta$; $\\;D^\\star \\leftarrow D$', depth: 1 },
+    { text: 'end for' },
+    { text: 'return $\\theta^\\star$' },
+  ]}
+/>
+
 ## Takeaways
 
 - **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
