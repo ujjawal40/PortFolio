@@ -86,10 +86,7 @@ const facts = [
               <li>
                 <h3>{d.degree}</h3>
                 <div class="org">{d.school}</div>
-                <div class="when">
-                  <span class="tag tag-sand">{d.dates}</span>
-                  {d.location}
-                </div>
+                <div class="when">{[d.dates, d.location].filter(Boolean).join(' · ')}</div>
                 {d.details.length > 0 && (
                   <ul>
                     {d.details.map((x) => (
