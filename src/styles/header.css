@@ -45,3 +45,22 @@
 .pill:hover {
   border-color: var(--muted);
 }
+
+/* Phones and small tablets: logo row on top, links scroll sideways below it. */
+@media (max-width: 60rem) {
+  .site-header {
+    position: static;
+  }
+
+  .header-inner {
+    grid-template-columns: 1fr auto;
+    row-gap: 0.75rem;
+  }
+
+  .site-nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
