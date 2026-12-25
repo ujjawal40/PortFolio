@@ -20,6 +20,7 @@ import resDice from '../../assets/writeups/brats/resunet-dice.png';
 import resEx1 from '../../assets/writeups/brats/resunet-example-1.png';
 import resEx2 from '../../assets/writeups/brats/resunet-example-2.png';
 import BarChart from '../../components/writeup/BarChart.astro';
+import FcnFusionDiagram from '../../components/writeup/FcnFusionDiagram.astro';
 
 ## Overview
 
@@ -288,6 +289,16 @@ below. Each case became one training example:
 An image classifier ends in fully connected layers, which throw away position: they say *what* is in the
 picture, not *where*. An FCN replaces them with convolutions, so the output is still a map. That map is small,
 because pooling has shrunk it many times, and the rest of the network has to grow it back.
+
+### Learning from FCN-8s
+
+The simplest version, FCN-32s, upsamples the last layer by 32× in one jump. The labels land in the right area
+but come out blurry, because deep layers know what they see and have lost track of exactly where. FCN-8s fixes
+this by adding in predictions from shallower layers, which still hold the finer positions.
+
+<Figure caption="FCN-8s combines three depths. Dashed arrows are the shallower predictions being added in; 2× and 8× are upsampling steps. Fractions show the size relative to the image.">
+  <FcnFusionDiagram />
+</Figure>
 
 ## Takeaways
 
