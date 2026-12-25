@@ -26,3 +26,7 @@ await png(tile(0.16), 180, 'apple-touch-icon.png');
 
 await png(tile(0.16), 192, 'icon-192.png');
 await png(tile(0.16), 512, 'icon-512.png');
+
+// Link preview, 1200 x 630: the mark on moss. No text, so it needs no fonts.
+const preview = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#7b8c60"/><rect x="385" y="100" width="430" height="430" rx="8" fill="#faf9f5"/><g transform="translate(440 155) scale(5)">${mark}</g></svg>`;
+await sharp(Buffer.from(preview)).png().toFile(out('social.png'));
