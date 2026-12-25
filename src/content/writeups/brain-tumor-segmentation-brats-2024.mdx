@@ -274,6 +274,15 @@ My modelling work centred on a simpler question: how far can a flat, 2D network 
 convolutional networks (FCNs). The first was an existing **FCN-8s** implementation, which I used to learn how
 the architecture works. The second was a custom model, **FCN-VGG**, that I built on a pretrained VGG16.
 
+### From volumes to slices
+
+A 2D network sees one slice at a time, which makes it much lighter to train but blind to what lies above and
+below. Each case became one training example:
+
+- one scan type, contrast-enhanced T1 (T1c), resized to 128 × 128 pixels;
+- that single channel repeated three times, because VGG16 expects a colour image;
+- a mask with one channel each for background, tumor core (NETC) and swelling (SNFH).
+
 ## Takeaways
 
 - **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
