@@ -50,11 +50,9 @@ const facts = [
                 <h3>{r.title}</h3>
                 <div class="org">{r.org}</div>
                 <div class="when">
-                  <span class="tag tag-sand">
-                    {r.start ? `${r.start} – ` : ''}
-                    {r.end ?? 'Present'}
-                  </span>
-                  {r.location}
+                  {r.start ? `${r.start} – ` : ''}
+                  {r.end ?? 'Present'}
+                  {r.location && ` · ${r.location}`}
                 </div>
                 {r.points.length > 0 && (
                   <ul>

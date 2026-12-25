@@ -1,0 +1,41 @@
+/* Roles and degrees: hairline rows with the date on the right. */
+.entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+.entries > li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 1.5rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.entries .org {
+  grid-column: 1;
+}
+
+.entries .when {
+  grid-row: 1;
+  grid-column: 2;
+  color: var(--muted);
+  font: 0.92rem/1.6 var(--sans);
+}
+
+.entries ul {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 40rem) {
+  .entries > li {
+    grid-template-columns: 1fr;
+  }
+
+  .entries .when {
+    grid-row: auto;
+    grid-column: 1;
+  }
+}

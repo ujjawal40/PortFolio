@@ -4,6 +4,7 @@
 @import './footer.css';
 @import './controls.css';
 @import './layout.css';
+@import './entries.css';
 
 *,
 *::before,
@@ -53,32 +54,6 @@ ul {
 
 .muted {
   color: var(--muted);
-}
-
-/* Experience / education entries */
-.entries {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.entries > li + li {
-  margin-top: 1.5rem;
-}
-
-.entries .org {
-  color: var(--sea);
-  font-weight: 500;
-}
-
-.entries .when {
-  margin-top: 0.3rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-.entries .when .tag {
-  margin-right: 0.35rem;
 }
 
 /* Accessibility */
