@@ -74,27 +74,22 @@
 }
 
 .prose .katex-display {
-  margin: 1.25rem 0;
-  padding: 0.75rem 1rem;
+  margin: 1.75rem 0;
+  padding: 0.25rem 0;
   overflow-x: auto;
   overflow-y: hidden;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
 }
 
 .prose code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.88em;
-  background: var(--sky-soft);
-  color: var(--sea);
   padding: 0.05rem 0.35rem;
-  border-radius: 4px;
+  border-radius: 3px;
+  background: var(--surface);
+  font: 0.86em var(--mono);
 }
 
 .prose blockquote {
-  margin: 1.25rem 0;
-  padding: 0.25rem 1rem;
-  border-left: 3px solid var(--sky);
-  color: var(--muted);
+  margin: 2rem 0;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--fg);
+  font-size: 1.2em;
 }
