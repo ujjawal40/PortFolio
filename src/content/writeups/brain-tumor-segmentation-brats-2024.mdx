@@ -257,3 +257,13 @@ through unchanged.
 
 The residual model is ahead everywhere, and the largest gain is on enhancing tissue, from 0.095 to 0.325.
 Both models rank the regions the same way: swelling is easiest and enhancing tissue is hardest.
+
+## Reading the results carefully
+
+- **The training lengths differ.** The residual model trained for 20 epochs and the U-Net for 10. On the
+  curves, both sit at a validation Dice of roughly 0.43 to 0.44 at epoch 10, so some or all of the gap may
+  come from the longer training. An equal-length run would settle it.
+- **Enhancing tissue is still weak.** A Dice of 0.325 is far from clinical use, and this is the region that
+  marks active tumor.
+- **Mask resizing blurs labels.** Masks were resized with linear interpolation, which can invent in-between
+  label values along region borders. The thin outlines in some of the label plots are consistent with that.
