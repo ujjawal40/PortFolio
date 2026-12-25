@@ -10,6 +10,8 @@ import augmentation from '../../assets/writeups/brats/augmentation.png';
 import UNetDiagram from '../../components/writeup/UNetDiagram.astro';
 import MetricGrid from '../../components/writeup/MetricGrid.astro';
 import Algorithm from '../../components/writeup/Algorithm.astro';
+import unetLoss from '../../assets/writeups/brats/unet-loss.png';
+import unetDice from '../../assets/writeups/brats/unet-dice.png';
 
 ## Overview
 
@@ -161,3 +163,16 @@ The small $\epsilon$ avoids dividing by zero when a region is missing from both.
     { text: 'return $\\theta^\\star$' },
   ]}
 />
+
+## Results: 3D U-Net
+
+<Figure caption="Training and validation loss over 10 epochs. Both fall quickly and settle together.">
+  <ReportImage src={unetLoss} alt="Line chart of 3D U-Net training and validation loss, both dropping steeply by epoch 4 and staying near zero to epoch 10" />
+</Figure>
+
+<Figure caption="Training and validation Dice over the same epochs. (The vertical axis is labelled “Loss” in the original plot, but it shows Dice.)">
+  <ReportImage src={unetDice} alt="Line chart of 3D U-Net Dice score, rising to about 0.50 on training data and 0.44 on validation data by epoch 10" />
+</Figure>
+
+The pair shows why loss alone misleads. By epoch 4 the loss looks finished, yet Dice is still climbing at
+epoch 10: the background was learned almost at once, and the tumor took much longer.
