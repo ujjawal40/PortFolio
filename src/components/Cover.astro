@@ -1,5 +1,6 @@
 ---
 import HomeArt from './covers/HomeArt.astro';
+import BidArt from './covers/BidArt.astro';
 import type { CoverName } from '../data/types';
 import { COVER_H, COVER_W } from '../lib/cover';
 
@@ -10,6 +11,7 @@ interface Props {
 const { name } = Astro.props;
 const art = {
   home: { ground: 'var(--moss)', Art: HomeArt },
+  bid: { ground: 'var(--clay)', Art: BidArt },
 };
 const { ground, Art } = art[name];
 ---
