@@ -30,3 +30,18 @@
   color: var(--fg);
   text-decoration: none;
 }
+
+.pill {
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font: 500 0.9rem/1.4 var(--sans);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pill:hover {
+  border-color: var(--muted);
+}
