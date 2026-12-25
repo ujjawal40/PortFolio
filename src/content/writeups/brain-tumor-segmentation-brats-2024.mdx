@@ -1,6 +1,6 @@
 ---
 project: brain-tumor-segmentation-brats-2024
-basedOn: Adapted from the project report “Deep Learning-Based Multi-Compartment Brain Glioma Segmentation”, with implementation details checked against the code.
+basedOn: Adapted from the project report “Deep Learning-Based Multi-Compartment Brain Glioma Segmentation”, and my individual report on the FCN models, with implementation details checked against the code.
 ---
 
 import Figure from '../../components/writeup/Figure.astro';
@@ -38,7 +38,9 @@ type of scan.
 
 This project trains 3D neural networks to draw those outlines automatically, labelling every voxel of a brain
 volume. It compares two architectures on the BraTS 2024 post-treatment glioma dataset: a **3D U-Net** and a
-**Residual 3D U-Net**. The residual version scored higher on all four tumor regions.
+**Residual 3D U-Net**. The residual version scored higher on all four tumor regions. It also covers the
+[2D baselines I worked on](#2d-baselines-fully-convolutional-networks): FCN-8s and a custom network built on a
+pretrained VGG16.
 
 ## What the model has to find
 
