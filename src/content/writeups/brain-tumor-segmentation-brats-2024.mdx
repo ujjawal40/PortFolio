@@ -268,6 +268,12 @@ Both models rank the regions the same way: swelling is easiest and enhancing tis
 - **Mask resizing blurs labels.** Masks were resized with linear interpolation, which can invent in-between
   label values along region borders. The thin outlines in some of the label plots are consistent with that.
 
+## 2D baselines: fully convolutional networks
+
+My modelling work centred on a simpler question: how far can a flat, 2D network get? I worked with two fully
+convolutional networks (FCNs). The first was an existing **FCN-8s** implementation, which I used to learn how
+the architecture works. The second was a custom model, **FCN-VGG**, that I built on a pretrained VGG16.
+
 ## Takeaways
 
 - **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
