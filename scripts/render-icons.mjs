@@ -15,3 +15,11 @@ function tile(pad, radius = 0) {
 }
 
 writeFileSync(out('favicon.svg'), tile(0.06, 12) + '\n');
+
+const png = (svg, size, name) =>
+  sharp(Buffer.from(svg), { density: (72 * size) / MARK_SIZE })
+    .resize(size, size)
+    .png()
+    .toFile(out(name));
+
+await png(tile(0.16), 180, 'apple-touch-icon.png');
