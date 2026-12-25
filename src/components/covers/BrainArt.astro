@@ -1,18 +1,28 @@
 ---
-// A brain slice as voxels, with nested tumor regions.
+// An axial brain slice as voxels: two hemispheres, ventricles and a lesion
+// with nested regions.
 import { cells } from '../../lib/cover';
 
-const size = 20;
-const grid = cells(32, 24, size)
-  .map((c) => {
-    const inside = c.u ** 2 + c.v ** 2 < 0.97;
-    const wobble = 0.05 * Math.sin(9 * c.u) * Math.cos(7 * c.v);
-    const d = Math.hypot((c.u - 0.3) * 1.15, c.v + 0.18) + wobble;
-    const fill =
-      d < 0.13 ? 'var(--fg)' : d < 0.25 ? 'var(--coral)' : d < 0.44 ? 'var(--sky)' : 'var(--ivory)';
-    return { ...c, inside, fill };
-  })
-  .filter((c) => c.inside);
+const size = 18;
+const grid = cells(28, 28, size).flatMap((c) => {
+  const x = Math.abs(c.u);
+  const edge = (c.u / 0.8) ** 2 + (c.v / 0.98) ** 2 + 0.05 * Math.cos(14 * Math.atan2(c.v, x));
+  const fissure = x < 0.05 && Math.abs(c.v) > 0.42;
+  if (edge > 0.98 || fissure) return [];
+  const ventricle = Math.abs(x - 0.13 - 0.35 * c.v ** 2) < 0.06 && Math.abs(c.v) < 0.34;
+  const d = Math.hypot(c.u - 0.42, 0.8 * (c.v + 0.36)) + 0.04 * Math.sin(11 * c.u + 6 * c.v);
+  const fill =
+    d < 0.07
+      ? 'var(--fg)'
+      : d < 0.15
+        ? 'var(--coral)'
+        : d < 0.26
+          ? 'var(--sky)'
+          : ventricle
+            ? 'var(--sea)'
+            : 'var(--ivory)';
+  return [{ ...c, fill }];
+});
 ---
 
 {grid.map((c) => (
