@@ -1,0 +1,104 @@
+---
+// Residual block used at every level of the Residual 3D U-Net.
+const steps = [
+  { x: 84, w: 104, title: 'Conv 3×3×3', sub: 'BN + ReLU' },
+  { x: 220, w: 104, title: 'Conv 3×3×3', sub: 'BN' },
+];
+const mid = 104;
+---
+
+<svg
+  viewBox="0 0 560 150"
+  class="diagram"
+  role="img"
+  aria-label="Residual block: the input passes through two convolutions while a shortcut carries it around them; the two are added and passed through ReLU"
+>
+  <defs>
+    <marker
+      id="res-arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto"
+    >
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--sea)"></path>
+    </marker>
+  </defs>
+  <text x="22" y={mid + 5} class="title" text-anchor="middle">
+    x
+  </text>
+  <path d={`M34,${mid} L80,${mid}`} class="arrow" marker-end="url(#res-arrow)"></path>
+  <path d={`M188,${mid} L216,${mid}`} class="arrow" marker-end="url(#res-arrow)"></path>
+  <path d={`M324,${mid} L362,${mid}`} class="arrow" marker-end="url(#res-arrow)"></path>
+  <path
+    d={`M56,${mid} L56,30 L378,30 L378,${mid - 16}`}
+    class="arrow dashed"
+    marker-end="url(#res-arrow)"
+  ></path>
+  <text x="217" y="20" class="sub" text-anchor="middle">
+    shortcut (1×1×1 conv if channels differ)
+  </text>
+  {steps.map((s) => (
+    <g>
+      <rect x={s.x} y={mid - 26} width={s.w} height="52" rx="6" class="box" />
+      <text x={s.x + s.w / 2} y={mid - 4} class="title" text-anchor="middle">
+        {s.title}
+      </text>
+      <text x={s.x + s.w / 2} y={mid + 14} class="sub" text-anchor="middle">
+        {s.sub}
+      </text>
+    </g>
+  ))}
+  <circle cx="378" cy={mid} r="12" class="box accent"></circle>
+  <text x="378" y={mid + 5} class="title" text-anchor="middle">
+    +
+  </text>
+  <path d={`M390,${mid} L416,${mid}`} class="arrow" marker-end="url(#res-arrow)"></path>
+  <rect x="420" y={mid - 20} width="72" height="40" rx="6" class="box"></rect>
+  <text x="456" y={mid + 5} class="title" text-anchor="middle">
+    ReLU
+  </text>
+  <path d={`M492,${mid} L526,${mid}`} class="arrow" marker-end="url(#res-arrow)"></path>
+  <text x="540" y={mid + 5} class="title" text-anchor="middle">
+    y
+  </text>
+</svg>
+
+<style>
+  .diagram {
+    display: block;
+    width: 100%;
+    min-width: 34rem;
+    height: auto;
+  }
+  .box {
+    fill: var(--sky-soft);
+    stroke: var(--sea);
+    stroke-width: 1.5;
+  }
+  .box.plain {
+    fill: var(--bg);
+  }
+  .box.accent {
+    fill: var(--sand);
+  }
+  .title {
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--fg);
+  }
+  .sub {
+    font-size: 11.5px;
+    fill: var(--muted);
+  }
+  .arrow {
+    fill: none;
+    stroke: var(--sea);
+    stroke-width: 1.5;
+  }
+  .arrow.dashed {
+    stroke-dasharray: 5 4;
+  }
+</style>

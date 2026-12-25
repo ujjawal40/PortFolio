@@ -14,6 +14,7 @@ import unetLoss from '../../assets/writeups/brats/unet-loss.png';
 import unetDice from '../../assets/writeups/brats/unet-dice.png';
 import unetEx1 from '../../assets/writeups/brats/unet-example-1.png';
 import unetEx2 from '../../assets/writeups/brats/unet-example-2.png';
+import ResidualBlockDiagram from '../../components/writeup/ResidualBlockDiagram.astro';
 
 ## Overview
 
@@ -187,4 +188,24 @@ epoch 10: the background was learned almost at once, and the tumor took much lon
 
 <Figure caption="A harder case. The prediction finds the right place but breaks one region into two pieces and drops the small one below. Only two labels appear in this slice, so the plot stretched its colours and they do not match the legend.">
   <ReportImage src={unetEx2} alt="Brain slice with expert label and U-Net prediction; the predicted region is smaller and split into two parts" />
+</Figure>
+
+## Model 2: Residual 3D U-Net
+
+Deep networks can be hard to train because gradients shrink as they pass back through many layers. The
+residual version keeps the same U shape but replaces every pair of convolutions with a **residual block**,
+which adds the block's input to its output:
+
+$$
+y = \text{ReLU}\big(F(x) + W_s\,x\big),
+\qquad
+F(x) = \text{BN}\big(\text{Conv}\big(\text{ReLU}(\text{BN}(\text{Conv}(x)))\big)\big).
+$$
+
+The block only has to learn a *correction* to its input, and the shortcut gives gradients a direct way back.
+$W_s$ is a 1 × 1 × 1 convolution, used only when the channel counts differ; otherwise the input passes
+through unchanged.
+
+<Figure caption="One residual block. These shortcuts work inside a level; the U-Net's own skip connections still run across it.">
+  <ResidualBlockDiagram />
 </Figure>
