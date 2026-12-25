@@ -1,0 +1,32 @@
+---
+// Wavefronts from two slits, and where they add up on the screen.
+const slits = [190, 350];
+const rings = Array.from({ length: 15 }, (_, i) => 24 + i * 46);
+const fringe = Array.from({ length: 27 }, (_, i) => {
+  const y = 10 + i * 20;
+  const path = (s: number) => Math.hypot(700, y - s);
+  return { y, p: Math.cos((Math.PI * (path(slits[0]) - path(slits[1]))) / 46) ** 2 };
+});
+---
+
+{slits.map((s) =>
+  rings.map((r) => (
+    <path
+      d={`M150,${s - r} A${r},${r} 0 0 1 150,${s + r}`}
+      fill="none"
+      stroke="var(--ivory)"
+      stroke-width="3"
+    />
+  )),
+)}
+<rect x="850" y="0" width="110" height="540" fill="var(--fg)"></rect>
+{fringe.map((f) => (
+  <rect
+    x="850"
+    y={f.y - 8}
+    width={(110 * f.p).toFixed(1)}
+    height="16"
+    fill={f.p > 0.8 ? 'var(--coral)' : 'var(--ivory)'}
+  />
+))}
+<path d="M138,0V170M138,210V330M138,370V540" stroke="var(--fg)" stroke-width="24"></path>
