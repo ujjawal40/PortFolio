@@ -4,3 +4,8 @@
 export function convSize(input: number, kernel: number, stride = 1, padding = 0): number {
   return Math.floor((input + 2 * padding - kernel) / stride) + 1;
 }
+
+/** Output side length of a transposed convolution. */
+export function transposedSize(input: number, kernel: number, stride = 1, padding = 0): number {
+  return (input - 1) * stride + kernel - 2 * padding;
+}
