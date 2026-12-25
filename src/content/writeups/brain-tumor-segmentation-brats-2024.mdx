@@ -6,6 +6,7 @@ basedOn: Adapted from the project report “Deep Learning-Based Multi-Compartmen
 import Figure from '../../components/writeup/Figure.astro';
 import ReportImage from '../../components/writeup/ReportImage.astro';
 import regions from '../../assets/writeups/brats/brats-regions.png';
+import augmentation from '../../assets/writeups/brats/augmentation.png';
 
 ## Overview
 
@@ -69,3 +70,16 @@ X \in \mathbb{R}^{4 \times 116 \times 132 \times 132},
 $$
 
    with a matching mask holding one of five labels (background plus four regions) per voxel.
+
+### Augmentation
+
+The data pipeline also produces a transformed copy of each case: a 20% zoom, a centre crop to 80%, and a
+rotation. The final training loop learned from the original volumes only, so the results below do not
+include any benefit from these transforms.
+
+<Figure caption="Original (left) and transformed (right) slices for each scan type and for the segmentation mask.">
+  <ReportImage
+    src={augmentation}
+    alt="Five pairs of brain slices, one for each of t1c, t1n, t2f, t2w and the segmentation mask, comparing the original with its transformed version"
+  />
+</Figure>
