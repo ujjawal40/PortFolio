@@ -1,0 +1,17 @@
+// Renders the logo to the icon files in public/. Run: npm run icons
+import { writeFileSync } from 'node:fs';
+import sharp from 'sharp';
+import { MARK_SIZE, markShapes } from '../src/lib/logo.ts';
+
+const colors = { bowl: '#141413', half: '#235c57', point: '#d1605a' };
+const mark = markShapes(colors);
+const out = (name) => new URL(`../public/${name}`, import.meta.url).pathname;
+
+/** The mark centred on an ivory square; `pad` is the margin as a share of the side. */
+function tile(pad, radius = 0) {
+  const scale = 1 - 2 * pad;
+  const offset = MARK_SIZE * pad;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MARK_SIZE} ${MARK_SIZE}"><rect width="${MARK_SIZE}" height="${MARK_SIZE}" rx="${radius}" fill="#faf9f5"/><g transform="translate(${offset} ${offset}) scale(${scale})">${mark}</g></svg>`;
+}
+
+writeFileSync(out('favicon.svg'), tile(0.06, 12) + '\n');
