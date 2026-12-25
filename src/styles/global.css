@@ -6,6 +6,7 @@
 @import './layout.css';
 @import './entries.css';
 @import './prose.css';
+@import './print.css';
 
 *,
 *::before,
@@ -85,24 +86,4 @@ ul {
   outline: 2px solid var(--sea);
   outline-offset: 2px;
   border-radius: 4px;
-}
-
-/* Print */
-@media print {
-  .site-header,
-  .skip-link,
-  .btn {
-    display: none;
-  }
-
-  body {
-    background: #fff;
-    font-size: 11pt;
-  }
-
-  main a[href^='http']::after {
-    content: ' (' attr(href) ')';
-    font-size: 0.85em;
-    color: var(--muted);
-  }
 }
