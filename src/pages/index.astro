@@ -107,14 +107,12 @@ const facts = [
         <section id="interests">
           <h2>Beyond work</h2>
           <ul class="interests" role="list">
-            {interests.map((it) => (
+            {interests.map((it, i) => (
               <li>
-                {it.icon && (
-                  <span class="icon" aria-hidden="true">
-                    {it.icon}
-                  </span>
-                )}
-                <span class="name">{it.name}</span>
+                <span class="num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                {it.name}
                 {it.note && <span class="note muted">{it.note}</span>}
               </li>
             ))}
@@ -132,35 +130,27 @@ const facts = [
     gap: 3rem 1.75rem;
   }
   .interests {
-    list-style: none;
-    padding: 0;
-    margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
-    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    column-gap: 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
   .interests li {
     display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-    padding: 1rem;
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--rule);
+    font: 600 1.05rem/1.4 var(--sans);
   }
-  .interests .icon {
-    width: 2.2rem;
-    height: 2.2rem;
-    display: grid;
-    place-items: center;
-    border-radius: 8px;
-    background: var(--sky-soft);
-    font-size: 1.15rem;
+  .num {
+    color: var(--muted);
+    font: 400 0.85rem/1.4 var(--mono);
   }
-  .interests .name {
-    font-weight: 600;
-  }
-  .interests .note {
+  .note {
     font-size: 0.9rem;
+    font-weight: 400;
   }
 </style>
