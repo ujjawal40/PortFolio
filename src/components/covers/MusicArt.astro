@@ -1,0 +1,24 @@
+---
+// Four voices, each a sine curve at a chord ratio, drawn like a score.
+import { curve } from '../../lib/cover';
+
+const voices = [
+  { ratio: 1, color: 'var(--fg)' },
+  { ratio: 5 / 4, color: 'var(--sea)' },
+  { ratio: 3 / 2, color: 'var(--coral)' },
+  { ratio: 2, color: 'var(--sky)' },
+];
+const middle = (i: number) => 105 + i * 110;
+---
+
+{voices.map((v, i) => (
+  <g>
+    <path d={`M0,${middle(i)}H960`} stroke="var(--fg)" stroke-width="1.5" />
+    <path
+      d={curve((x) => middle(i) - 44 * Math.sin((v.ratio * x * Math.PI) / 120), 0, 960, 320)}
+      fill="none"
+      stroke={v.color}
+      stroke-width="13"
+    />
+  </g>
+))}
