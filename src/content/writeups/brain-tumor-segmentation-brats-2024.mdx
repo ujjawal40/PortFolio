@@ -485,6 +485,11 @@ $$
   ]}
 />
 
+### What I found
+
+FCN-VGG gave a better loss and better-looking predictions than FCN-8s, which fits the case for borrowing a
+trained encoder. Adding augmentation made it worse, and I stopped developing it there.
+
 ## Takeaways
 
 - **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
