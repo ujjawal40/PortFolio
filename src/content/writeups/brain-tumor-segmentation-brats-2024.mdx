@@ -1,0 +1,15 @@
+---
+project: brain-tumor-segmentation-brats-2024
+basedOn: Adapted from the project report “Deep Learning-Based Multi-Compartment Brain Glioma Segmentation”, with implementation details checked against the code.
+---
+
+## Overview
+
+Gliomas are among the most common and aggressive brain tumors. After treatment, MRI scans are how clinicians
+follow what the disease is doing, but a treated tumor is hard to outline. Active tumor, dead tissue, swelling
+and the hole left by surgery sit next to each other, with fuzzy borders and different appearances on every
+type of scan.
+
+This project trains 3D neural networks to draw those outlines automatically, labelling every voxel of a brain
+volume. It compares two architectures on the BraTS 2024 post-treatment glioma dataset: a **3D U-Net** and a
+**Residual 3D U-Net**. The residual version scored higher on all four tumor regions.
