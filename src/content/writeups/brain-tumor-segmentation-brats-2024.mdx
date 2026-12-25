@@ -3,6 +3,10 @@ project: brain-tumor-segmentation-brats-2024
 basedOn: Adapted from the project report “Deep Learning-Based Multi-Compartment Brain Glioma Segmentation”, with implementation details checked against the code.
 ---
 
+import Figure from '../../components/writeup/Figure.astro';
+import ReportImage from '../../components/writeup/ReportImage.astro';
+import regions from '../../assets/writeups/brats/brats-regions.png';
+
 ## Overview
 
 Gliomas are among the most common and aggressive brain tumors. After treatment, MRI scans are how clinicians
@@ -13,3 +17,22 @@ type of scan.
 This project trains 3D neural networks to draw those outlines automatically, labelling every voxel of a brain
 volume. It compares two architectures on the BraTS 2024 post-treatment glioma dataset: a **3D U-Net** and a
 **Residual 3D U-Net**. The residual version scored higher on all four tumor regions.
+
+## What the model has to find
+
+Each voxel belongs to the background or to one of four regions:
+
+- **Enhancing tissue (ET)**: active tumor, which lights up after contrast is injected.
+- **Non-enhancing tumor core (NETC)**: dead and cystic tissue inside the tumor.
+- **Surrounding non-enhancing FLAIR hyperintensity (SNFH)**: swelling and infiltrating tumor around it.
+- **Resection cavity (RC)**: the space left where tumor was surgically removed.
+
+<Figure caption="The four regions and how they combine into one label map: ET in blue, NETC in red, SNFH in green, RC in yellow.">
+  <ReportImage
+    src={regions}
+    alt="MRI slices showing enhancing tissue, non-enhancing tumor core, surrounding FLAIR hyperintensity and resection cavity, each highlighted in its own colour, and the combined label map on four scan types"
+  />
+</Figure>
+
+Figure from [The 2024 BraTS Challenge: Glioma Segmentation on Post-treatment MRI](https://arxiv.org/abs/2405.18368),
+used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
