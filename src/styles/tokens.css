@@ -10,6 +10,10 @@
   --sky-soft: #dfe9e6; /* teal tint */
   --sand: #f0e3d3; /* warm tint */
   --sand-ink: #6b4a12;
+  --moss: #7b8c60; /* artwork grounds and accents */
+  --coral: #d1605a;
+  --clay: #dcb9a2;
+  --ivory: #faf9f5;
   --radius: 4px;
   --maxw: 48rem;
   color-scheme: light;
