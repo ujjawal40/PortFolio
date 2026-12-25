@@ -27,6 +27,7 @@
 }
 
 .home {
+  display: flex;
   color: var(--fg);
   text-decoration: none;
 }
