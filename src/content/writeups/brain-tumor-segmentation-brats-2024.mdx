@@ -9,6 +9,7 @@ import regions from '../../assets/writeups/brats/brats-regions.png';
 import augmentation from '../../assets/writeups/brats/augmentation.png';
 import UNetDiagram from '../../components/writeup/UNetDiagram.astro';
 import MetricGrid from '../../components/writeup/MetricGrid.astro';
+import Algorithm from '../../components/writeup/Algorithm.astro';
 
 ## Overview
 
@@ -141,3 +142,22 @@ $$
 $$
 
 The small $\epsilon$ avoids dividing by zero when a region is missing from both.
+
+<Algorithm
+  title="Algorithm 1 · Training with Dice-based model selection"
+  require="Training and validation cases; network $f_\theta$; patience $p = 5$."
+  ensure="Weights $\theta^\star$ with the best validation Dice."
+  steps={[
+    { text: '$D^\\star \\leftarrow 0$, $\\;k \\leftarrow 0$' },
+    { text: 'for each epoch do' },
+    { text: 'for each batch $(X, Y)$ of training volumes do', depth: 1 },
+    { text: 'Compute voxel scores $f_\\theta(X)$ and cross-entropy $\\mathcal{L}$ against $Y$.', depth: 2 },
+    { text: 'Update $\\theta$ with Adam.', depth: 2 },
+    { text: 'end for', depth: 1 },
+    { text: 'Label each validation voxel with its highest-scoring class; compute mean Dice $D$.', depth: 1 },
+    { text: 'if $D > D^\\star$ then save $\\theta^\\star \\leftarrow \\theta$; $\\;D^\\star \\leftarrow D$; $\\;k \\leftarrow 0$', depth: 1 },
+    { text: 'Otherwise $k \\leftarrow k + 1$, and stop when $k = p$.', depth: 1 },
+    { text: 'end for' },
+    { text: 'return $\\theta^\\star$' },
+  ]}
+/>
