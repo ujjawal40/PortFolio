@@ -19,6 +19,7 @@ import resLoss from '../../assets/writeups/brats/resunet-loss.png';
 import resDice from '../../assets/writeups/brats/resunet-dice.png';
 import resEx1 from '../../assets/writeups/brats/resunet-example-1.png';
 import resEx2 from '../../assets/writeups/brats/resunet-example-2.png';
+import BarChart from '../../components/writeup/BarChart.astro';
 
 ## Overview
 
@@ -231,3 +232,28 @@ through unchanged.
 <Figure caption="A complex case with several regions: enhancing tissue (blue), swelling (green) and tumor core (red). The overall layout is right; the smallest fragments are lost.">
   <ReportImage src={resEx2} alt="Brain slice with a large irregular tumor, its expert label and a Residual U-Net prediction that reproduces most of the shape" />
 </Figure>
+
+## Side by side
+
+| Validation metric | 3D U-Net | Residual 3D U-Net |
+| --- | --- | --- |
+| Loss | 0.0164 | **0.0104** |
+| Dice: enhancing tissue (ET) | 0.095 | **0.325** |
+| Dice: tumor core (NETC) | 0.297 | **0.422** |
+| Dice: swelling (SNFH) | 0.693 | **0.797** |
+| Dice: resection cavity (RC) | 0.524 | **0.610** |
+
+<Figure caption="Validation Dice by region. Higher is better.">
+  <BarChart
+    title="Validation Dice score by tumor region for both models"
+    categories={['ET', 'NETC', 'SNFH', 'RC']}
+    yLabel="Dice"
+    series={[
+      { name: '3D U-Net', values: [0.095, 0.297, 0.693, 0.524], tone: 'sky' },
+      { name: 'Residual 3D U-Net', values: [0.325, 0.422, 0.797, 0.61], tone: 'sea' },
+    ]}
+  />
+</Figure>
+
+The residual model is ahead everywhere, and the largest gain is on enhancing tissue, from 0.095 to 0.325.
+Both models rank the regions the same way: swelling is easiest and enhancing tissue is hardest.
