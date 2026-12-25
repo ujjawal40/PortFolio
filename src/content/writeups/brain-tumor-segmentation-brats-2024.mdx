@@ -17,6 +17,8 @@ import unetEx2 from '../../assets/writeups/brats/unet-example-2.png';
 import ResidualBlockDiagram from '../../components/writeup/ResidualBlockDiagram.astro';
 import resLoss from '../../assets/writeups/brats/resunet-loss.png';
 import resDice from '../../assets/writeups/brats/resunet-dice.png';
+import resEx1 from '../../assets/writeups/brats/resunet-example-1.png';
+import resEx2 from '../../assets/writeups/brats/resunet-example-2.png';
 
 ## Overview
 
@@ -220,4 +222,12 @@ through unchanged.
 
 <Figure caption="Training and validation Dice. Validation is bumpier but still rising at epoch 20.">
   <ReportImage src={resDice} alt="Line chart of Residual U-Net Dice score, reaching about 0.61 on training data and 0.54 on validation data by epoch 20" />
+</Figure>
+
+<Figure caption="A ring-shaped tumor, captured closely, plus one small false detection at upper left. This slice has no resection cavity, so the plot shifted its colours: here the ring (yellow) is enhancing tissue and the area around it (blue) is swelling.">
+  <ReportImage src={resEx1} alt="Brain slice with a bright ring-shaped lesion, its expert label and a closely matching Residual U-Net prediction" />
+</Figure>
+
+<Figure caption="A complex case with several regions: enhancing tissue (blue), swelling (green) and tumor core (red). The overall layout is right; the smallest fragments are lost.">
+  <ReportImage src={resEx2} alt="Brain slice with a large irregular tumor, its expert label and a Residual U-Net prediction that reproduces most of the shape" />
 </Figure>
