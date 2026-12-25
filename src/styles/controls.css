@@ -31,3 +31,17 @@
   height: 15px;
   flex: none;
 }
+
+/* Tags: plain words separated by dots, so they never compete with the title. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  color: var(--muted);
+  font: 0.88rem/1.5 var(--sans);
+}
+
+.tag:not(:last-child)::after {
+  content: '·';
+  margin: 0 0.45rem;
+}

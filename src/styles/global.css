@@ -54,22 +54,6 @@ ul {
   color: var(--muted);
 }
 
-/* Tags */
-.tag {
-  display: inline-block;
-  border-radius: 999px;
-  padding: 0.05rem 0.6rem;
-  font-size: 0.8rem;
-  font-weight: 500;
-  background: var(--sky-soft);
-  color: var(--sea);
-}
-
-.tag-sand {
-  background: var(--sand);
-  color: var(--sand-ink);
-}
-
 /* Experience / education entries */
 .entries {
   list-style: none;
