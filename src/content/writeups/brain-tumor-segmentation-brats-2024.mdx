@@ -373,6 +373,20 @@ $$
 where $n_{\text{in}}$ is the number of inputs feeding each unit. It is designed to keep the signal from fading
 or exploding as it passes through layers.
 
+### The layer that was far too big
+
+One row in that table stands out. I had sized the kernel of the first new convolution from the gap between a
+7-pixel feature map and a 224-pixel target:
+
+$$
+k = 2\,(224 - 7) + 1 = 435.
+$$
+
+That gives a single layer 290.6 million weights, about twenty times all of VGG16's convolutions. Almost none of
+them do anything. On a 4 × 4 map, two positions are never more than 3 pixels apart, so only the central 7 × 7
+patch of the kernel ever touches real data. The other 99.97% only ever multiplies padding zeros and never gets a
+gradient.
+
 ## Takeaways
 
 - **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
