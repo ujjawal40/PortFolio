@@ -3,6 +3,7 @@
 @import './header.css';
 @import './footer.css';
 @import './controls.css';
+@import './layout.css';
 
 *,
 *::before,
@@ -26,9 +27,9 @@ body {
 }
 
 main {
-  max-width: var(--maxw);
+  max-width: var(--page);
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--gutter);
 }
 
 a {

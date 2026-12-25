@@ -1,0 +1,36 @@
+/*
+ * Editorial page: a centred title over three columns.
+ * Left rail: numbered contents. Middle: picture and text. Right rail: facts.
+ */
+.page-title {
+  max-width: 56rem;
+  margin: clamp(2.5rem, 7vw, 6.5rem) auto clamp(2rem, 5vw, 4.5rem);
+  text-align: center;
+}
+
+.editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 46rem) minmax(0, 14rem);
+  grid-template-areas:
+    'index cover facts'
+    'index body facts';
+  justify-content: space-between;
+  column-gap: 2.5rem;
+}
+
+.editorial > .index {
+  grid-area: index;
+}
+
+.editorial > .cover {
+  grid-area: cover;
+}
+
+.editorial > .facts {
+  grid-area: facts;
+}
+
+.editorial > .body {
+  grid-area: body;
+  min-width: 0;
+}
