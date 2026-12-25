@@ -5,6 +5,7 @@
 @import './controls.css';
 @import './layout.css';
 @import './entries.css';
+@import './prose.css';
 
 *,
 *::before,
@@ -104,106 +105,4 @@ ul {
     font-size: 0.85em;
     color: var(--muted);
   }
-}
-
-/* Long-form write-ups */
-.prose {
-  margin-top: 2.5rem;
-}
-
-.prose h2 {
-  margin: 2.75rem 0 1rem;
-}
-
-.prose h3 {
-  margin: 1.75rem 0 0.5rem;
-  color: var(--sea);
-}
-
-.prose p,
-.prose li {
-  max-width: 42rem;
-}
-
-.prose li + li {
-  margin-top: 0.3rem;
-}
-
-.prose table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1.25rem 0;
-  font-size: 0.92rem;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.prose th,
-.prose td {
-  padding: 0.5rem 0.75rem;
-  text-align: left;
-  border-bottom: 1px solid var(--rule);
-}
-
-.prose th {
-  background: var(--sky-soft);
-  color: var(--sea);
-  font-weight: 600;
-}
-
-.prose td:not(:first-child),
-.prose th:not(:first-child) {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Wide tables scroll inside their own box on phones instead of widening the page. */
-@media (max-width: 40rem) {
-  .prose table {
-    display: block;
-    overflow-x: auto;
-  }
-}
-
-.prose .katex {
-  font-size: 1.05em;
-  white-space: nowrap;
-}
-
-/* KaTeX numbers equations with class "tag", which would pick up the tag-pill style. */
-.prose .katex .tag {
-  background: none;
-  color: var(--muted);
-  padding: 0;
-  border-radius: 0;
-  font-size: 0.9em;
-  font-weight: inherit;
-}
-
-.prose .katex-display {
-  margin: 1.25rem 0;
-  padding: 0.75rem 1rem;
-  overflow-x: auto;
-  overflow-y: hidden;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-}
-
-.prose code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.88em;
-  background: var(--sky-soft);
-  color: var(--sea);
-  padding: 0.05rem 0.35rem;
-  border-radius: 4px;
-}
-
-.prose blockquote {
-  margin: 1.25rem 0;
-  padding: 0.25rem 1rem;
-  border-left: 3px solid var(--sky);
-  color: var(--muted);
 }
