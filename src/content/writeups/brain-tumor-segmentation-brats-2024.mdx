@@ -300,6 +300,18 @@ this by adding in predictions from shallower layers, which still hold the finer 
   <FcnFusionDiagram />
 </Figure>
 
+The sums only work if the maps line up. The first convolution pads the image by 100 pixels, and the later maps
+are cropped to match before each addition. For a 128 × 128 slice:
+
+| Step | Map size |
+| --- | --- |
+| pool3 / pool4 / pool5 | 41 / 21 / 11 |
+| Class scores from pool5 | 5 |
+| Upsample 2×, add cropped pool4 scores | 12 |
+| Upsample 2×, add cropped pool3 scores | 26 |
+| Upsample 8× | 216 |
+| Crop to the input | 128 |
+
 ## Takeaways
 
 - **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
