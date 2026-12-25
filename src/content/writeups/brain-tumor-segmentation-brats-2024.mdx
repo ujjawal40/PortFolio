@@ -328,6 +328,16 @@ slides a learned kernel over the result:
   <TransposedConvDiagram />
 </Figure>
 
+The output side is
+
+$$
+o = (i - 1)\,s + k - 2p.
+$$
+
+With $k = 4$, $s = 2$, $p = 1$ this is exactly $2i$, so each such layer doubles the map. It reverses the
+*shape* of a convolution, not its values, which is why "deconvolution" is a misleading name for it. The kernel
+is learned, so the network finds its own way to fill in the detail.
+
 ## Takeaways
 
 - **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
