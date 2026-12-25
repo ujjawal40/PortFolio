@@ -364,6 +364,15 @@ the label map comes out at half the input size and the masks are shrunk to match
 | Convolution, 3 × 3 | 8 → 3 | 64 → 64 | 219 |
 | Convolution, 3 × 3 | 3 → 3 | 64 → 64 | 84 |
 
+The new layers start from Kaiming initialisation, which draws weights with variance
+
+$$
+\operatorname{Var}(w) = \frac{2}{n_{\text{in}}},
+$$
+
+where $n_{\text{in}}$ is the number of inputs feeding each unit. It is designed to keep the signal from fading
+or exploding as it passes through layers.
+
 ## Takeaways
 
 - **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
