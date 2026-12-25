@@ -37,7 +37,7 @@ dl {
 
 /* Opening paragraph */
 .lead {
-  margin: 2.75rem 0 0;
+  margin: 2.75rem 0 1rem;
   font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
   line-height: 1.5;
 }
