@@ -338,6 +338,13 @@ With $k = 4$, $s = 2$, $p = 1$ this is exactly $2i$, so each such layer doubles 
 *shape* of a convolution, not its values, which is why "deconvolution" is a misleading name for it. The kernel
 is learned, so the network finds its own way to fill in the detail.
 
+### Building FCN-VGG
+
+Training a deep encoder from scratch takes a lot of labelled data. My custom model borrows one instead: the
+convolutional layers of **VGG16, pretrained on ImageNet**. Those layers already detect edges, textures and
+shapes. I froze all 14.7 million of their weights and trained only the layers that turn the features into a
+label map.
+
 ## Takeaways
 
 - **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
