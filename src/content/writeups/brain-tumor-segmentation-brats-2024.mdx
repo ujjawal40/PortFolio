@@ -522,3 +522,5 @@ unreliable:
 - Add a Dice term to the loss, so small regions count for more than their voxel share.
 - Feed the augmented volumes into training and measure whether they help.
 - Train on full-resolution patches instead of shrinking the whole brain.
+- Fix the FCN slice loader, use all five labels, and score tumor classes only. That would give a fair 2D
+  baseline to hold the 3D models against.
