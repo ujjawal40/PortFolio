@@ -1,0 +1,111 @@
+---
+// A 2x2 input grown to 4x4 by a transposed convolution (kernel 4, stride 2, padding 1).
+const cell = 26;
+const steps = [
+  { x: 20, n: 2, label: 'input', sub: '2 × 2', filled: (r: number, c: number) => r >= 0 && c >= 0 },
+  {
+    x: 190,
+    n: 7,
+    label: 'spread out and padded',
+    sub: '7 × 7',
+    filled: (r: number, c: number) => (r === 2 || r === 4) && (c === 2 || c === 4),
+  },
+  { x: 490, n: 4, label: 'output', sub: '4 × 4', filled: () => true },
+];
+const top = (n: number) => 16 + ((7 - n) * cell) / 2;
+---
+
+<svg
+  viewBox="0 0 620 250"
+  class="diagram"
+  role="img"
+  aria-label="Transposed convolution: a 2 by 2 input is spread out with zeros to 7 by 7, then a 4 by 4 kernel slides over it to give a 4 by 4 output"
+>
+  <defs>
+    <marker
+      id="tc-arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto"
+    >
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--sea)"></path>
+    </marker>
+  </defs>
+  {steps.map((s, k) => (
+    <g>
+      {Array.from({ length: s.n * s.n }, (_, i) => {
+        const r = Math.floor(i / s.n);
+        const c = i % s.n;
+        return (
+          <rect
+            x={s.x + c * cell}
+            y={top(s.n) + r * cell}
+            width={cell}
+            height={cell}
+            class={s.filled(r, c) ? (k === 2 ? 'box' : 'box accent') : 'box plain'}
+          />
+        );
+      })}
+      <text x={s.x + (s.n * cell) / 2} y="218" class="title" text-anchor="middle">
+        {s.label}
+      </text>
+      <text x={s.x + (s.n * cell) / 2} y="235" class="sub" text-anchor="middle">
+        {s.sub}
+      </text>
+    </g>
+  ))}
+  <rect x="190" y="16" width={4 * cell} height={4 * cell} class="kernel"></rect>
+  <path d="M90,107 L182,107" class="arrow" marker-end="url(#tc-arrow)"></path>
+  <text x="134" y="98" class="sub" text-anchor="middle">
+    insert zeros
+  </text>
+  <path d="M380,107 L482,107" class="arrow" marker-end="url(#tc-arrow)"></path>
+  <text x="430" y="98" class="sub" text-anchor="middle">
+    slide 4 × 4 kernel
+  </text>
+</svg>
+
+<style>
+  .diagram {
+    display: block;
+    width: 100%;
+    min-width: 34rem;
+    height: auto;
+  }
+  .box {
+    fill: var(--sky-soft);
+    stroke: var(--sea);
+    stroke-width: 1.5;
+  }
+  .box.plain {
+    fill: var(--bg);
+  }
+  .box.accent {
+    fill: var(--sand);
+  }
+  .title {
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--fg);
+  }
+  .sub {
+    font-size: 11.5px;
+    fill: var(--muted);
+  }
+  .arrow {
+    fill: none;
+    stroke: var(--sea);
+    stroke-width: 1.5;
+  }
+  .arrow.dashed {
+    stroke-dasharray: 5 4;
+  }
+  .kernel {
+    fill: none;
+    stroke: #c99a4b;
+    stroke-width: 3;
+  }
+</style>
