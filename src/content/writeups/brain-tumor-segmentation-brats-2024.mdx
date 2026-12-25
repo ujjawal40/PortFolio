@@ -424,6 +424,22 @@ $$
 \qquad \sigma(z) = \frac{1}{1 + e^{-z}}.
 $$
 
+### Two ways to measure overlap
+
+I tracked two scores on the validation slices. For a predicted region $A$ and the expert region $B$,
+
+$$
+\text{IoU} = \frac{|A \cap B|}{|A \cup B|},
+\qquad
+\text{Dice} = \frac{2\,|A \cap B|}{|A| + |B|}.
+$$
+
+Either one becomes a loss by subtracting it from 1. An equal mix of the two is what I set out in my report:
+
+$$
+\mathcal{L}_{\text{overlap}} = \tfrac{1}{2}\,(1 - \text{IoU}) + \tfrac{1}{2}\,(1 - \text{Dice}).
+$$
+
 ## Takeaways
 
 - **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
