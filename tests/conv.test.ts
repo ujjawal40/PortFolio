@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { convSize, transposedSize } from '../src/lib/conv';
+import { convSize, transposedSize, convParams } from '../src/lib/conv';
 
 describe('convSize', () => {
   it('keeps the size for a padded 3x3 convolution', () => {
@@ -22,5 +22,12 @@ describe('transposedSize', () => {
     let side = 4;
     for (let i = 0; i < 4; i++) side = transposedSize(side, 4, 2, 1);
     expect(side).toBe(64);
+  });
+});
+
+describe('convParams', () => {
+  it('matches the counts PyTorch reports for the FCN-VGG layers', () => {
+    expect(convParams(512, 3, 435)).toBe(290_649_603);
+    expect(convParams(8, 3, 3)).toBe(219);
   });
 });

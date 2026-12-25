@@ -9,3 +9,8 @@ export function convSize(input: number, kernel: number, stride = 1, padding = 0)
 export function transposedSize(input: number, kernel: number, stride = 1, padding = 0): number {
   return (input - 1) * stride + kernel - 2 * padding;
 }
+
+/** Learnable parameters of a 2D convolution, bias included. */
+export function convParams(inChannels: number, outChannels: number, kernel: number): number {
+  return inChannels * outChannels * kernel ** 2 + outChannels;
+}
