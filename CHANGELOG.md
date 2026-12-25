@@ -6,6 +6,7 @@
 - First write-up: the ZIP × month multi-task quantile forecasting framework behind Residential Property
   Valuation.
 - Second write-up: the expected-value bid recommendation system (methods only).
+- Third write-up: brain tumor segmentation on BraTS 2024, with figures from the project report.
 
 ## Unreleased
 
