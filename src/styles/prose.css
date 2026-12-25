@@ -1,0 +1,95 @@
+/* Long-form write-ups */
+.prose {
+  margin-top: 2.5rem;
+}
+
+.prose h2 {
+  margin: 4rem 0 1rem;
+}
+
+.prose h3 {
+  margin: 2.25rem 0 0.5rem;
+}
+
+.prose p,
+.prose li {
+  max-width: none;
+}
+
+.prose li + li {
+  margin-top: 0.3rem;
+}
+
+.prose table {
+  width: 100%;
+  margin: 2rem 0;
+  border-collapse: collapse;
+  font: 0.95rem/1.45 var(--sans);
+}
+
+.prose th,
+.prose td {
+  padding: 0.65rem 1rem 0.65rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+
+.prose th:last-child,
+.prose td:last-child {
+  padding-right: 0;
+}
+
+.prose th {
+  border-bottom-color: var(--fg);
+  font-weight: 600;
+}
+
+.prose td:not(:first-child),
+.prose th:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wide tables scroll inside their own box on phones instead of widening the page. */
+@media (max-width: 40rem) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+.prose .katex {
+  font-size: 1.05em;
+  white-space: nowrap;
+}
+
+/* KaTeX numbers equations with class "tag", which would pick up the tag-pill style. */
+.prose .katex .tag {
+  background: none;
+  color: var(--muted);
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.9em;
+  font-weight: inherit;
+}
+
+.prose .katex-display {
+  margin: 1.75rem 0;
+  padding: 0.25rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.prose code {
+  padding: 0.05rem 0.35rem;
+  border-radius: 3px;
+  background: var(--surface);
+  font: 0.86em var(--mono);
+}
+
+.prose blockquote {
+  margin: 2rem 0;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--fg);
+  font-size: 1.2em;
+}

@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
+    "icons": "node scripts/render-icons.mjs",
     "check:links": "node scripts/check-anchors.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
@@ -17,6 +18,9 @@
     "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/hanken-grotesk": "^6.0.0",
+    "@fontsource-variable/source-serif-4": "^6.0.0",
+    "@fontsource/dm-mono": "^6.0.0",
     "astro": "^7.5.1",
     "katex": "^0.19.1",
     "rehype-katex": "^7.0.1",

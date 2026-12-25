@@ -31,7 +31,7 @@ npm run check:links   # internal links in dist/ (run after build)
 | Layout, head and nav      | `src/layouts/Base.astro`          |
 | Components                | `src/components/`                 |
 | Helpers (slug, GitHub, …) | `src/lib/`                        |
-| Styles                    | `src/styles/global.css`           |
+| Styles                    | `src/styles/`                     |
 
 Empty sections are not rendered, so content can land one reviewed PR at a time.
 
@@ -68,16 +68,9 @@ Sections with no entries are hidden, and the nav only links the ones that are sh
 
 ## Design
 
-"Coastal vanilla" palette, defined as CSS variables in `src/styles/global.css`:
-
-| Token        | Hex       | Used for                    |
-| ------------ | --------- | --------------------------- |
-| `--bg`       | `#fff7ea` | Page background             |
-| `--fg`       | `#14202e` | Body text                   |
-| `--sea`      | `#1f4e79` | Name, buttons, links        |
-| `--sky`      | `#3d7ea6` | Section headings            |
-| `--sky-soft` | `#dcebf5` | Tag pills, icon backgrounds |
-| `--sand`     | `#f5e6cc` | Date pills, alternate tags  |
+An editorial layout in ivory and ink, with colour kept for the artwork. Colours and typefaces are CSS
+variables in `src/styles/tokens.css`. The logo lives in `src/lib/logo.ts`; run `npm run icons` after changing
+it to redraw the favicon, app icons and link preview.
 
 More detail in [docs/design.md](docs/design.md).
 

@@ -23,5 +23,7 @@ export interface Degree {
 export interface Interest {
   name: string;
   note?: string;
-  icon?: string; // a single emoji shown on the tile
 }
+
+/** Cover artwork available in src/components/covers. */
+export type CoverName = 'home' | 'bid' | 'valuation' | 'brain' | 'quantum' | 'gnosis' | 'music';

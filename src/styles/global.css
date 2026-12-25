@@ -1,19 +1,12 @@
-/* "Coastal vanilla": vanilla cream, deep sea-blue, sky-blue, sand. */
-:root {
-  --bg: #fff7ea; /* vanilla cream */
-  --surface: #ffffff;
-  --fg: #14202e; /* near-black navy for body text */
-  --muted: #5b6470;
-  --rule: #e8dcc4;
-  --sea: #1f4e79; /* name, buttons, body links */
-  --sky: #3d7ea6; /* section headings */
-  --sky-soft: #dcebf5;
-  --sand: #f5e6cc;
-  --sand-ink: #6b4a12;
-  --radius: 10px;
-  --maxw: 48rem;
-  color-scheme: light;
-}
+@import './tokens.css';
+@import './type.css';
+@import './header.css';
+@import './footer.css';
+@import './controls.css';
+@import './layout.css';
+@import './entries.css';
+@import './prose.css';
+@import './print.css';
 
 *,
 *::before,
@@ -24,67 +17,37 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 4rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font:
-    17px/1.65 -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    'Helvetica Neue',
-    Arial,
-    sans-serif;
+  font: 400 1.125rem/1.6 var(--serif);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
 }
 
-main,
-.site-footer {
-  max-width: var(--maxw);
+main {
+  max-width: var(--page);
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--gutter);
 }
 
 a {
-  color: var(--sea);
-  text-underline-offset: 2px;
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 0.18em;
 }
 
-h1,
-h2,
-h3 {
-  line-height: 1.25;
-  margin: 0;
-}
-
-h1 {
-  color: var(--sea);
-}
-
-h2 {
-  color: var(--sky);
-  font-size: 1.3rem;
-  font-weight: 700;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 1.25rem;
-}
-
-h3 {
-  font-size: 1.05rem;
-}
-
-h1,
-h2,
-h3 {
-  text-wrap: balance;
+a:hover {
+  text-decoration-color: currentColor;
 }
 
 section {
-  margin: 3rem 0;
+  margin: 4.5rem 0;
 }
 
 ul {
@@ -93,82 +56,6 @@ ul {
 
 .muted {
   color: var(--muted);
-}
-
-/* Pill buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.9rem;
-  border-radius: 999px;
-  border: 1px solid var(--sea);
-  color: var(--sea);
-  background: var(--surface);
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.btn:hover {
-  background: var(--sky-soft);
-}
-
-.btn-solid {
-  background: var(--sea);
-  color: var(--bg);
-}
-
-.btn-solid:hover {
-  background: #173d5f;
-}
-
-.btn svg {
-  width: 15px;
-  height: 15px;
-  flex: none;
-}
-
-/* Tags */
-.tag {
-  display: inline-block;
-  border-radius: 999px;
-  padding: 0.05rem 0.6rem;
-  font-size: 0.8rem;
-  font-weight: 500;
-  background: var(--sky-soft);
-  color: var(--sea);
-}
-
-.tag-sand {
-  background: var(--sand);
-  color: var(--sand-ink);
-}
-
-/* Experience / education entries */
-.entries {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.entries > li + li {
-  margin-top: 1.5rem;
-}
-
-.entries .org {
-  color: var(--sea);
-  font-weight: 500;
-}
-
-.entries .when {
-  margin-top: 0.3rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-.entries .when .tag {
-  margin-right: 0.35rem;
 }
 
 /* Accessibility */
@@ -199,167 +86,4 @@ ul {
   outline: 2px solid var(--sea);
   outline-offset: 2px;
   border-radius: 4px;
-}
-
-/* Header / nav */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--bg);
-  border-bottom: 1px solid var(--rule);
-}
-
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  font-size: 0.95rem;
-  padding: 0.85rem 1rem;
-  max-width: var(--maxw);
-  margin: 0 auto;
-}
-
-.site-nav a {
-  color: var(--fg);
-  text-decoration: none;
-}
-
-.site-nav a:hover {
-  color: var(--sky);
-}
-
-.site-nav .home {
-  color: var(--sea);
-  font-weight: 700;
-  margin-right: auto;
-}
-
-.site-footer {
-  border-top: 1px solid var(--rule);
-  padding-top: 1.5rem;
-  padding-bottom: 3rem;
-  font-size: 0.85rem;
-}
-
-/* Print */
-@media print {
-  .site-header,
-  .skip-link,
-  .btn {
-    display: none;
-  }
-
-  body {
-    background: #fff;
-    font-size: 11pt;
-  }
-
-  main a[href^='http']::after {
-    content: ' (' attr(href) ')';
-    font-size: 0.85em;
-    color: var(--muted);
-  }
-}
-
-/* Long-form write-ups */
-.prose {
-  margin-top: 2.5rem;
-}
-
-.prose h2 {
-  margin: 2.75rem 0 1rem;
-}
-
-.prose h3 {
-  margin: 1.75rem 0 0.5rem;
-  color: var(--sea);
-}
-
-.prose p,
-.prose li {
-  max-width: 42rem;
-}
-
-.prose li + li {
-  margin-top: 0.3rem;
-}
-
-.prose table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1.25rem 0;
-  font-size: 0.92rem;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.prose th,
-.prose td {
-  padding: 0.5rem 0.75rem;
-  text-align: left;
-  border-bottom: 1px solid var(--rule);
-}
-
-.prose th {
-  background: var(--sky-soft);
-  color: var(--sea);
-  font-weight: 600;
-}
-
-.prose td:not(:first-child),
-.prose th:not(:first-child) {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Wide tables scroll inside their own box on phones instead of widening the page. */
-@media (max-width: 40rem) {
-  .prose table {
-    display: block;
-    overflow-x: auto;
-  }
-}
-
-.prose .katex {
-  font-size: 1.05em;
-  white-space: nowrap;
-}
-
-/* KaTeX numbers equations with class "tag", which would pick up the tag-pill style. */
-.prose .katex .tag {
-  background: none;
-  color: var(--muted);
-  padding: 0;
-  border-radius: 0;
-  font-size: 0.9em;
-  font-weight: inherit;
-}
-
-.prose .katex-display {
-  margin: 1.25rem 0;
-  padding: 0.75rem 1rem;
-  overflow-x: auto;
-  overflow-y: hidden;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-}
-
-.prose code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.88em;
-  background: var(--sky-soft);
-  color: var(--sea);
-  padding: 0.05rem 0.35rem;
-  border-radius: 4px;
-}
-
-.prose blockquote {
-  margin: 1.25rem 0;
-  padding: 0.25rem 1rem;
-  border-left: 3px solid var(--sky);
-  color: var(--muted);
 }

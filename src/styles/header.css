@@ -1,0 +1,67 @@
+/* Header: section links, centred logo, outside links. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 1rem var(--gutter);
+}
+
+.site-nav,
+.site-links {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.site-links {
+  justify-content: flex-end;
+}
+
+.home {
+  display: flex;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.pill {
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font: 500 0.9rem/1.4 var(--sans);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pill:hover {
+  border-color: var(--muted);
+}
+
+/* Phones and small tablets: logo row on top, links scroll sideways below it. */
+@media (max-width: 60rem) {
+  .site-header {
+    position: static;
+  }
+
+  .header-inner {
+    grid-template-columns: 1fr auto;
+    row-gap: 0.75rem;
+  }
+
+  .site-nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}

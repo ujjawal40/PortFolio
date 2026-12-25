@@ -1,0 +1,39 @@
+---
+import { MARK_SIZE, markShapes } from '../lib/logo';
+
+interface Props {
+  size?: number;
+  /** Text set beside the mark. Leave out for the mark alone. */
+  name?: string;
+}
+
+const { size = 30, name } = Astro.props;
+const shapes = markShapes({ bowl: 'currentColor', half: 'var(--sea)', point: 'var(--coral)' });
+---
+
+<span class="logo">
+  <svg
+    width={size}
+    height={size}
+    viewBox={`0 0 ${MARK_SIZE} ${MARK_SIZE}`}
+    aria-hidden="true"
+    set:html={shapes}
+  />
+  {name && <span>{name}</span>}
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  svg {
+    flex: none;
+  }
+</style>

@@ -1,0 +1,25 @@
+/* Editorial: warm ivory page, near-black ink, hairline rules, color kept for artwork. */
+:root {
+  --bg: #faf9f5; /* page */
+  --surface: #f3f1ea; /* quiet panels and pills */
+  --fg: #141413; /* ink */
+  --muted: #69675f; /* secondary text */
+  --rule: #dcd9ce; /* hairlines */
+  --sea: #235c57; /* deep teal: diagram lines, focus ring */
+  --sky: #2a78c4; /* azure */
+  --sky-soft: #dfe9e6; /* teal tint */
+  --sand: #f0e3d3; /* warm tint */
+  --sand-ink: #6b4a12;
+  --moss: #7b8c60; /* artwork grounds and accents */
+  --coral: #d1605a;
+  --clay: #dcb9a2;
+  --ivory: #faf9f5;
+  --sans: 'Hanken Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  --mono: 'DM Mono', ui-monospace, Menlo, monospace;
+  --radius: 4px;
+  --maxw: 48rem;
+  --page: 88rem; /* full page width */
+  --gutter: clamp(1.1rem, 4vw, 3.5rem);
+  color-scheme: light;
+}

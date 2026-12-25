@@ -1,0 +1,25 @@
+/* Print */
+@media print {
+  .site-header,
+  .skip-link,
+  .btn,
+  .index,
+  .pager {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+
+  .editorial {
+    display: block;
+  }
+
+  main a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    color: var(--muted);
+  }
+}

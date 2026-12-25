@@ -1,0 +1,47 @@
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font: 500 0.9rem/1.4 var(--sans);
+  text-decoration: none;
+}
+
+.btn:hover {
+  border-color: var(--muted);
+}
+
+.btn-solid {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.btn-solid:hover {
+  background: #33322f;
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+/* Tags: plain words separated by dots, so they never compete with the title. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  color: var(--muted);
+  font: 0.88rem/1.5 var(--sans);
+}
+
+.tag:not(:last-child)::after {
+  content: '·';
+  margin: 0 0.45rem;
+}

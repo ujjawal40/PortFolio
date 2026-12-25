@@ -8,6 +8,8 @@
 - Second write-up: the expected-value bid recommendation system (methods only).
 - Third write-up: brain tumor segmentation on BraTS 2024, with figures from the project report.
 - Brain tumor write-up: a section on the 2D FCN-8s and FCN-VGG baselines.
+- Editorial redesign: new logo, ivory and ink palette, self-hosted typefaces, three-column pages and
+  computed cover artwork for every project.
 
 ## Unreleased
 

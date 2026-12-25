@@ -1,0 +1,28 @@
+---
+// Each square is built from points one-tenth along the sides of the last.
+type Point = [number, number];
+let square: Point[] = [
+  [260, 50],
+  [700, 50],
+  [700, 490],
+  [260, 490],
+];
+const squares: Point[][] = [];
+for (let i = 0; i < 18; i++) {
+  squares.push(square);
+  square = square.map(([x, y], k): Point => {
+    const [nx, ny] = square[(k + 1) % 4];
+    return [x + 0.1 * (nx - x), y + 0.1 * (ny - y)];
+  });
+}
+const fills = ['var(--ivory)', 'var(--sea)', 'var(--clay)'];
+---
+
+{squares.map((s, i) => (
+  <polygon
+    points={s.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}
+    fill={fills[i % 3]}
+    stroke="var(--fg)"
+    stroke-width="1.5"
+  />
+))}

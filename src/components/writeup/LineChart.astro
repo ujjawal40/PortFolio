@@ -19,7 +19,11 @@ const { title, series, xLabel, yLabel } = Astro.props;
 const W = 640;
 const H = 280;
 const M = { top: 16, right: 16, bottom: 46, left: 52 };
-const strokes: Record<Tone, string> = { sea: 'var(--sea)', sky: 'var(--sky)', sand: '#c99a4b' };
+const strokes: Record<Tone, string> = {
+  sea: 'var(--sea)',
+  sky: 'var(--sky)',
+  sand: 'var(--coral)',
+};
 const toneOf = (s: Series, j: number): Tone => s.tone ?? (['sea', 'sky', 'sand'] as Tone[])[j % 3];
 const xs = series.flatMap((s) => s.points.map((p) => p[0]));
 const ys = series.flatMap((s) => s.points.map((p) => p[1]));
@@ -105,7 +109,7 @@ const path = (pts: [number, number][]) =>
     list-style: none;
     margin: 0.4rem 0 0;
     padding: 0;
-    font-size: 0.85rem;
+    font: 0.88rem/1.5 var(--sans);
   }
   .swatch {
     display: inline-block;

@@ -1,0 +1,49 @@
+---
+interface Props {
+  label: string;
+  items: { href: string; text: string }[];
+}
+
+const { label, items } = Astro.props;
+---
+
+<nav class="index" aria-label={label}>
+  <ol role="list">
+    {items.map((it, i) => (
+      <li>
+        <a href={it.href}>
+          <span class="num" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          {it.text}
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  li {
+    border-top: 1px solid var(--rule);
+  }
+  a {
+    display: flex;
+    gap: 0.9rem;
+    padding: 0.7rem 0;
+    font: 500 0.92rem/1.35 var(--sans);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--sea);
+  }
+  .num {
+    color: var(--muted);
+    font: 400 0.85rem/1.45 var(--mono);
+  }
+</style>

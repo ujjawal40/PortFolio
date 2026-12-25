@@ -1,29 +1,43 @@
 # Design notes
 
-The site aims to be calm and readable: a cream page, navy text, and blue used sparingly for
-names, headings and actions. No gradients, glows or drop shadows.
+The site reads like a magazine article: a large centred title, a picture, and one column of serif text
+between two narrow rails. The page itself is ivory and ink; colour lives in the artwork.
+
+## Logo
+
+A **U** holding a **D** turned on its side, with a point coming to rest above it. It is also a loss curve and
+its minimum. The shapes are in `src/lib/logo.ts`; `npm run icons` redraws the favicon, app icons and link
+preview from them.
+
+## Type
+
+| Token     | Face           | Used for                                    |
+| --------- | -------------- | ------------------------------------------- |
+| `--sans`  | Hanken Grotesk | Headings, navigation, captions, tables      |
+| `--serif` | Source Serif 4 | Reading text                                |
+| `--mono`  | DM Mono        | Contents numbers, line numbers, inline code |
+
+All three are open source (SIL Open Font License) and served from the site itself.
 
 ## Palette
 
-| Token        | Hex       | Role                             |
-| ------------ | --------- | -------------------------------- |
-| `--bg`       | `#fff7ea` | Page background (vanilla cream)  |
-| `--surface`  | `#ffffff` | Cards and tiles                  |
-| `--fg`       | `#14202e` | Body text                        |
-| `--muted`    | `#5b6470` | Secondary text                   |
-| `--rule`     | `#e8dcc4` | Borders and dividers             |
-| `--sea`      | `#1f4e79` | Name, buttons, links, focus ring |
-| `--sky`      | `#3d7ea6` | Section headings                 |
-| `--sky-soft` | `#dcebf5` | Tag pills, icon tiles            |
-| `--sand`     | `#f5e6cc` | Date pills, alternate tags       |
-| `--sand-ink` | `#6b4a12` | Text on sand                     |
+| Token       | Hex       | Role                                |
+| ----------- | --------- | ----------------------------------- |
+| `--bg`      | `#faf9f5` | Page                                |
+| `--surface` | `#f3f1ea` | Pills and figure panels             |
+| `--fg`      | `#141413` | Ink: text, solid buttons            |
+| `--muted`   | `#69675f` | Secondary text                      |
+| `--rule`    | `#dcd9ce` | Hairlines                           |
+| `--sea`     | `#235c57` | Deep teal: diagram lines, artwork   |
+| `--sky`     | `#2a78c4` | Azure: second chart series, artwork |
+| `--coral`   | `#d1605a` | Third chart series, artwork         |
+| `--moss`    | `#7b8c60` | Artwork ground                      |
+| `--clay`    | `#dcb9a2` | Artwork ground                      |
 
-Source: the "Coastal vanilla" blue-cream palette from Media.io, adjusted for text contrast.
+## Layout
 
-## Components
-
-- **`.btn`**: outlined pill button. **`.btn-solid`** fills it with sea-blue.
-- **`.tag`**: sky pill; **`.tag-sand`** for dates and alternating project tags.
-- **`.entries`**: list used for roles and degrees (title, organisation, date pill).
-- **`ProjectCard`**: white bordered card; title links to the project page.
-- **`GithubIcon`**: the GitHub mark, sized by `.btn svg`.
+- `.page-title` and `.editorial` in `src/styles/layout.css`: contents rail, body column, facts rail. Below
+  75rem they stack.
+- `SideIndex` numbers the contents. `FactList` holds the facts.
+- `Cover` picks a picture from `src/components/covers/`. Each one is computed from the idea behind its
+  project.

@@ -21,3 +21,10 @@ describe('projects data', () => {
     for (const p of projects) if (p.demo) expect(p.demo).toMatch(/^https:\/\//);
   });
 });
+
+describe('project covers', () => {
+  it('gives every project its own artwork', () => {
+    const covers = projects.map((p) => p.cover);
+    expect(new Set(covers).size).toBe(covers.length);
+  });
+});
