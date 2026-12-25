@@ -1,0 +1,33 @@
+---
+import HomeArt from './covers/HomeArt.astro';
+import type { CoverName } from '../data/types';
+import { COVER_H, COVER_W } from '../lib/cover';
+
+interface Props {
+  name: CoverName;
+}
+
+const { name } = Astro.props;
+const art = {
+  home: { ground: 'var(--moss)', Art: HomeArt },
+};
+const { ground, Art } = art[name];
+---
+
+<div class="cover" style={`background:${ground}`}>
+  <svg viewBox={`0 0 ${COVER_W} ${COVER_H}`} aria-hidden="true">
+    <Art />
+  </svg>
+</div>
+
+<style>
+  .cover {
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

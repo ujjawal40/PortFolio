@@ -25,3 +25,6 @@ export interface Interest {
   note?: string;
   icon?: string; // a single emoji shown on the tile
 }
+
+/** Cover artwork available in src/components/covers. */
+export type CoverName = 'home';

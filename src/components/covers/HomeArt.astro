@@ -1,0 +1,29 @@
+---
+// Level curves of a bowl, with a point rolling down to the minimum.
+import { curve } from '../../lib/cover';
+
+const levels = [
+  { a: 0.0021, y: 470, color: 'var(--fg)' },
+  { a: 0.0042, y: 420, color: 'var(--sea)' },
+  { a: 0.0095, y: 370, color: 'var(--ivory)' },
+];
+const outer = levels[0];
+const steps = [-400, -300, -210, -130, -60, 0];
+const bowl = (x: number) => outer.y - outer.a * (x - 480) ** 2;
+---
+
+{levels.map((l) => {
+  const reach = Math.sqrt((l.y - 70) / l.a);
+  return (
+    <path
+      d={curve((x) => l.y - l.a * (x - 480) ** 2, 480 - reach, 480 + reach)}
+      fill="none"
+      stroke={l.color}
+      stroke-width="30"
+    />
+  );
+})}
+{steps.map((dx, i) => (
+  <circle cx={480 + dx} cy={bowl(480 + dx)} r={7 + i * 2} fill="var(--coral)" />
+))}
+<circle cx="480" cy="190" r="44" fill="var(--coral)"></circle>
