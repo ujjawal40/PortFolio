@@ -17,7 +17,7 @@ const facts = [
   { label: 'Based in', value: profile.location },
   ...profile.links.map((l) => ({
     label: l.label,
-    value: l.href.replace(/^https:\/\/(www\.)?/, ''),
+    value: new URL(l.href).pathname.slice(1) || l.href,
     href: l.href,
   })),
 ];
