@@ -510,6 +510,10 @@ unreliable:
   tumor was still being learned.
 - **Look at the predictions.** Broken regions and missing fragments are obvious in a picture and invisible in
   an average.
+- **Check what the network is fed.** Plotting each scan with its mask on top would have shown the slice mismatch
+  in the FCN loader straight away.
+- **Do the size arithmetic first.** Two short formulas would have replaced a 290-million-weight layer with a
+  75,000-weight one.
 
 ## Next steps
 
