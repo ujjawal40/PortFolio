@@ -315,6 +315,14 @@ ul {
   font-variant-numeric: tabular-nums;
 }
 
+/* Wide tables scroll inside their own box on phones instead of widening the page. */
+@media (max-width: 40rem) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 .prose .katex {
   font-size: 1.05em;
   white-space: nowrap;
