@@ -34,3 +34,13 @@
   grid-area: body;
   min-width: 0;
 }
+
+/* Below three-column width everything stacks in reading order. */
+@media (max-width: 75rem) {
+  .editorial {
+    grid-template-columns: minmax(0, 46rem);
+    grid-template-areas: 'cover' 'facts' 'index' 'body';
+    justify-content: center;
+    row-gap: 2rem;
+  }
+}
