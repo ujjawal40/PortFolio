@@ -23,3 +23,6 @@ const png = (svg, size, name) =>
     .toFile(out(name));
 
 await png(tile(0.16), 180, 'apple-touch-icon.png');
+
+await png(tile(0.16), 192, 'icon-192.png');
+await png(tile(0.16), 512, 'icon-512.png');
