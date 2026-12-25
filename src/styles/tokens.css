@@ -1,16 +1,16 @@
-/* "Coastal vanilla": vanilla cream, deep sea-blue, sky-blue, sand. */
+/* Editorial: warm ivory page, near-black ink, hairline rules, color kept for artwork. */
 :root {
-  --bg: #fff7ea; /* vanilla cream */
-  --surface: #ffffff;
-  --fg: #14202e; /* near-black navy for body text */
-  --muted: #5b6470;
-  --rule: #e8dcc4;
-  --sea: #1f4e79; /* name, buttons, body links */
-  --sky: #3d7ea6; /* section headings */
-  --sky-soft: #dcebf5;
-  --sand: #f5e6cc;
+  --bg: #faf9f5; /* page */
+  --surface: #f3f1ea; /* quiet panels and pills */
+  --fg: #141413; /* ink */
+  --muted: #69675f; /* secondary text */
+  --rule: #dcd9ce; /* hairlines */
+  --sea: #235c57; /* deep teal: diagram lines, focus ring */
+  --sky: #2a78c4; /* azure */
+  --sky-soft: #dfe9e6; /* teal tint */
+  --sand: #f0e3d3; /* warm tint */
   --sand-ink: #6b4a12;
-  --radius: 10px;
+  --radius: 4px;
   --maxw: 48rem;
   color-scheme: light;
 }
