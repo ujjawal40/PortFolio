@@ -267,3 +267,18 @@ Both models rank the regions the same way: swelling is easiest and enhancing tis
   marks active tumor.
 - **Mask resizing blurs labels.** Masks were resized with linear interpolation, which can invent in-between
   label values along region borders. The thin outlines in some of the label plots are consistent with that.
+
+## Takeaways
+
+- **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
+  tumor was still being learned.
+- **Look at the predictions.** Broken regions and missing fragments are obvious in a picture and invisible in
+  an average.
+
+## Next steps
+
+- Train both models for the same number of epochs, then compare again.
+- Resize masks with nearest-neighbour interpolation, so labels stay whole numbers.
+- Add a Dice term to the loss, so small regions count for more than their voxel share.
+- Feed the augmented volumes into training and measure whether they help.
+- Train on full-resolution patches instead of shrinking the whole brain.
