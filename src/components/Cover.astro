@@ -2,6 +2,7 @@
 import HomeArt from './covers/HomeArt.astro';
 import BidArt from './covers/BidArt.astro';
 import ValuationArt from './covers/ValuationArt.astro';
+import BrainArt from './covers/BrainArt.astro';
 import type { CoverName } from '../data/types';
 import { COVER_H, COVER_W } from '../lib/cover';
 
@@ -14,6 +15,7 @@ const art = {
   home: { ground: 'var(--moss)', Art: HomeArt },
   bid: { ground: 'var(--clay)', Art: BidArt },
   valuation: { ground: '#c9d3dc', Art: ValuationArt },
+  brain: { ground: 'var(--sea)', Art: BrainArt },
 };
 const { ground, Art } = art[name];
 ---

@@ -1,0 +1,28 @@
+---
+// A brain slice as voxels, with nested tumor regions.
+import { cells } from '../../lib/cover';
+
+const size = 20;
+const grid = cells(32, 24, size)
+  .map((c) => {
+    const inside = c.u ** 2 + c.v ** 2 < 0.97;
+    const wobble = 0.05 * Math.sin(9 * c.u) * Math.cos(7 * c.v);
+    const d = Math.hypot((c.u - 0.3) * 1.15, c.v + 0.18) + wobble;
+    const fill =
+      d < 0.13 ? 'var(--fg)' : d < 0.25 ? 'var(--coral)' : d < 0.44 ? 'var(--sky)' : 'var(--ivory)';
+    return { ...c, inside, fill };
+  })
+  .filter((c) => c.inside);
+---
+
+{grid.map((c) => (
+  <rect
+    x={c.x}
+    y={c.y}
+    width={size}
+    height={size}
+    fill={c.fill}
+    stroke="var(--fg)"
+    stroke-width="1"
+  />
+))}
