@@ -1,0 +1,23 @@
+---
+// A smooth price surface sampled block by block.
+import { cells } from '../../lib/cover';
+
+const size = 36;
+const shades = ['var(--ivory)', '#a9c4bf', 'var(--sky)', 'var(--sea)', 'var(--coral)'];
+const value = (u: number, v: number) =>
+  Math.exp(-3.2 * ((u - 0.35) ** 2 + (v + 0.2) ** 2)) +
+  0.62 * Math.exp(-5 * ((u + 0.55) ** 2 + (v - 0.35) ** 2));
+const shade = (z: number) => shades[Math.min(4, Math.floor(z * 5.1))];
+---
+
+{cells(22, 12, size).map((c) => (
+  <rect
+    x={c.x}
+    y={c.y}
+    width={size}
+    height={size}
+    fill={shade(value(c.u, c.v))}
+    stroke="var(--fg)"
+    stroke-width="1.5"
+  />
+))}

@@ -27,4 +27,4 @@ export interface Interest {
 }
 
 /** Cover artwork available in src/components/covers. */
-export type CoverName = 'home' | 'bid';
+export type CoverName = 'home' | 'bid' | 'valuation';
