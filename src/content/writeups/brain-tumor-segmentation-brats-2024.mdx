@@ -490,6 +490,15 @@ $$
 FCN-VGG gave a better loss and better-looking predictions than FCN-8s, which fits the case for borrowing a
 trained encoder. Adding augmentation made it worse, and I stopped developing it there.
 
+I don't quote scores for these models, because going back over the code I found problems that make them
+unreliable:
+
+- **The scan and mask came from different slices.** The loader took the first slice of the scan, which is
+  usually almost empty, and the middle slice of the mask. The network was asked to outline a tumor it could not
+  see.
+- **Two regions were left out.** The masks had channels for background, tumor core and swelling only, so
+  enhancing tissue and the resection cavity were never learned.
+
 ## Takeaways
 
 - **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
