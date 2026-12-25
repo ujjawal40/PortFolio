@@ -22,6 +22,7 @@ import resEx2 from '../../assets/writeups/brats/resunet-example-2.png';
 import BarChart from '../../components/writeup/BarChart.astro';
 import FcnFusionDiagram from '../../components/writeup/FcnFusionDiagram.astro';
 import TransposedConvDiagram from '../../components/writeup/TransposedConvDiagram.astro';
+import FcnVggDiagram from '../../components/writeup/FcnVggDiagram.astro';
 
 ## Overview
 
@@ -344,6 +345,13 @@ Training a deep encoder from scratch takes a lot of labelled data. My custom mod
 convolutional layers of **VGG16, pretrained on ImageNet**. Those layers already detect edges, textures and
 shapes. I froze all 14.7 million of their weights and trained only the layers that turn the features into a
 label map.
+
+<Figure caption="FCN-VGG for a 128 × 128 slice. “ch” is the number of feature channels; “up 2×” is a transposed convolution.">
+  <FcnVggDiagram />
+</Figure>
+
+VGG16 halves the slice five times, from 128 down to 4. Four transposed convolutions double it back to 64, so
+the label map comes out at half the input size and the masks are shrunk to match during training.
 
 ## Takeaways
 
