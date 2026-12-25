@@ -34,3 +34,14 @@ figcaption,
 dl {
   font-family: var(--sans);
 }
+
+/* Opening paragraph */
+.lead {
+  margin: 2.75rem 0 0;
+  font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
+  line-height: 1.5;
+}
+
+.lead p {
+  margin: 0 0 1rem;
+}
