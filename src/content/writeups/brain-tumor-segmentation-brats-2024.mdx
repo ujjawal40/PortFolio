@@ -24,6 +24,7 @@ import FcnFusionDiagram from '../../components/writeup/FcnFusionDiagram.astro';
 import TransposedConvDiagram from '../../components/writeup/TransposedConvDiagram.astro';
 import FcnVggDiagram from '../../components/writeup/FcnVggDiagram.astro';
 import { convParams } from '../../lib/conv';
+import OverlapDiagram from '../../components/writeup/OverlapDiagram.astro';
 
 ## Overview
 
@@ -439,6 +440,10 @@ Either one becomes a loss by subtracting it from 1. An equal mix of the two is w
 $$
 \mathcal{L}_{\text{overlap}} = \tfrac{1}{2}\,(1 - \text{IoU}) + \tfrac{1}{2}\,(1 - \text{Dice}).
 $$
+
+<Figure caption="Both scores compare the shared area with the total. They differ in how the total is counted.">
+  <OverlapDiagram />
+</Figure>
 
 ## Takeaways
 
