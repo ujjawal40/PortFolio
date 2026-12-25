@@ -402,6 +402,20 @@ gradient.
 A bigger kernel does not make a bigger output; the transposed convolutions do that. Working out the sizes on
 paper first would have caught it.
 
+### Training the baseline
+
+<MetricGrid
+  items={[
+    { value: 'Adam', label: 'optimizer' },
+    { value: '10⁻⁴', label: 'learning rate' },
+    { value: '8', label: 'slices per batch' },
+    { value: '20', label: 'epochs' },
+  ]}
+/>
+
+These are the settings in the saved training script. Cases were split 80/20 into
+training and validation, and training used mixed precision.
+
 ## Takeaways
 
 - **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
