@@ -1,0 +1,150 @@
+---
+// 3D U-Net as trained: channel counts from the model definition.
+const encoder = [64, 128, 256, 512];
+const decoder = [64, 64, 128, 256];
+const H = 38;
+const y = (level: number) => 16 + level * 62;
+const width = (level: number) => 132 - level * 18;
+const left = (level: number) => 112 + level * 38;
+const right = (level: number) => 608 - level * 38 - width(level);
+---
+
+<svg
+  viewBox="0 0 720 312"
+  class="diagram"
+  role="img"
+  aria-label="3D U-Net: four MRI channels enter an encoder with 64, 128, 256 and 512 channels, a 512-channel bottleneck, then a decoder with 256, 128, 64 and 64 channels and an output of five classes. Skip connections join encoder and decoder levels of equal size."
+>
+  <defs>
+    <marker
+      id="unet-arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto"
+    >
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--sea)"></path>
+    </marker>
+  </defs>
+  <rect x="8" y={y(0)} width="80" height={H} rx="6" class="box plain"></rect>
+  <text x="48" y={y(0) + 16} class="title" text-anchor="middle">
+    4 scans
+  </text>
+  <text x="48" y={y(0) + 30} class="sub" text-anchor="middle">
+    input
+  </text>
+  <path
+    d={`M88,${y(0) + H / 2} L108,${y(0) + H / 2}`}
+    class="arrow"
+    marker-end="url(#unet-arrow)"
+  ></path>
+  {encoder.map((c, i) => (
+    <g>
+      <rect x={left(i)} y={y(i)} width={width(i)} height={H} rx="6" class="box" />
+      <text x={left(i) + width(i) / 2} y={y(i) + 24} class="title" text-anchor="middle">
+        {c}
+      </text>
+      <path
+        d={`M${left(i) + width(i)},${y(i) + H / 2} L${right(i) - 4},${y(i) + H / 2}`}
+        class="arrow dashed"
+        marker-end="url(#unet-arrow)"
+      />
+      {i < 3 && (
+        <path
+          d={`M${left(i) + width(i) / 2 + 14},${y(i) + H} L${left(i) + width(i) / 2 + 14},${y(i + 1) - 4}`}
+          class="arrow"
+          marker-end="url(#unet-arrow)"
+        />
+      )}
+    </g>
+  ))}
+  {decoder.map((c, i) => (
+    <g>
+      <rect x={right(i)} y={y(i)} width={width(i)} height={H} rx="6" class="box" />
+      <text x={right(i) + width(i) / 2} y={y(i) + 24} class="title" text-anchor="middle">
+        {c}
+      </text>
+      {i > 0 && (
+        <path
+          d={`M${right(i) + width(i) / 2 - 14},${y(i)} L${right(i) + width(i) / 2 - 14},${y(i - 1) + H + 4}`}
+          class="arrow"
+          marker-end="url(#unet-arrow)"
+        />
+      )}
+    </g>
+  ))}
+  <rect x="300" y={y(4)} width="120" height={H} rx="6" class="box accent"></rect>
+  <text x="360" y={y(4) + 16} class="title" text-anchor="middle">
+    512
+  </text>
+  <text x="360" y={y(4) + 30} class="sub" text-anchor="middle">
+    bottleneck
+  </text>
+  <path
+    d={`M265,${y(3) + H} L265,${y(4) + H / 2} L296,${y(4) + H / 2}`}
+    class="arrow"
+    marker-end="url(#unet-arrow)"
+  ></path>
+  <path
+    d={`M420,${y(4) + H / 2} L455,${y(4) + H / 2} L455,${y(3) + H + 4}`}
+    class="arrow"
+    marker-end="url(#unet-arrow)"
+  ></path>
+  <path
+    d={`M608,${y(0) + H / 2} L628,${y(0) + H / 2}`}
+    class="arrow"
+    marker-end="url(#unet-arrow)"
+  ></path>
+  <rect x="632" y={y(0)} width="80" height={H} rx="6" class="box plain"></rect>
+  <text x="672" y={y(0) + 16} class="title" text-anchor="middle">
+    5 classes
+  </text>
+  <text x="672" y={y(0) + 30} class="sub" text-anchor="middle">
+    per voxel
+  </text>
+  <text x="112" y={y(3) + 24} class="sub">
+    max pool ↓
+  </text>
+  <text x="608" y={y(3) + 24} class="sub" text-anchor="end">
+    ↑ upsample
+  </text>
+</svg>
+
+<style>
+  .diagram {
+    display: block;
+    width: 100%;
+    min-width: 34rem;
+    height: auto;
+  }
+  .box {
+    fill: var(--sky-soft);
+    stroke: var(--sea);
+    stroke-width: 1.5;
+  }
+  .box.plain {
+    fill: var(--bg);
+  }
+  .box.accent {
+    fill: var(--sand);
+  }
+  .title {
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--fg);
+  }
+  .sub {
+    font-size: 11.5px;
+    fill: var(--muted);
+  }
+  .arrow {
+    fill: none;
+    stroke: var(--sea);
+    stroke-width: 1.5;
+  }
+  .arrow.dashed {
+    stroke-dasharray: 5 4;
+  }
+</style>

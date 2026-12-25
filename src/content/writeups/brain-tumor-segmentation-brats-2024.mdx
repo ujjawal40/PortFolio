@@ -7,6 +7,7 @@ import Figure from '../../components/writeup/Figure.astro';
 import ReportImage from '../../components/writeup/ReportImage.astro';
 import regions from '../../assets/writeups/brats/brats-regions.png';
 import augmentation from '../../assets/writeups/brats/augmentation.png';
+import UNetDiagram from '../../components/writeup/UNetDiagram.astro';
 
 ## Overview
 
@@ -82,4 +83,22 @@ include any benefit from these transforms.
     src={augmentation}
     alt="Five pairs of brain slices, one for each of t1c, t1n, t2f, t2w and the segmentation mask, comparing the original with its transformed version"
   />
+</Figure>
+
+## Model 1: 3D U-Net
+
+Segmentation needs two things that pull against each other: *context*, to know that a bright patch is tumor
+and not a blood vessel, and *precision*, to know exactly where it ends. The U-Net gets both from its shape.
+
+- The **encoder** repeatedly applies two 3 × 3 × 3 convolutions and then halves the resolution with max
+  pooling. Each level sees a larger part of the brain in less detail.
+- The **bottleneck** has the widest view and the coarsest grid.
+- The **decoder** doubles the resolution back up, step by step, using trilinear upsampling.
+- **Skip connections** copy each encoder level across to the decoder level of the same size, returning the
+  fine detail that pooling threw away.
+
+A final 1 × 1 × 1 convolution turns the 64 output channels into five class scores per voxel.
+
+<Figure caption="The network as trained. Numbers are feature channels; each level down halves the resolution. Dashed arrows are skip connections.">
+  <UNetDiagram />
 </Figure>
