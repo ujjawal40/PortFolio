@@ -8,6 +8,7 @@ import ReportImage from '../../components/writeup/ReportImage.astro';
 import regions from '../../assets/writeups/brats/brats-regions.png';
 import augmentation from '../../assets/writeups/brats/augmentation.png';
 import UNetDiagram from '../../components/writeup/UNetDiagram.astro';
+import MetricGrid from '../../components/writeup/MetricGrid.astro';
 
 ## Overview
 
@@ -102,3 +103,27 @@ A final 1 × 1 × 1 convolution turns the 64 output channels into five class sco
 <Figure caption="The network as trained. Numbers are feature channels; each level down halves the resolution. Dashed arrows are skip connections.">
   <UNetDiagram />
 </Figure>
+
+## Training
+
+Both networks minimise voxel-wise cross-entropy, which penalises a low predicted probability
+$\hat{y}_c$ for the true class:
+
+$$
+\mathcal{L} = -\sum_{c=1}^{C} y_c \, \log(\hat{y}_c),
+$$
+
+where $C = 5$ and $y_c$ is 1 for the correct class and 0 otherwise.
+
+<MetricGrid
+  items={[
+    { value: 'Adam', label: 'optimizer' },
+    { value: '10⁻⁴', label: 'learning rate' },
+    { value: '2', label: 'volumes per batch' },
+    { value: '10 / 20', label: 'epochs, U-Net / residual' },
+  ]}
+/>
+
+After every epoch the model is scored on the validation set, and the checkpoint with the best Dice score is
+kept. Training stops early if five epochs pass without improvement. The residual model also uses mixed
+precision, which runs much of the arithmetic in 16 bits to save memory and time.
