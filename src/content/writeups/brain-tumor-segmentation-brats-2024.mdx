@@ -499,6 +499,11 @@ unreliable:
 - **Two regions were left out.** The masks had channels for background, tumor core and swelling only, so
   enhancing tissue and the resection cavity were never learned.
 
+- **The average Dice flattered empty predictions.** A small $\epsilon$ in the formula scores a class as perfect
+  when it is missing from both masks. Take a slice where 2% of pixels are swelling and there is no tumor core.
+  A model that predicts only background scores 0.99 on background, 0 on swelling and 1 on the absent core: an
+  average of 0.66 for finding nothing.
+
 ## Takeaways
 
 - **Pick the metric that matches the goal.** Loss looked finished within a few epochs, while Dice showed the
