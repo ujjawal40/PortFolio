@@ -7,8 +7,9 @@ export const profile = {
   headline: 'Machine Learning Engineer',
   location: 'Washington, DC',
   about: [
-    'How much of the future can you learn from data? That question is behind most of what I do. I specialize in deep learning and predictive systems, from the math underneath to the software that runs them.',
-    "I don't stay in one field. My work covers prices, text, images and recommendations, and my interests run from physics to poetry, and from football to martial arts.",
+    'I am a machine learning engineer specializing in deep learning and predictive modeling. Most of my work is in real estate, where I build models that forecast home prices and measure how uncertain each forecast is.',
+    'I have built a neural network that forecasts ZIP-level prices one and two months ahead, a system that recommends what to bid by weighing the fee against the chance of winning, and 3D networks that outline brain tumors in MRI scans. As a graduate research assistant at George Washington University, I fine-tuned language models for text classification.',
+    'I also work through the math behind these models and implement it from scratch, because I want to know why they work and when they will fail.',
   ] as string[],
   links: [{ label: 'GitHub', href: 'https://github.com/ujjawal40' }] as Link[],
 };
