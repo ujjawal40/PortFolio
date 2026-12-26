@@ -7,9 +7,9 @@ export const profile = {
   headline: 'Machine Learning Engineer',
   location: 'Washington, DC',
   about: [
-    'I work on deep learning and predictive systems. Much of my applied ML work is in real estate, especially predicting property prices: where they are heading, and how certain a forecast can be.',
-    'I have also fine-tuned language models as a graduate research assistant and worked on segmenting brain tumors in MRI scans.',
-    'I love math and physics, and it shows in my side projects: an interactive quantum physics course, a from-scratch path through the math behind machine learning, and music written as equations. Away from the screen, I am into martial arts, football, poetry and literature.',
+    'I am a generalist in what I explore and a specialist in what I build. My specialty is deep learning and predictive systems: models that learn from real-world data, forecast what comes next, and show how certain they are.',
+    'I apply that most in real estate, but the ideas travel. I have used them on numbers, language and images, and I enjoy moving between fields to see what carries over.',
+    'The same curiosity draws me to math and physics, and beyond work to martial arts, football, poetry and literature.',
   ] as string[],
   links: [{ label: 'GitHub', href: 'https://github.com/ujjawal40' }] as Link[],
 };
