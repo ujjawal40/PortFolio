@@ -27,6 +27,12 @@
 
 .entries ul {
   grid-column: 1 / -1;
+  margin: 0.6rem 0 0;
+  list-style: disc;
+}
+
+.entries ul li + li {
+  margin-top: 0.35rem;
 }
 
 @media (max-width: 40rem) {
